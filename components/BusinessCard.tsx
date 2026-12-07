@@ -23,15 +23,16 @@ export function BusinessCard({
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language];
   const resolvedTo = ctaTo ?? business.route;
-  const resolvedCta = ctaLabel ?? copy.common.viewBusiness;
+  const resolvedCta = business.ctaLabel ?? ctaLabel ?? copy.common.viewBusiness;
 
   return (
-    <article className="group flex flex-col rounded-md border border-[#F5F7F4]/12 bg-[#151C17] overflow-hidden hover:border-[#F2B84B]/40 transition-colors duration-150">
+    <article className="animate-enter group flex flex-col rounded-md border border-[#F5F7F4]/12 bg-[#151C17] overflow-hidden hover:border-[#F2B84B]/40 transition-colors duration-150">
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         <MediaFrame
           src={business.image}
           alt={business.imageAlt}
           fallbackLabel={business.title}
+          sizes="(max-width: 768px) 100vw, 580px"
           className="w-full h-full"
           imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
         >
@@ -65,24 +66,51 @@ export function BusinessCard({
           </div>
 
           {showOpportunities && (
-            <div className="pt-4 border-t border-[#F5F7F4]/10 space-y-2.5">
-              <p className="text-xs font-mono tracking-[0.06em] text-[#A7B3A9]">
-                {copy.common.potentialFutureAreas}
-              </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-                {business.futureOpportunities.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-xs sm:text-sm text-[#A7B3A9]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 w-1 h-1 bg-[#F2B84B] shrink-0"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="space-y-4 pt-4 border-t border-[#F5F7F4]/10">
+              <div className="space-y-2">
+                <p className="text-xs font-mono tracking-[0.06em] text-[#A7B3A9]">
+                  {copy.businesses.currentFocusLabel}
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                  {business.operationalFocus.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-[#F5F7F4]/90"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 w-1 h-1 bg-[#F2B84B] shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-3.5 rounded-sm border border-[#F5F7F4]/10 bg-[#0D120F] space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-mono tracking-[0.06em] text-[#A7B3A9]">
+                    {copy.businesses.futureOpsLabel}
+                  </p>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 font-mono text-[10px] font-medium tracking-[0.06em] text-[#C5F03C]">
+                    {copy.businesses.planBadge}
+                  </span>
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                  {business.futureOpportunities.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-[#A7B3A9]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 w-1 h-1 bg-[#C5F03C] shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )}
         </div>

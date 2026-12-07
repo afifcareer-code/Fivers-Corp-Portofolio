@@ -11,11 +11,13 @@ import {
 } from '@/types';
 
 export const FIVERS_IMAGES = {
-  heroTechCore: '/images/hero_fivers_tech_core_1795655219553.jpg',
+  heroShowcase: '/images/products/financial-tracker/desktop-1.webp',
+  heroTechCore: '/images/products/financial-tracker/desktop-1.webp',
   onionBrebes: '/images/business_onion_brebes_1795654591854.jpg',
   layerChicken: '/images/business_layer_chicken_1795654591768.jpg',
   digitalOffice: '/images/tech_digital_office_1795654591568.jpg',
-  founderPortrait: '/assets/aistudio/WhatsApp_Image_2026-06-22_at_15.44.13_18ea9c48.jpeg',
+  founderPortrait:
+    '/assets/aistudio/WhatsApp_Image_2026-06-22_at_15.44.13_18ea9c48.jpeg',
 } as const;
 
 export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
@@ -48,13 +50,13 @@ export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
       type: 'desktop',
       src: '/images/products/veluna/desktop-3.webp',
       caption: 'Theme detail & curated color palette',
-      captionId: 'Detail tema & palet warna terkurasi',
+      captionId: 'Detail tema & palet warna pilihan',
     },
     {
       type: 'mobile',
       src: '/images/products/veluna/mobile-3.webp',
       caption: 'Mobile theme preview & palette selection',
-      captionId: 'Pratinjau detail tema & palet warna di ponsel',
+      captionId: 'Pratinjau detail tema & pilihan warna di ponsel',
     },
     {
       type: 'desktop',
@@ -73,50 +75,50 @@ export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
     {
       type: 'desktop',
       src: '/images/products/financial-tracker/desktop-1.webp',
-      caption: 'Overview & personal financial command center',
-      captionId: 'Ringkasan & pusat kendali keuangan pribadi',
+      caption: 'Financial Tracker overview & personal cashflow control',
+      captionId: 'Financial Tracker: ringkasan & kendali arus kas pribadi',
     },
     {
       type: 'mobile',
       src: '/images/products/financial-tracker/mobile-1.webp',
-      caption: 'Mobile overview & feature highlights',
-      captionId: 'Tampilan mobile ringkasan & fitur utama',
+      caption: 'Financial Tracker mobile overview & key features',
+      captionId: 'Financial Tracker: tampilan mobile ringkasan & fitur utama',
     },
     {
       type: 'desktop',
       src: '/images/products/financial-tracker/desktop-2.webp',
-      caption: 'Subscription plans & full feature access',
-      captionId: 'Paket langganan & akses fitur lengkap',
+      caption: 'Financial Tracker subscription plans & feature access',
+      captionId: 'Financial Tracker: paket langganan & akses fitur lengkap',
     },
     {
       type: 'mobile',
       src: '/images/products/financial-tracker/mobile-2.webp',
-      caption: 'Mobile subscription plans comparison',
-      captionId: 'Perbandingan paket langganan di ponsel',
+      caption: 'Financial Tracker mobile subscription plans view',
+      captionId: 'Financial Tracker: perbandingan paket langganan di ponsel',
     },
     {
       type: 'desktop',
       src: '/images/products/financial-tracker/desktop-3.webp',
-      caption: 'Sign-in screen & financial health snapshot',
-      captionId: 'Halaman masuk & ringkasan kesehatan finansial',
+      caption: 'Financial Tracker sign-in & account access',
+      captionId: 'Financial Tracker: halaman masuk & ringkasan akun',
     },
     {
       type: 'mobile',
       src: '/images/products/financial-tracker/mobile-3.webp',
-      caption: 'Mobile sign-in & quick access',
-      captionId: 'Layar masuk aplikasi versi ponsel',
+      caption: 'Financial Tracker mobile sign-in screen',
+      captionId: 'Financial Tracker: layar masuk aplikasi versi ponsel',
     },
     {
       type: 'desktop',
       src: '/images/products/financial-tracker/desktop-4.webp',
-      caption: 'Account onboarding & registration flow',
-      captionId: 'Alur pendaftaran akun & mulai cepat',
+      caption: 'Financial Tracker onboarding & account registration',
+      captionId: 'Financial Tracker: alur pendaftaran akun & mulai cepat',
     },
     {
       type: 'mobile',
       src: '/images/products/financial-tracker/mobile-4.webp',
-      caption: 'Mobile account registration form',
-      captionId: 'Formulir pendaftaran akun di ponsel',
+      caption: 'Financial Tracker mobile registration form',
+      captionId: 'Financial Tracker: formulir pendaftaran akun di ponsel',
     },
   ],
   'fivers-digital-office': [
@@ -173,8 +175,8 @@ export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
     {
       type: 'desktop',
       src: '/images/products/linguaflow/desktop-2.webp',
-      caption: 'Structured vocabulary & phrase review',
-      captionId: 'Latihan kosakata & frasa terstruktur',
+      caption: 'Vocabulary & phrase review workflow',
+      captionId: 'Latihan kosakata & frasa sehari-hari',
     },
     {
       type: 'mobile',
@@ -238,7 +240,7 @@ export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
       type: 'desktop',
       src: '/images/products/forex-agent/desktop-1.webp',
       caption: 'Market context synthesis workspace',
-      captionId: 'Ruang kerja sintesis konteks pasar',
+      captionId: 'Ruang kerja rangkuman konteks pasar',
     },
     {
       type: 'mobile',
@@ -284,36 +286,36 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       positioning:
         'Web-based digital wedding invitations and guest experience coordination built for modern celebrations.',
       description:
-        'A web-based invitation and guest experience platform designed for modern weddings and curated celebrations.',
+        'A web platform for creating digital wedding invitations and managing guest RSVPs through one mobile-friendly link.',
       focusArea: 'Digital Products & Consumer Software',
       status: 'LIVE',
       category: 'Event Platform',
       icon: 'veluna',
       highlights: [
-        'Structured digital wedding invitations',
+        'Clean digital wedding invitations',
         'RSVP and guest attendance coordination',
         'Responsive editorial layout across devices',
       ],
       overview: {
         whatItIs:
-          'Veluna is a live consumer web platform built by Fivers Corp for publishing digital wedding invitations and organizing guest event information in a single accessible link.',
+          'Veluna is a live consumer web platform built by Fivers Corp for publishing digital wedding invitations and organizing guest information in one accessible link.',
         problemAddressed:
-          'Printed invitations and scattered chat messages make it difficult to share schedule updates, location details, and track guest attendance cleanly across mobile devices.',
+          'Printed invitations and scattered chat messages make it difficult to share schedule updates, venue directions, and track guest attendance on mobile devices.',
         intendedFor:
-          'Couples, families, and event hosts looking for a clean, mobile-friendly digital invitation and event coordination experience.',
+          'Couples, families, and event hosts looking for a clean, mobile-friendly digital invitation and guest coordination tool.',
         whyItExists:
-          'To provide a refined, practical digital alternative to static flyers and fragmented event messaging while strengthening Fivers Corp’s consumer web product capability.',
+          'To provide a clear digital alternative to static flyers and fragmented event messaging.',
       },
       capabilities: [
         {
           title: 'Digital Invitation Presentation',
           description:
-            'Presents couple stories, event schedules, and venue details in a structured mobile-first layout.',
+            'Presents couple stories, event schedules, and venue details in a clean mobile-first layout.',
         },
         {
           title: 'RSVP & Guest Coordination',
           description:
-            'Collects attendance responses cleanly so hosts can organize guest expectations without manual spreadsheet guesswork.',
+            'Collects attendance responses so hosts can organize guest counts without manual spreadsheets.',
         },
         {
           title: 'Shareable Web Delivery',
@@ -329,18 +331,19 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       },
       technologyApproach: {
         summary:
-          'Built with modern responsive web architecture prioritizing fast mobile loading, clean visual typography, and straightforward guest interactions without requiring guests to install an app.',
+          'Built with responsive web architecture prioritizing fast mobile loading, readable typography, and direct guest interactions without requiring guests to install an app.',
         relatedCapabilityLabel: 'Software & Systems',
       },
       productContext:
-        'Veluna demonstrates how Fivers applies software engineering and editorial design to everyday social and family milestones, turning a practical coordination need into a clean digital product.',
+        'Veluna demonstrates how Fivers applies software engineering and editorial design to everyday social milestones.',
       relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
       seo: {
         title: 'Veluna — Digital Wedding & Event Platform | Fivers Corp',
         description:
-          'Veluna is a live digital wedding and event platform developed by Fivers Corp for creating structured digital invitations and coordinating guest experiences.',
+          'Veluna is a live digital wedding and event platform developed by Fivers Corp for creating digital invitations and coordinating guests.',
       },
       url: 'https://veluna.fiverscorp.site/',
+      visitLabel: 'Open Veluna',
       snapshots: PRODUCT_SNAPSHOTS.veluna,
     },
     {
@@ -352,7 +355,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       positioning:
         'Focused personal finance software built for clear cashflow visibility, budgeting, and everyday financial discipline.',
       description:
-        'A structured personal finance application focused on cashflow visibility, budgeting, and disciplined financial habits.',
+        'A personal finance web application focused on daily cashflow visibility, budgeting, and spending awareness.',
       focusArea: 'Consumer Software & Personal Utility',
       status: 'LIVE',
       category: 'Personal Finance',
@@ -364,51 +367,52 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       overview: {
         whatItIs:
-          'Financial Tracker is a live personal finance web application created by Fivers Corp to make recording and reviewing day-to-day financial activity straightforward.',
+          'Financial Tracker is a live personal finance web application created by Fivers Corp to keep recording and reviewing daily finances straightforward.',
         problemAddressed:
-          'Many personal finance tools either overwhelm individuals with complex accounting jargon or scatter records across notes and spreadsheets, making regular tracking hard to sustain.',
+          'Many finance tools either overwhelm individuals with accounting jargon or scatter records across notes and spreadsheets.',
         intendedFor:
-          'Individuals seeking clear visibility over personal income, recurring spending, and monthly budgeting habits.',
+          'Individuals seeking clear visibility over personal income, recurring spending, and monthly budgets.',
         whyItExists:
-          'To translate Fivers Corp’s principle — technology should create leverage, not complexity — into an everyday personal utility.',
+          'To turn everyday income and expense tracking into a fast, low-friction web utility.',
       },
       capabilities: [
         {
           title: 'Income & Expense Categorization',
           description:
-            'Organizes inflows and outflows into clear, structured categories for straightforward daily logging.',
+            'Organizes inflows and outflows into clear categories for quick daily logging.',
         },
         {
           title: 'Monthly Cashflow Visibility',
           description:
-            'Summarizes monthly spending and balance patterns so individuals can review where money actually goes.',
+            'Summarizes monthly spending and balance patterns so users can see where money actually goes.',
         },
         {
           title: 'Lightweight Daily Workflow',
           description:
-            'Designed around low-friction entry so tracking remains practical over months rather than abandoned after a week.',
+            'Designed around low-friction entry so tracking stays manageable over months rather than abandoned after a week.',
         },
       ],
       statusDetail: {
         summary:
           'Financial Tracker is a live personal utility platform in the Fivers Corp portfolio.',
         availability:
-          'Live as part of the Fivers Corp product ecosystem. Inquiries regarding the platform can be sent via our Contact page.',
+          'Live at financialtracker.fiverscorp.site. Inquiries regarding the platform can be sent via our Contact page.',
       },
       technologyApproach: {
         summary:
-          'Engineered as a lightweight, structured web application focused on clean data organization, tabular clarity, and responsive access on mobile and desktop.',
+          'Engineered as a responsive web application focused on clean data tables, fast entry, and mobile-ready access.',
         relatedCapabilityLabel: 'Data & Intelligence',
       },
       productContext:
-        'Financial Tracker reflects Fivers Corp’s focus on structured data practices — starting with personal financial clarity as a practical foundation before extending analytical habits into broader business contexts.',
+        'Financial Tracker reflects Fivers Corp’s focus on clear personal financial records as a starting point for everyday digital tools.',
       relatedIds: ['veluna', 'fivers-digital-office', 'forex-agent'],
       seo: {
-        title: 'Financial Tracker — Personal Finance Platform | Fivers Corp',
+        title: 'Financial Tracker — Personal Finance Web App | Fivers Corp',
         description:
-          'Financial Tracker is a live personal finance platform built by Fivers Corp for clear cashflow visibility, budgeting, and disciplined financial habits.',
+          'Financial Tracker is a live personal finance web application built by Fivers Corp for clear cashflow tracking and monthly budgeting.',
       },
       url: 'https://financialtracker.fiverscorp.site/',
+      visitLabel: 'Open Financial Tracker',
       snapshots: PRODUCT_SNAPSHOTS['financial-tracker'],
     },
     {
@@ -418,9 +422,9 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Fivers Digital Office',
       subtitle: 'Internal Digital Workplace',
       positioning:
-        'An evolving internal digital workplace exploring how AI, software, and automation support company operations.',
+        'An evolving internal workspace exploring how AI, software, and automation support company operations.',
       description:
-        'An evolving internal platform exploring how AI, software, and automation can support company operations.',
+        'An internal workspace in development for coordinating company documentation, research notes, and AI-assisted workflows.',
       focusArea: 'Internal Systems & Operations',
       status: 'IN DEVELOPMENT',
       category: 'Digital Workplace',
@@ -432,51 +436,51 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       overview: {
         whatItIs:
-          'Fivers Digital Office is an internal operating concept and software initiative currently in development inside Fivers Corp.',
+          'Fivers Digital Office is an internal operating workspace and software initiative currently in development at Fivers Corp.',
         problemAddressed:
-          'A small company working across software builds, research experiments, and real-world business contexts needs a cohesive way to organize knowledge, workflows, and decisions without heavy enterprise bureaucracy.',
+          'A small team running software builds, experiments, and physical operations needs one place to organize notes and decisions without heavy enterprise bloat.',
         intendedFor:
-          'Internal Fivers Corp operations and multi-initiative coordination — not positioned as an external commercial SaaS product at this stage.',
+          'Internal Fivers Corp coordination — not positioned as a public SaaS offering at this stage.',
         whyItExists:
-          'To test and apply AI-assisted workflows and internal tooling inside Fivers Corp first, proving practical leverage before considering any broader external use.',
+          'To test AI-assisted workflows and internal tools on Fivers Corp’s own daily work first.',
       },
       capabilities: [
         {
           title: 'Internal Coordination & Documentation',
           description:
-            'Brings project notes, operational context, and internal documentation into a structured environment.',
+            'Brings project notes, operational records, and internal documentation into a single organized workspace.',
         },
         {
           title: 'AI-Assisted Research Support',
           description:
-            'Explores human-led, AI-assisted synthesis to speed up background research and structured analysis.',
+            'Applies human-led AI synthesis to speed up background research and weekly summaries.',
         },
         {
           title: 'Workflow Automation Trials',
           description:
-            'Tests lightweight automation patterns aimed at reducing repetitive administrative overhead.',
+            'Tests lightweight automation patterns aimed at cutting down repetitive admin tasks.',
         },
       ],
       statusDetail: {
         summary:
-          'Currently in active internal development. It is an internal company workspace initiative rather than a publicly launched commercial SaaS offering.',
-        availability:
-          'Internal / In Development within Fivers Corp.',
+          'Currently in active internal development. It is an internal company workspace rather than a publicly launched SaaS product.',
+        availability: 'Internal / In Development within Fivers Corp.',
       },
       technologyApproach: {
         summary:
-          'Combines web-based workspace architecture with applied AI and workflow automation, strictly following a human-led, technology-enabled, AI-assisted operating model.',
+          'Combines web workspace architecture with applied AI summaries under direct human oversight.',
         relatedCapabilityLabel: 'Applied AI & Automation',
       },
       productContext:
-        'Fivers Digital Office sits directly at the core of Fivers Corp — acting as the internal proving ground where software systems and AI assistance are tested on real daily company work.',
+        'Fivers Digital Office serves as our internal testbed where software tools and AI workflows are evaluated on real company tasks.',
       relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
       seo: {
-        title: 'Fivers Digital Office — Internal Workplace | Fivers Corp',
+        title: 'Fivers Digital Office — Internal Workspace | Fivers Corp',
         description:
-          'Fivers Digital Office is an internal workplace platform in development at Fivers Corp, exploring AI-assisted workflows and operational coordination.',
+          'Fivers Digital Office is an internal workplace platform in development at Fivers Corp for AI-assisted workflows and documentation.',
       },
       url: 'https://office.fiverscorp.site/',
+      visitLabel: 'Open Fivers Digital Office',
       snapshots: PRODUCT_SNAPSHOTS['fivers-digital-office'],
     },
     {
@@ -486,63 +490,62 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'LinguaFlow',
       subtitle: 'Language Learning Platform',
       positioning:
-        'An in-development language learning platform focused on interactive, practical, technology-assisted study.',
+        'An in-development language learning platform focused on interactive, distraction-free study.',
       description:
-        'A digital language-learning platform exploring interactive and technology-assisted learning experiences.',
+        'An in-development language learning web app focused on calm, contextual reading and phrase practice.',
       focusArea: 'EdTech & Interactive Software',
       status: 'IN DEVELOPMENT',
       category: 'Language Learning',
       icon: 'lingua',
       highlights: [
         'Interactive contextual study sessions',
-        'Structured vocabulary and comprehension practice',
+        'Vocabulary and phrase comprehension loops',
         'Clean, distraction-free learning environment',
       ],
       overview: {
         whatItIs:
-          'LinguaFlow is a digital language-learning software initiative currently in development at Fivers Corp.',
+          'LinguaFlow is a language learning web application currently in development at Fivers Corp.',
         problemAddressed:
-          'Many digital learning tools rely on gamified noise rather than clear, contextual practice that helps learners build steady comprehension.',
+          'Many learning apps rely on noisy gamification instead of calm, contextual practice that helps learners retain real phrases.',
         intendedFor:
-          'Independent learners seeking a calm, structured digital study workflow focused on practical language comprehension.',
+          'Self-directed learners who want a quiet, focused study tool for everyday reading and comprehension.',
         whyItExists:
-          'To explore how interactive software and modern language tooling can support clearer, more focused learning habits.',
+          'To test how clean web software can make daily language practice easier to stick with.',
       },
       capabilities: [
         {
           title: 'Contextual Study Sessions',
           description:
-            'Organizes practice around meaningful phrases and realistic context rather than isolated word lists.',
+            'Organizes practice around realistic phrases and short dialogues rather than isolated word lists.',
         },
         {
-          title: 'Structured Vocabulary & Comprehension',
+          title: 'Vocabulary & Comprehension Review',
           description:
-            'Supports progressive review loops designed for steady familiarity and recall.',
+            'Supports spaced repetition loops tailored for steady familiarity and recall.',
         },
         {
           title: 'Distraction-Free Interface',
           description:
-            'Designed with clean typography and calm visual pacing so learners stay focused on the material.',
+            'Built with readable typography and calm visual pacing so learners stay focused on study.',
         },
       ],
       statusDetail: {
         summary:
-          'Currently in development. Core learning flows and product structure are being built and refined.',
-        availability:
-          'In Development — not yet publicly launched.',
+          'Currently in development. Core learning flows and exercise screens are being built and tested.',
+        availability: 'In Development — not yet publicly launched.',
       },
       technologyApproach: {
         summary:
-          'Built with modern interactive web technology and structured learning workflows, exploring thoughtful ways technology can assist practice without overwhelming the learner.',
+          'Built with modern interactive web technology focused on fast feedback and clean typography.',
         relatedCapabilityLabel: 'Software & Applied AI',
       },
       productContext:
-        'LinguaFlow expands Fivers Corp’s digital product exploration into interactive education, applying clean interface discipline to everyday skill building.',
+        'LinguaFlow extends Fivers Corp’s product work into language education and everyday study habits.',
       relatedIds: ['veluna', 'fivers-digital-office', 'fiveclip'],
       seo: {
-        title: 'LinguaFlow — Language Learning Platform | Fivers Corp',
+        title: 'LinguaFlow — Language Learning Web App | Fivers Corp',
         description:
-          'LinguaFlow is an in-development language learning platform by Fivers Corp exploring interactive, distraction-free, technology-assisted study.',
+          'LinguaFlow is an in-development language learning web application by Fivers Corp for calm, contextual study.',
       },
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
@@ -553,9 +556,9 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'FiveClip',
       subtitle: 'Digital Media & Content Workflows',
       positioning:
-        'An experimental media workflow initiative investigating AI-assisted content clipping and digital publishing.',
+        'An experimental media workflow project exploring AI-assisted content clipping and publishing.',
       description:
-        'An experimental platform exploring AI-assisted content clipping and media workflows.',
+        'An experimental workflow tool exploring AI-assisted video segmentation and multi-format content prep.',
       focusArea: 'Digital Media & Content Systems',
       status: 'EXPERIMENT',
       category: 'Media Experiment',
@@ -567,49 +570,48 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       overview: {
         whatItIs:
-          'FiveClip is an experimental digital media project inside Fivers Corp examining how AI and software can assist with content clipping and multi-format media workflows.',
+          'FiveClip is an experimental media project inside Fivers Corp examining how software can speed up clipping long-form content.',
         problemAddressed:
-          'Repurposing long-form media into concise, structured segments manually takes significant editorial time and repetitive effort.',
+          'Repurposing long-form recordings into concise short-form clips manually takes repetitive editing effort.',
         intendedFor:
-          'Internal media workflow exploration and digital publishing research at Fivers Corp.',
+          'Internal media workflow trials and content publishing research at Fivers Corp.',
         whyItExists:
-          'To test whether applied AI and structured tooling can meaningfully accelerate content preparation while preserving human editorial judgment.',
+          'To evaluate where automated assistance saves preparation time while keeping human editorial review in control.',
       },
       capabilities: [
         {
           title: 'Content Segmentation Exploration',
           description:
-            'Tests structured approaches to identifying and extracting focused short-form highlights from longer material.',
+            'Tests ways to flag and extract concise short-form highlights from longer recordings.',
         },
         {
           title: 'AI-Assisted Editorial Testing',
           description:
-            'Evaluates where automated assistance helps draft, organize, or prepare media workflows for human review.',
+            'Evaluates automated drafting and caption prep ahead of human review.',
         },
         {
           title: 'Multi-Format Publishing Research',
           description:
-            'Explores repeatable pipelines for adapting content cleanly across modern digital formats.',
+            'Tests repeatable workflows for adapting clips across social and web formats.',
         },
       ],
       statusDetail: {
         summary:
-          'FiveClip is an active experiment rather than an established commercial platform. Scope and direction remain exploratory.',
-        availability:
-          'Experiment — exploratory initiative within Fivers Corp.',
+          'FiveClip is an active internal experiment rather than an established commercial platform.',
+        availability: 'Experiment — exploratory initiative within Fivers Corp.',
       },
       technologyApproach: {
         summary:
-          'Investigates applied AI and workflow automation applied to digital media processing, keeping final creative judgment firmly human-led.',
+          'Combines media processing automation with applied AI while leaving final creative decisions to human editors.',
         relatedCapabilityLabel: 'Applied AI & Digital Media',
       },
       productContext:
-        'FiveClip reflects Fivers Corp’s willingness to run focused, low-overhead experiments in digital media and content systems before deciding what merits deeper product investment.',
+        'FiveClip reflects Fivers Corp’s habit of testing lightweight workflow tools before committing to full product launches.',
       relatedIds: ['fivers-digital-office', 'linguaflow', 'forex-agent'],
       seo: {
-        title: 'FiveClip — Digital Media & Content Workflow | Fivers Corp',
+        title: 'FiveClip — Media Workflow Experiment | Fivers Corp',
         description:
-          'FiveClip is an experimental Fivers Corp initiative exploring AI-assisted content clipping and structured digital media workflows.',
+          'FiveClip is an experimental Fivers Corp initiative testing AI-assisted content clipping and media workflows.',
       },
       snapshots: PRODUCT_SNAPSHOTS.fiveclip,
     },
@@ -618,68 +620,68 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       slug: 'forex-agent',
       route: '/products/forex-agent',
       name: 'Forex Agent',
-      subtitle: 'Market Research & Analysis',
+      subtitle: 'Experimental Market Research',
       positioning:
-        'An experimental internal system exploring AI-assisted market research, structured analysis, and trading workflows.',
+        'An internal experimental market research tool for summarizing economic updates and analytical checklists.',
       description:
-        'An experimental system exploring AI-assisted market research, analysis, and trading workflows.',
+        'An experimental market research system for organizing macroeconomic notes and analytical checklists internally.',
       focusArea: 'Market Research & Data Analysis',
       status: 'EXPERIMENT',
-      category: 'Market Research',
+      category: 'Experimental Market Research',
       icon: 'forex',
       highlights: [
-        'Structured market context synthesis',
-        'AI-assisted analytical research workflows',
-        'Exploratory decision-support tooling',
+        'Market context synthesis for internal study',
+        'Repeatable analytical research checklists',
+        'Human-reviewed decision-support notes',
       ],
       overview: {
         whatItIs:
-          'Forex Agent is an exploratory research and analysis experiment developed within Fivers Corp to study how structured data workflows and AI can organize market information.',
+          'Forex Agent is an internal research experiment developed within Fivers Corp to study how software and AI can organize macroeconomic notes.',
         problemAddressed:
-          'Macroeconomic news, price context, and market notes are fragmented across sources, making disciplined research review slow and inconsistent.',
+          'Economic releases and market commentary are scattered across sources, making consistent research review slow.',
         intendedFor:
-          'Internal market research exploration and analytical workflow testing within Fivers Corp — not a public advisory service or automated profit system.',
+          'Internal research workflow testing within Fivers Corp — not a public advisory service or automated profit system.',
         whyItExists:
-          'To study structured data synthesis, risk-aware analytical tooling, and decision-support workflows in a demanding real-time information domain.',
+          'To test research summarization and risk-aware documentation habits in fast-moving information environments.',
       },
       capabilities: [
         {
           title: 'Market Context Synthesis',
           description:
-            'Experiments with organizing macroeconomic and market observations into structured, readable summaries.',
+            'Experiments with organizing macroeconomic releases and price observations into readable internal briefs.',
         },
         {
           title: 'Analytical Research Workflows',
           description:
-            'Tests repeatable checklists and AI-assisted research preparation to support disciplined review.',
+            'Tests repeatable research checklists to support disciplined human review.',
         },
         {
           title: 'Exploratory Decision Support',
           description:
-            'Focuses on structuring information clarity for human evaluation rather than claiming autonomous trading certainty.',
+            'Focuses on presenting clearer context for human evaluation without claiming predictive certainty.',
         },
       ],
       statusDetail: {
         summary:
-          'Forex Agent is strictly an internal experiment. It is not a commercial product, financial advisor, or guaranteed trading system.',
+          'Forex Agent is strictly an internal experiment. It is not a commercial product, financial advisor, or guaranteed system.',
         availability:
           'Internal Experiment — subject to strict market risk limitations.',
       },
       technologyApproach: {
         summary:
-          'Explores structured data organization and applied AI synthesis for research workflows, paired with explicit human oversight and risk awareness.',
+          'Explores structured data organization and applied AI synthesis for research workflows under human oversight.',
         relatedCapabilityLabel: 'Data & Intelligence',
       },
       productContext:
-        'Forex Agent aligns with Fivers Corp’s Capital, Investment & Trading and Data & Business Intelligence exploration — testing analytical rigor without exaggerating claims.',
+        'Forex Agent explores analytical research tooling inside Fivers Corp with explicit risk boundaries.',
       relatedIds: ['financial-tracker', 'fiveclip', 'fivers-digital-office'],
       seo: {
-        title: 'Forex Agent — Market Research & Analysis | Fivers Corp',
+        title: 'Forex Agent — Experimental Market Research | Fivers Corp',
         description:
-          'Forex Agent is an experimental Fivers Corp project exploring AI-assisted market research and structured analysis workflows. For internal research only.',
+          'Forex Agent is an experimental Fivers Corp internal market research project. Not investment advice.',
       },
       disclaimer:
-        'Risk Disclaimer: Forex Agent is an internal research and analysis experiment. Foreign exchange and financial market trading involve substantial risk of loss and are not suitable for every individual. Nothing presented here constitutes financial, trading, or investment advice.',
+        'Financial Risk Disclaimer: Forex Agent is an internal experimental market research project. Financial markets involve substantial risk of loss and are not suitable for every individual. Nothing presented here constitutes financial or investment advice.',
       snapshots: PRODUCT_SNAPSHOTS['forex-agent'],
     },
   ],
@@ -691,65 +693,66 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Veluna',
       subtitle: 'Platform Undangan Pernikahan & Acara Digital',
       positioning:
-        'Undangan pernikahan digital berbasis web dan pengelolaan pengalaman tamu untuk perayaan modern.',
+        'Platform undangan pernikahan digital berbasis web dengan fitur RSVP dan jadwal acara untuk tamu.',
       description:
-        'Platform undangan berbasis web dan pengalaman tamu yang dirancang untuk pernikahan modern dan perayaan terkurasi.',
+        'Platform web untuk membuat undangan pernikahan digital dan mengelola konfirmasi kehadiran tamu lewat satu tautan.',
       focusArea: 'Produk Digital & Perangkat Lunak Konsumen',
       status: 'LIVE',
       category: 'Platform Acara',
       icon: 'veluna',
       highlights: [
-        'Undangan pernikahan digital yang terstruktur',
-        'Pengelolaan RSVP dan kehadiran tamu',
+        'Undangan pernikahan digital yang rapi di ponsel',
+        'Pengelolaan RSVP dan daftar kehadiran tamu',
         'Tampilan editorial responsif di berbagai perangkat',
       ],
       overview: {
         whatItIs:
-          'Veluna adalah platform web konsumen yang aktif dari Fivers Corp untuk mempublikasikan undangan pernikahan digital dan menyusun informasi acara tamu dalam satu tautan yang mudah diakses.',
+          'Veluna adalah platform web konsumen aktif dari Fivers Corp untuk mempublikasikan undangan pernikahan digital dan informasi acara tamu dalam satu tautan.',
         problemAddressed:
-          'Undangan cetak dan pesan obrolan yang tersebar menyulitkan penyampaian pembaruan jadwal, detail lokasi, dan pencatatan konfirmasi kehadiran tamu secara rapi di perangkat seluler.',
+          'Undangan cetak dan pesan obrolan yang tersebar menyulitkan penyampaian pembaruan jadwal, lokasi, dan pencatatan kehadiran tamu di ponsel.',
         intendedFor:
-          'Pasangan, keluarga, dan penyelenggara acara yang menginginkan undangan digital serta koordinasi tamu yang rapi dan nyaman diakses melalui ponsel.',
+          'Pasangan, keluarga, dan penyelenggara acara yang membutuhkan undangan digital serta koordinasi tamu yang rapi.',
         whyItExists:
-          'Menghadirkan alternatif digital yang tertata dan praktis dibanding selebaran statis atau pesan yang terpecah, sekaligus memperkuat kapabilitas produk web konsumen Fivers Corp.',
+          'Menghadirkan alternatif web yang bersih dan mudah dibuka dibanding selebaran statis atau pesan grup yang berantakan.',
       },
       capabilities: [
         {
           title: 'Penyajian Undangan Digital',
           description:
-            'Menampilkan kisah pasangan, jadwal rangkaian acara, dan detail lokasi dalam tata letak mobile-first yang terstruktur.',
+            'Menampilkan cerita pasangan, jadwal acara, dan detail lokasi dalam tata letak yang nyaman dibuka di ponsel.',
         },
         {
           title: 'Koordinasi RSVP & Tamu',
           description:
-            'Mengumpulkan konfirmasi kehadiran dengan rapi agar tuan rumah dapat memperkirakan kesiapan acara secara lebih teratur.',
+            'Mengumpulkan konfirmasi kehadiran tamu secara langsung agar tuan rumah tidak perlu merekap manual dari pesan obrolan.',
         },
         {
           title: 'Distribusi Tautan Web',
           description:
-            'Dibagikan melalui tautan web standar yang langsung terbuka di peramban ponsel maupun desktop tanpa perlu memasang aplikasi.',
+            'Dibagikan melalui tautan web standar yang langsung terbuka di peramban ponsel maupun desktop tanpa memasang aplikasi.',
         },
       ],
       statusDetail: {
         summary:
-          'Veluna merupakan platform digital aktif (LIVE) dalam portofolio produk Fivers Corp.',
+          'Veluna merupakan platform digital aktif (LIVE) di bawah naungan Fivers Corp.',
         availability:
-          'Tersedia sebagai produk aktif Fivers Corp. Hubungi kami melalui halaman Kontak untuk pertanyaan atau kolaborasi.',
+          'Tersedia online di veluna.fiverscorp.site. Hubungi kami melalui halaman Kontak untuk pertanyaan atau kerja sama.',
       },
       technologyApproach: {
         summary:
-          'Dibangun dengan arsitektur web responsif modern yang memprioritaskan kecepatan muat di ponsel, tipografi editorial yang bersih, dan interaksi tamu yang mudah.',
+          'Dibangun dengan arsitektur web responsif yang mengutamakan kecepatan muat di ponsel, tipografi rapi, dan alur RSVP langsung.',
         relatedCapabilityLabel: 'Perangkat Lunak & Sistem',
       },
       productContext:
-        'Veluna menunjukkan bagaimana Fivers menerapkan rekayasa perangkat lunak dan desain editorial pada momen sosial dan keluarga sehari-hari, mengubah kebutuhan koordinasi praktis menjadi produk digital yang bersih.',
+        'Veluna menunjukkan penerapan rekayasa web dan desain antarmuka Fivers Corp untuk kebutuhan acara sehari-hari.',
       relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
       seo: {
-        title: 'Veluna — Platform Undangan Pernikahan & Acara Digital | Fivers Corp',
+        title: 'Veluna — Platform Undangan Pernikahan Digital | Fivers Corp',
         description:
-          'Veluna adalah platform undangan pernikahan dan acara digital aktif dari Fivers Corp untuk menyusun pengalaman undangan web modern dan koordinasi tamu.',
+          'Veluna adalah platform undangan pernikahan dan acara digital aktif dari Fivers Corp untuk mengelola undangan web dan RSVP tamu.',
       },
       url: 'https://veluna.fiverscorp.site/',
+      visitLabel: 'Buka Veluna',
       snapshots: PRODUCT_SNAPSHOTS.veluna,
     },
     {
@@ -757,67 +760,68 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       slug: 'financial-tracker',
       route: '/products/financial-tracker',
       name: 'Financial Tracker',
-      subtitle: 'Platform Keuangan Pribadi',
+      subtitle: 'Aplikasi Keuangan Pribadi',
       positioning:
-        'Perangkat lunak keuangan pribadi yang berfokus pada visibilitas arus kas, penganggaran, dan kebiasaan finansial disiplin.',
+        'Aplikasi web keuangan pribadi untuk mencatat arus kas harian, anggaran bulanan, dan pola pengeluaran.',
       description:
-        'Aplikasi keuangan pribadi terstruktur yang berfokus pada visibilitas arus kas, penganggaran, dan kebiasaan finansial yang disiplin.',
+        'Aplikasi web keuangan pribadi untuk memantau arus kas harian, mengatur anggaran bulanan, dan melihat pola pengeluaran.',
       focusArea: 'Perangkat Lunak Konsumen & Utilitas Pribadi',
       status: 'LIVE',
       category: 'Keuangan Pribadi',
       icon: 'finance',
       highlights: [
-        'Kategorisasi pemasukan dan pengeluaran',
+        'Kategorisasi pemasukan dan pengeluaran harian',
         'Ringkasan arus kas bulanan yang jelas',
-        'Alur pencatatan anggaran harian yang ringan',
+        'Alur pencatatan anggaran yang ringan',
       ],
       overview: {
         whatItIs:
-          'Financial Tracker adalah aplikasi web keuangan pribadi yang aktif dari Fivers Corp untuk membantu pencatatan dan peninjauan aktivitas keuangan harian secara terstruktur.',
+          'Financial Tracker adalah aplikasi web keuangan pribadi aktif dari Fivers Corp untuk mencatat pemasukan dan pengeluaran harian.',
         problemAddressed:
-          'Banyak alat keuangan pribadi terasa terlalu rumit dengan istilah akuntansi atau justru tersebar di catatan terpisah sehingga kebiasaan mencatat sulit bertahan.',
+          'Banyak aplikasi keuangan terasa rumit dengan istilah akuntansi atau justru membuat catatan tersebar di catatan ponsel dan spreadsheet.',
         intendedFor:
-          'Individu yang menginginkan kejelasan atas pemasukan, pengeluaran rutin, dan kebiasaan anggaran bulanan.',
+          'Individu yang menginginkan gambaran jelas atas pemasukan, pengeluaran rutin, dan anggaran bulanan.',
         whyItExists:
-          'Mewujudkan prinsip Fivers Corp — teknologi harus menciptakan daya ungkit, bukan kerumitan — ke dalam utilitas pribadi sehari-hari.',
+          'Membuat kebiasaan mencatat keuangan pribadi menjadi cepat, ringan, dan mudah dijaga setiap hari.',
       },
       capabilities: [
         {
           title: 'Kategorisasi Pemasukan & Pengeluaran',
           description:
-            'Mengelompokkan arus masuk dan keluar ke kategori yang jelas untuk pencatatan harian yang rapi.',
+            'Mengelompokkan uang masuk dan keluar ke kategori yang jelas untuk pencatatan harian yang rapi.',
         },
         {
           title: 'Visibilitas Arus Kas Bulanan',
           description:
-            'Merangkum pola pengeluaran dan saldo bulanan agar pengguna dapat melihat ke mana dana benar-benar mengalir.',
+            'Merangkum pola pengeluaran dan sisa saldo bulanan agar pengguna tahu ke mana dana mengalir.',
         },
         {
           title: 'Alur Pencatatan Harian yang Ringan',
           description:
-            'Dirancang agar cepat digunakan sehari-hari sehingga kebiasaan pencatatan tetap konsisten dalam jangka panjang.',
+            'Dirancang agar cepat dipakai setiap hari sehingga kebiasaan mencatat tetap terjaga dalam jangka panjang.',
         },
       ],
       statusDetail: {
         summary:
-          'Financial Tracker adalah platform utilitas pribadi yang berstatus aktif (LIVE) di ekosistem Fivers Corp.',
+          'Financial Tracker adalah aplikasi keuangan pribadi berstatus aktif (LIVE) milik Fivers Corp.',
         availability:
-          'Aktif sebagai bagian dari ekosistem produk Fivers Corp. Pertanyaan terkait platform ini dapat dikirim melalui halaman Kontak.',
+          'Tersedia online di financialtracker.fiverscorp.site. Pertanyaan terkait aplikasi ini dapat dikirim lewat halaman Kontak.',
       },
       technologyApproach: {
         summary:
-          'Dirancang sebagai aplikasi web ringan dan terstruktur dengan fokus pada kerapian data, keterbacaan angka, dan akses responsif di ponsel maupun desktop.',
+          'Dirancang sebagai aplikasi web responsif dengan tabel data yang bersih, keterbacaan angka tinggi, dan akses cepat di ponsel maupun desktop.',
         relatedCapabilityLabel: 'Data & Inteligensi',
       },
       productContext:
-        'Financial Tracker mencerminkan perhatian Fivers Corp pada praktik data yang terstruktur — memulai dari kejelasan finansial pribadi sebagai fondasi sebelum memperluas kebiasaan analitis ke konteks bisnis.',
+        'Financial Tracker menjadi produk nyata Fivers Corp yang berfokus pada kerapian data keuangan pribadi.',
       relatedIds: ['veluna', 'fivers-digital-office', 'forex-agent'],
       seo: {
-        title: 'Financial Tracker — Platform Keuangan Pribadi | Fivers Corp',
+        title: 'Financial Tracker — Aplikasi Keuangan Pribadi | Fivers Corp',
         description:
-          'Financial Tracker adalah platform keuangan pribadi aktif dari Fivers Corp untuk visibilitas arus kas, penganggaran, dan kebiasaan finansial yang disiplin.',
+          'Financial Tracker adalah aplikasi web keuangan pribadi aktif dari Fivers Corp untuk mencatat arus kas dan anggaran bulanan.',
       },
       url: 'https://financialtracker.fiverscorp.site/',
+      visitLabel: 'Buka Financial Tracker',
       snapshots: PRODUCT_SNAPSHOTS['financial-tracker'],
     },
     {
@@ -827,65 +831,65 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Fivers Digital Office',
       subtitle: 'Ruang Kerja Digital Internal',
       positioning:
-        'Ruang kerja digital internal yang terus berkembang untuk mengeksplorasi dukungan AI, perangkat lunak, dan otomasi pada operasional perusahaan.',
+        'Ruang kerja internal yang sedang dikembangkan untuk menyatukan dokumentasi, catatan proyek, dan alur kerja berbantuan AI.',
       description:
-        'Platform internal yang terus berkembang untuk mengeksplorasi bagaimana AI, perangkat lunak, dan otomasi dapat mendukung operasional perusahaan.',
+        'Platform ruang kerja internal yang sedang dibangun untuk menyatukan dokumentasi proyek dan alur kerja berbantuan AI.',
       focusArea: 'Sistem & Operasional Internal',
       status: 'IN DEVELOPMENT',
       category: 'Ruang Kerja Digital',
       icon: 'office',
       highlights: [
-        'Koordinasi dan dokumentasi internal terpadu',
-        'Dukungan riset dan alur kerja berbantuan AI',
-        'Dibangun sesuai kebutuhan harian perusahaan',
+        'Koordinasi catatan dan dokumentasi internal',
+        'Dukungan riset dan ringkasan berbantuan AI',
+        'Dibangun sesuai kebutuhan tim kecil Fivers Corp',
       ],
       overview: {
         whatItIs:
-          'Fivers Digital Office adalah konsep operasi dan inisiatif perangkat lunak ruang kerja internal yang saat ini sedang dikembangkan di dalam Fivers Corp.',
+          'Fivers Digital Office adalah ruang kerja digital internal yang saat ini sedang dikembangkan di Fivers Corp.',
         problemAddressed:
-          'Perusahaan kecil yang menjalankan pengembangan perangkat lunak, eksperimen riset, dan konteks bisnis nyata membutuhkan cara yang tertata untuk menyatukan pengetahuan, alur kerja, dan keputusan tanpa birokrasi berlebih.',
+          'Tim kecil yang mengerjakan perangkat lunak, riset, dan operasional lapangan membutuhkan satu tempat untuk merapikan catatan tanpa kerumitan alat enterprise.',
         intendedFor:
-          'Operasional internal Fivers Corp dan koordinasi antar-inisiatif — tidak diposisikan sebagai produk SaaS komersial eksternal pada tahap ini.',
+          'Kebutuhan koordinasi internal Fivers Corp — belum dipasarkan sebagai layanan SaaS publik.',
         whyItExists:
-          'Untuk menguji dan menerapkan alur kerja berbantuan AI serta alat internal di Fivers Corp terlebih dahulu sebelum mempertimbangkan penerapan yang lebih luas.',
+          'Untuk menguji alur kerja berbantuan AI dan perangkat internal pada pekerjaan harian tim sendiri.',
       },
       capabilities: [
         {
           title: 'Koordinasi & Dokumentasi Internal',
           description:
-            'Menyatukan catatan proyek, konteks operasional, dan dokumentasi internal dalam satu lingkungan terstruktur.',
+            'Menyatukan catatan proyek, informasi operasional, dan dokumentasi kerja dalam satu lingkungan rapi.',
         },
         {
           title: 'Dukungan Riset Berbantuan AI',
           description:
-            'Mengeksplorasi sintesis informasi yang dipimpin manusia dan dibantu AI untuk mempercepat riset latar belakang serta analisis terstruktur.',
+            'Membantu tim merangkum materi riset dan menyusun catatan mingguan di bawah pengawasan manusia.',
         },
         {
           title: 'Uji Coba Otomasi Alur Kerja',
           description:
-            'Menguji pola otomasi ringan untuk mengurangi pekerjaan administratif yang berulang.',
+            'Menguji alur otomasi ringan guna mengurangi pekerjaan administratif yang berulang.',
         },
       ],
       statusDetail: {
         summary:
-          'Saat ini dalam pengembangan internal aktif (IN DEVELOPMENT). Inisiatif ini adalah ruang kerja internal perusahaan, bukan produk SaaS komersial yang telah dirilis ke publik.',
-        availability:
-          'Internal / Dalam Pengembangan di Fivers Corp.',
+          'Saat ini dalam pengembangan internal aktif (IN DEVELOPMENT) dan digunakan khusus untuk kebutuhan tim internal.',
+        availability: 'Internal / Dalam Pengembangan di Fivers Corp.',
       },
       technologyApproach: {
         summary:
-          'Memadukan arsitektur ruang kerja berbasis web dengan AI terapan dan otomasi alur kerja, dengan prinsip dipimpin manusia, didukung teknologi, dan dibantu AI.',
+          'Memadukan arsitektur ruang kerja web dengan ringkasan AI terapan di bawah kendali langsung tim.',
         relatedCapabilityLabel: 'AI Terapan & Otomasi',
       },
       productContext:
-        'Fivers Digital Office berada langsung di inti Fivers Corp — menjadi lingkungan uji nyata tempat sistem perangkat lunak dan bantuan AI diterapkan pada pekerjaan perusahaan sehari-hari.',
+        'Fivers Digital Office menjadi tempat uji internal bagi alur kerja perangkat lunak dan bantuan AI sebelum dipakai lebih luas.',
       relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
       seo: {
-        title: 'Fivers Digital Office — Ruang Kerja Digital Internal | Fivers Corp',
+        title: 'Fivers Digital Office — Ruang Kerja Internal | Fivers Corp',
         description:
-          'Fivers Digital Office adalah konsep ruang kerja digital internal yang sedang dikembangkan di Fivers Corp untuk koordinasi operasional berbantuan AI.',
+          'Fivers Digital Office adalah ruang kerja digital internal yang dikembangkan Fivers Corp untuk dokumentasi dan alur kerja AI.',
       },
       url: 'https://office.fiverscorp.site/',
+      visitLabel: 'Buka Fivers Digital Office',
       snapshots: PRODUCT_SNAPSHOTS['fivers-digital-office'],
     },
     {
@@ -893,65 +897,64 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       slug: 'linguaflow',
       route: '/products/linguaflow',
       name: 'LinguaFlow',
-      subtitle: 'Platform Pembelajaran Bahasa',
+      subtitle: 'Aplikasi Pembelajaran Bahasa',
       positioning:
-        'Platform pembelajaran bahasa yang sedang dikembangkan dengan fokus pada latihan interaktif, praktis, dan terbantu teknologi.',
+        'Aplikasi pembelajaran bahasa yang sedang dikembangkan dengan fokus pada latihan membaca kontekstual tanpa gangguan.',
       description:
-        'Platform pembelajaran bahasa digital yang mengeksplorasi pengalaman belajar interaktif berbantuan teknologi.',
+        'Aplikasi belajar bahasa yang sedang dibangun untuk membantu latihan frasa kontekstual dengan tampilan yang tenang.',
       focusArea: 'EdTech & Perangkat Lunak Interaktif',
       status: 'IN DEVELOPMENT',
       category: 'Pembelajaran Bahasa',
       icon: 'lingua',
       highlights: [
-        'Sesi belajar kontekstual yang interaktif',
-        'Latihan kosakata dan pemahaman terstruktur',
-        'Lingkungan belajar bersih bebas distraksi',
+        'Sesi belajar frasa berbasis konteks nyata',
+        'Latihan kosakata dan pemahaman berkala',
+        'Antarmuka tenang bebas distraksi',
       ],
       overview: {
         whatItIs:
-          'LinguaFlow adalah inisiatif perangkat lunak pembelajaran bahasa digital yang sedang dikembangkan di Fivers Corp.',
+          'LinguaFlow adalah aplikasi web pembelajaran bahasa yang sedang dikembangkan di Fivers Corp.',
         problemAddressed:
-          'Banyak aplikasi belajar bahasa mengandalkan gamifikasi yang ramai alih-alih latihan kontekstual yang tenang dan terarah untuk membangun pemahaman nyata.',
+          'Banyak aplikasi bahasa mengandalkan gamifikasi yang ramai sehingga pembelajar sulit fokus memahami frasa dalam konteks nyata.',
         intendedFor:
-          'Pembelajar mandiri yang menginginkan alur belajar digital yang bersih, terstruktur, dan fokus pada pemahaman bahasa praktis.',
+          'Pembelajar mandiri yang menginginkan sesi belajar membaca dan kosakata yang tenang dan terarah.',
         whyItExists:
-          'Untuk mengeksplorasi bagaimana perangkat lunak interaktif dan teknologi bahasa modern dapat mendukung kebiasaan belajar yang lebih fokus.',
+          'Menguji bagaimana antarmuka web yang bersih membantu membangun rutinitas belajar bahasa harian.',
       },
       capabilities: [
         {
           title: 'Sesi Belajar Kontekstual',
           description:
-            'Menyusun latihan berbasis frasa bermakna dan konteks nyata, bukan sekadar daftar kata yang terpisah.',
+            'Menyusun latihan dari frasa sehari-hari dan dialog singkat, bukan sekadar daftar kata terpisah.',
         },
         {
-          title: 'Latihan Kosakata & Pemahaman Terstruktur',
+          title: 'Latihan Kosakata & Pemahaman',
           description:
-            'Mendukung pengulangan bertahap untuk membangun keakraban dan daya ingat yang konsisten.',
+            'Mendukung pengulangan bertahap agar kosakata baru lebih mudah diingat.',
         },
         {
           title: 'Antarmuka Bebas Distraksi',
           description:
-            'Dirancang dengan tipografi bersih dan ritme visual yang tenang agar pembelajar tetap fokus pada materi.',
+            'Dirancang dengan tipografi bersih dan tata letak lega agar perhatian pengguna tetap pada materi belajar.',
         },
       ],
       statusDetail: {
         summary:
-          'Saat ini dalam tahap pengembangan (IN DEVELOPMENT). Alur belajar inti dan struktur produk sedang dibangun dan disempurnakan.',
-        availability:
-          'Dalam Pengembangan — belum dirilis secara publik.',
+          'Saat ini dalam tahap pengembangan (IN DEVELOPMENT). Alur latihan inti dan antarmuka sedang dibangun.',
+        availability: 'Dalam Pengembangan — belum dirilis ke publik.',
       },
       technologyApproach: {
         summary:
-          'Dibangun dengan teknologi web interaktif modern dan alur pembelajaran terstruktur guna membantu proses latihan tanpa membebani pengguna.',
+          'Dibangun dengan teknologi web interaktif agar pengguna mendapatkan umpan balik latihan yang cepat dan jelas.',
         relatedCapabilityLabel: 'Perangkat Lunak & AI Terapan',
       },
       productContext:
-        'LinguaFlow memperluas eksplorasi produk digital Fivers Corp ke ranah edukasi interaktif dengan membawa disiplin antarmuka yang bersih ke pengembangan keterampilan harian.',
+        'LinguaFlow memperluas eksplorasi produk Fivers Corp ke ranah pendidikan digital.',
       relatedIds: ['veluna', 'fivers-digital-office', 'fiveclip'],
       seo: {
-        title: 'LinguaFlow — Platform Pembelajaran Bahasa | Fivers Corp',
+        title: 'LinguaFlow — Aplikasi Pembelajaran Bahasa | Fivers Corp',
         description:
-          'LinguaFlow adalah platform pembelajaran bahasa yang sedang dikembangkan oleh Fivers Corp untuk pengalaman belajar digital yang interaktif dan terfokus.',
+          'LinguaFlow adalah aplikasi pembelajaran bahasa yang sedang dikembangkan Fivers Corp untuk latihan frasa kontekstual.',
       },
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
@@ -962,63 +965,62 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'FiveClip',
       subtitle: 'Alur Kerja Media Digital & Konten',
       positioning:
-        'Inisiatif eksperimen alur kerja media yang meneliti pemotongan konten berbantuan AI dan publikasi digital.',
+        'Proyek eksperimen alur kerja media untuk memotong video panjang dan menyiapkan draf publikasi dengan bantuan AI.',
       description:
-        'Platform eksperimental yang mengeksplorasi pemotongan konten dan alur kerja media berbantuan AI.',
+        'Alat eksperimen untuk menjajaki pemotongan video format pendek dan persiapan publikasi multi-format berbantuan AI.',
       focusArea: 'Media Digital & Sistem Konten',
       status: 'EXPERIMENT',
       category: 'Eksperimen Media',
       icon: 'clip',
       highlights: [
-        'Eksplorasi segmentasi konten format pendek',
-        'Pengujian alur kerja editorial berbantuan AI',
-        'Riset publikasi digital multi-format',
+        'Segmentasi konten video berdurasi panjang',
+        'Penyusunan draf takarir berbantuan AI',
+        'Riset alur publikasi multi-format',
       ],
       overview: {
         whatItIs:
-          'FiveClip adalah proyek eksperimental media digital di Fivers Corp yang meneliti bagaimana AI dan perangkat lunak dapat membantu pemotongan konten serta alur kerja media multi-format.',
+          'FiveClip adalah proyek eksperimen media digital di Fivers Corp untuk mempercepat proses pemotongan video dan persiapan konten.',
         problemAddressed:
-          'Mengolah materi media berdurasi panjang menjadi potongan terstruktur secara manual membutuhkan waktu editorial dan tenaga berulang yang besar.',
+          'Mengolah rekaman video panjang menjadi beberapa klip singkat secara manual menyita banyak waktu tim editorial.',
         intendedFor:
-          'Eksplorasi alur kerja media internal dan riset publikasi digital di Fivers Corp.',
+          'Uji coba alur produksi media internal dan riset format publikasi di Fivers Corp.',
         whyItExists:
-          'Untuk menguji sejauh mana AI terapan dan alat terstruktur dapat mempercepat persiapan konten tanpa menggantikan penilaian editorial manusia.',
+          'Menilai sejauh mana bantuan otomasi dapat menghemat waktu persiapan tanpa mengorbankan kualitas penyuntingan manusia.',
       },
       capabilities: [
         {
-          title: 'Eksplorasi Segmentasi Konten',
+          title: 'Segmentasi Konten',
           description:
-            'Menguji pendekatan terstruktur untuk menandai dan mengekstrak bagian penting dari materi berdurasi panjang.',
+            'Menguji cara menandai dan mengekstrak bagian penting dari rekaman panjang menjadi klip singkat.',
         },
         {
           title: 'Pengujian Editorial Berbantuan AI',
           description:
-            'Mengevaluasi di mana bantuan otomatis mempercepat penyusunan draf dan pengorganisasian materi sebelum ditinjau manusia.',
+            'Membantu penyusunan draf ringkasan dan takarir sebelum ditinjau langsung oleh editor.',
         },
         {
           title: 'Riset Publikasi Multi-Format',
           description:
-            'Meneliti alur kerja berulang untuk menyesuaikan konten ke berbagai format digital modern.',
+            'Meneliti alur penyesuaian rasio dan format materi untuk berbagai kanal digital.',
         },
       ],
       statusDetail: {
         summary:
-          'FiveClip merupakan eksperimen aktif (EXPERIMENT), bukan platform komersial mapan. Ruang lingkup dan arahnya masih bersifat eksploratif.',
-        availability:
-          'Eksperimen — inisiatif eksplorasi di dalam Fivers Corp.',
+          'FiveClip berstatus eksperimen aktif (EXPERIMENT) untuk uji alur kerja internal, bukan produk komersial.',
+        availability: 'Eksperimen — inisiatif internal di Fivers Corp.',
       },
       technologyApproach: {
         summary:
-          'Meneliti penerapan AI terapan dan otomasi alur kerja pada pengolahan media digital sambil menjaga keputusan kreatif tetap di tangan manusia.',
+          'Memadukan otomasi pemrosesan media dengan tinjauan AI ringan sambil tetap menempatkan keputusan kreatif pada editor manusia.',
         relatedCapabilityLabel: 'AI Terapan & Media Digital',
       },
       productContext:
-        'FiveClip mencerminkan keterbukaan Fivers Corp menjalankan eksperimen yang ringkas dan terfokus di sistem media digital sebelum memutuskan investasi pengembangan lebih lanjut.',
+        'FiveClip menjadi eksperimen terarah di bidang media sebelum diputuskan apakah layak dikembangkan menjadi produk penuh.',
       relatedIds: ['fivers-digital-office', 'linguaflow', 'forex-agent'],
       seo: {
-        title: 'FiveClip — Alur Kerja Media Digital & Konten | Fivers Corp',
+        title: 'FiveClip — Eksperimen Alur Kerja Media | Fivers Corp',
         description:
-          'FiveClip adalah proyek eksperimen Fivers Corp yang mengeksplorasi pemotongan konten dan alur kerja media digital berbantuan AI.',
+          'FiveClip adalah eksperimen Fivers Corp yang menguji pemotongan konten dan persiapan media multi-format berbantuan AI.',
       },
       snapshots: PRODUCT_SNAPSHOTS.fiveclip,
     },
@@ -1027,68 +1029,68 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       slug: 'forex-agent',
       route: '/products/forex-agent',
       name: 'Forex Agent',
-      subtitle: 'Riset & Analisis Pasar',
+      subtitle: 'Riset Pasar Eksperimental',
       positioning:
-        'Sistem eksperimen internal yang meneliti riset pasar berbantuan AI, analisis terstruktur, dan alur kerja perdagangan.',
+        'Sistem riset pasar eksperimental internal untuk merangkum berita makroekonomi dan daftar periksa analisis.',
       description:
-        'Sistem eksperimental yang mengeksplorasi riset pasar, analisis, dan alur kerja perdagangan berbantuan AI.',
+        'Sistem riset pasar eksperimental berbantuan AI untuk merangkum berita makroekonomi dan catatan analisis internal.',
       focusArea: 'Riset Pasar & Analisis Data',
       status: 'EXPERIMENT',
-      category: 'Riset Pasar',
+      category: 'Riset Pasar Eksperimental',
       icon: 'forex',
       highlights: [
-        'Sintesis konteks pasar secara terstruktur',
-        'Alur kerja riset analitis berbantuan AI',
-        'Perangkat pendukung keputusan eksploratif',
+        'Rangkuman konteks makroekonomi untuk studi internal',
+        'Daftar periksa riset analitis yang konsisten',
+        'Catatan pendukung evaluasi manusia',
       ],
       overview: {
         whatItIs:
-          'Forex Agent adalah eksperimen riset dan analisis di Fivers Corp yang mempelajari bagaimana alur data terstruktur dan AI dapat membantu merangkum informasi pasar.',
+          'Forex Agent adalah sistem riset pasar eksperimental internal di Fivers Corp untuk merangkum berita ekonomi dan catatan analisis.',
         problemAddressed:
-          'Berita makroekonomi, konteks harga, dan catatan pasar tersebar di banyak sumber sehingga peninjauan riset secara disiplin sering lambat dan tidak konsisten.',
+          'Rilis data makroekonomi dan catatan pasar tersebar di banyak sumber sehingga peninjauan riset rutin memakan waktu lama.',
         intendedFor:
-          'Eksplorasi riset pasar internal dan pengujian alur analitis di Fivers Corp — bukan layanan penasihat publik ataupun sistem profit otomatis.',
+          'Studi dan pengujian alur riset pasar eksperimental di internal Fivers Corp — bukan layanan penasihat publik atau sistem otomatis.',
         whyItExists:
-          'Untuk mempelajari sintesis data terstruktur, alat analisis sadar risiko, dan alur dukungan keputusan pada domain informasi waktu-nyata yang menantang.',
+          'Mempelajari bagaimana AI dapat merangkum konteks data ekonomi dengan tetap menjaga kesadaran risiko yang ketat.',
       },
       capabilities: [
         {
-          title: 'Sintesis Konteks Pasar',
+          title: 'Rangkuman Konteks Pasar',
           description:
-            'Bereksperimen merangkum perkembangan makroekonomi dan observasi pasar menjadi ringkasan yang mudah dibaca.',
+            'Mencoba merangkum rilis berita makroekonomi dan pergerakan harga menjadi catatan internal yang mudah dibaca.',
         },
         {
           title: 'Alur Kerja Riset Analitis',
           description:
-            'Menguji daftar periksa berulang dan persiapan riset berbantuan AI untuk mendukung peninjauan yang disiplin.',
+            'Menguji daftar periksa riset berulang untuk membantu peninjauan data secara disiplin.',
         },
         {
-          title: 'Dukungan Keputusan Eksploratif',
+          title: 'Dukungan Evaluasi Manusia',
           description:
-            'Berfokus pada kejelasan struktur informasi bagi evaluasi manusia, bukan klaim kepastian perdagangan otomatis.',
+            'Berfokus pada kejelasan penyajian data bagi pembaca manusia tanpa mengklaim kepastian hasil.',
         },
       ],
       statusDetail: {
         summary:
-          'Forex Agent sepenuhnya merupakan eksperimen internal. Ini bukan produk komersial, penasihat keuangan, ataupun sistem jaminan keuntungan.',
+          'Forex Agent sepenuhnya merupakan eksperimen internal. Ini bukan produk komersial, penasihat keuangan, ataupun layanan rekomendasi.',
         availability:
-          'Eksperimen Internal — tunduk pada batas risiko pasar yang ketat.',
+          'Eksperimen Internal — tunduk pada batas risiko finansial yang ketat.',
       },
       technologyApproach: {
         summary:
-          'Mengeksplorasi pengorganisasian data terstruktur dan sintesis AI terapan untuk alur riset dengan pengawasan manusia serta kesadaran risiko.',
+          'Menguji pengumpulan catatan ekonomi dan ringkasan AI terapan untuk riset internal di bawah pengawasan manusia.',
         relatedCapabilityLabel: 'Data & Inteligensi',
       },
       productContext:
-        'Forex Agent sejalan dengan eksplorasi Capital, Investment & Trading serta Data & Business Intelligence di Fivers Corp — menguji ketajaman analitis tanpa melebih-lebihkan klaim.',
+        'Forex Agent merupakan bagian dari eksperimen analisis data internal di Fivers Corp dengan batasan risiko yang jelas.',
       relatedIds: ['financial-tracker', 'fiveclip', 'fivers-digital-office'],
       seo: {
-        title: 'Forex Agent — Riset & Analisis Pasar | Fivers Corp',
+        title: 'Forex Agent — Riset Pasar Eksperimental | Fivers Corp',
         description:
-          'Forex Agent adalah eksperimen Fivers Corp yang mengeksplorasi riset pasar dan alur kerja analisis berbantuan AI. Hanya untuk pembelajaran internal.',
+          'Forex Agent adalah eksperimen riset pasar internal Fivers Corp untuk merangkum catatan makroekonomi. Bukan saran investasi.',
       },
       disclaimer:
-        'Penafian Risiko: Forex Agent merupakan eksperimen riset dan analisis internal. Perdagangan valuta asing dan pasar keuangan mengandung risiko kerugian yang signifikan dan tidak cocok untuk semua orang. Informasi ini bukan merupakan saran keuangan, perdagangan, atau investasi.',
+        'Penafian Risiko Finansial: Forex Agent merupakan eksperimen riset pasar internal. Aktivitas di pasar keuangan mengandung risiko kerugian yang besar dan tidak cocok untuk semua orang. Informasi di halaman ini bukan merupakan saran keuangan maupun saran investasi.',
       snapshots: PRODUCT_SNAPSHOTS['forex-agent'],
     },
   ],
@@ -1101,106 +1103,108 @@ export const BUSINESSES_DATA: Record<Language, RealBusiness[]> = {
       slug: 'agriculture',
       route: '/businesses/agriculture',
       title: 'Agriculture',
-      subtitle: 'Field Operations & Agricultural Activities',
+      subtitle: 'Rice & Red Onion Farming',
       location: 'Brebes, Central Java, Indonesia',
       description:
-        'Family agricultural activities including rice and red onion farming in Brebes, Central Java — shaped by seasonal cycles, land management, and local market realities.',
+        'Family-run rice and red onion farming in Brebes following seasonal planting cycles and local harvests. Independent field operations.',
       operationalFocus: [
         'Rice and red onion cultivation in Brebes',
-        'Seasonal planning and field land management',
-        'Engagement with local agricultural market cycles',
+        'Seasonal planting and field care routines',
+        'Direct participation in local harvest cycles',
       ],
       futureOpportunities: [
-        'Digital brand presence & product storytelling',
-        'Online discoverability & digital market access',
-        'Structured operational records & data collection',
-        'Process monitoring & workflow clarity',
+        'Digital product profile & harvest origin showcase',
+        'Online discoverability for regional buyers',
+        'Digital planting & input logbooks',
+        'Seasonal task & yield tracking notes',
       ],
       overview:
-        'Alongside its core focus on software, applied AI, and digital products, Fivers Corp is connected to family-run agricultural activities in Brebes, Central Java, including rice and red onion cultivation.',
+        'Alongside building software and digital products, Fivers Corp stays connected to family-run rice and red onion farming in Brebes, Central Java.',
       currentActivitiesSummary:
-        'These agricultural activities operate as real-world family farming operations governed by planting seasons, weather conditions, field care, and local harvest cycles in Brebes. They remain independent physical operations rather than automated or AI-managed farms.',
+        'These agricultural operations run manually by family farmers following seasonal weather, irrigation, field maintenance, and harvest schedules in Brebes. They are physical operations today, not automated farms.',
       realWorldContext:
-        'For a technology-led company like Fivers Corp, staying close to real agricultural work provides grounded perspective: it reveals how physical operations actually run, where record-keeping is manual, and where simple digital tools might eventually create genuine practical value without adding complexity.',
+        'Staying close to physical farming gives our software team a clear view of how manual recordkeeping works on the ground and where simple digital tools could help later.',
       potentialApplications: [
         {
-          area: 'Digital Presence & Discoverability',
-          note: 'Potential future opportunity to present agricultural products and origin stories clearly online.',
+          area: 'Digital Presence & Origin Profile',
+          note: 'Planned showcase for presenting Brebes harvest identity and buyer inquiries online.',
         },
         {
-          area: 'Operational Records & Data Collection',
-          note: 'Exploratory opportunity to organize planting cycles, input logs, and seasonal notes digitally instead of relying solely on memory or paper.',
+          area: 'Digital Planting & Input Records',
+          note: 'Planned tool to replace scattered paper notes on seed, fertilizer, and planting dates.',
         },
         {
-          area: 'Process Monitoring & Workflow Clarity',
-          note: 'Potential long-term tooling to track recurring field tasks and seasonal schedules where simple digital tracking helps.',
+          area: 'Seasonal Schedule Tracking',
+          note: 'Planned lightweight checklist to keep recurring field maintenance organized across plots.',
         },
         {
-          area: 'Market Access & Process Optimization',
-          note: 'Future exploration of digital channels and clearer operational visibility if practical value is demonstrated.',
+          area: 'Direct Buyer Visibility',
+          note: 'Planned exploration of clearer seasonal harvest availability updates for regional buyers.',
         },
       ],
       seo: {
-        title: 'Agriculture — Real-World Context in Brebes | Fivers Corp',
+        title: 'Agriculture in Brebes — Rice & Red Onion Operations | Fivers Corp',
         description:
-          'Explore Fivers Corp’s connection to family-run rice and red onion agriculture in Brebes, Central Java, and potential future technology applications.',
+          'Family-run rice and red onion agriculture in Brebes, Central Java connected to Fivers Corp, covering current operations and future digital plans.',
       },
       image: FIVERS_IMAGES.onionBrebes,
       imageAlt:
         'Red onion and agricultural beds in Brebes, Central Java, Indonesia in natural morning light',
+      ctaLabel: 'Explore this farm →',
     },
     {
       id: 'layer-poultry',
       slug: 'layer-poultry',
       route: '/businesses/layer-poultry',
       title: 'Layer Poultry',
-      subtitle: 'Poultry Farming & Daily Operations',
+      subtitle: 'Egg Production & Coop Operations',
       location: 'Brebes, Central Java, Indonesia',
       description:
-        'Family-run layer poultry activities in Brebes, Central Java — grounded in daily farm discipline, flock care, and consistent operational routines.',
+        'Family-run layer poultry farm in Brebes managed through daily feeding schedules, flock care, and egg collection routines.',
       operationalFocus: [
-        'Daily layer flock care and farm routines',
-        'Consistent production and feed discipline',
-        'Practical, hands-on operational oversight',
+        'Daily layer flock care and coop sanitation',
+        'Consistent feeding schedule and egg collection',
+        'Hands-on daily monitoring by farm staff',
       ],
       futureOpportunities: [
-        'Digital production records & operational documentation',
-        'Routine monitoring & structured operational data',
-        'Process optimization where software adds value',
-        'Online presence, branding & market access',
+        'Daily digital egg yield & feed logbooks',
+        'Flock cycle & vaccination schedule reminders',
+        'Simple weekly feed-to-output summaries',
+        'Direct wholesale partner visibility online',
       ],
       overview:
-        'Fivers Corp is connected to family-run layer poultry farming operations in Brebes, Central Java — a production-oriented real-world activity centered on consistent daily care and farm discipline.',
+        'Fivers Corp is connected to a family-run layer poultry farm in Brebes, Central Java centered on daily egg production and consistent flock care.',
       currentActivitiesSummary:
-        'Day-to-day layer poultry farming depends on reliable feeding schedules, coop upkeep, flock health attention, and steady daily operational routines. These activities operate as hands-on family farm work today and are not presented as an AI-automated farm.',
+        'Daily operations rely on regular feed schedules, coop upkeep, flock health checks, and manual egg counting. It operates as a traditional hands-on farm today rather than an automated poultry facility.',
       realWorldContext:
-        'Daily livestock operations generate recurring observations around feed, production rhythm, and routine documentation. Observing these realities first-hand helps Fivers Corp evaluate where software, structured records, and practical digital visibility could eventually create leverage.',
+        'Daily egg counts and feed usage generate recurring numbers that are still tracked manually, helping us test practical ideas for lightweight farm logging software.',
       potentialApplications: [
         {
-          area: 'Operational & Production Records',
-          note: 'Potential future introduction of structured daily logs to track routine output and feed notes more consistently.',
+          area: 'Daily Production & Feed Logs',
+          note: 'Planned digital form for recording daily egg tray counts, feed intake, and flock notes consistently.',
         },
         {
-          area: 'Production Monitoring & Data Collection',
-          note: 'Exploratory opportunity to turn recurring daily farm observations into organized longitudinal records.',
+          area: 'Flock Health & Vaccination Schedules',
+          note: 'Planned calendar and reminder tracking for coop maintenance and recurring flock care.',
         },
         {
-          area: 'Reporting & Process Optimization',
-          note: 'Potential future lightweight summaries to help identify operational patterns over time where software proves useful.',
+          area: 'Weekly Feed-to-Yield Summaries',
+          note: 'Planned lightweight reporting view to spot production dips or feed efficiency trends early.',
         },
         {
-          area: 'Digital Visibility & Market Access',
-          note: 'Potential future digital presence and documentation to support commercial clarity.',
+          area: 'Digital Profile & Buyer Coordination',
+          note: 'Planned online presence to share daily stock availability clearly with local wholesale buyers.',
         },
       ],
       seo: {
-        title: 'Layer Poultry — Real-World Context in Brebes | Fivers Corp',
+        title: 'Layer Poultry Farm in Brebes — Daily Operations | Fivers Corp',
         description:
-          'Learn about the family-run layer poultry business context in Brebes, Central Java connected to Fivers Corp and potential future technology applications.',
+          'Family-run layer poultry farm in Brebes, Central Java connected to Fivers Corp, detailing daily farm routines and future digital plans.',
       },
       image: FIVERS_IMAGES.layerChicken,
       imageAlt:
         'Healthy brown layer chickens inside a clean naturally ventilated timber poultry house in Java',
+      ctaLabel: 'Explore this poultry farm →',
     },
   ],
   id: [
@@ -1209,106 +1213,108 @@ export const BUSINESSES_DATA: Record<Language, RealBusiness[]> = {
       slug: 'agriculture',
       route: '/businesses/agriculture',
       title: 'Pertanian',
-      subtitle: 'Operasional Lahan & Aktivitas Pertanian',
+      subtitle: 'Budidaya Padi & Bawang Merah',
       location: 'Brebes, Jawa Tengah, Indonesia',
       description:
-        'Aktivitas pertanian keluarga termasuk budidaya padi dan bawang merah di Brebes, Jawa Tengah — mengikuti siklus musim, pengelolaan lahan, dan dinamika pasar lokal.',
+        'Usaha tani keluarga untuk budidaya padi dan bawang merah di Brebes yang mengikuti musim tanam dan panen lokal. Operasional masih berjalan manual di lapangan.',
       operationalFocus: [
-        'Budidaya padi dan bawang merah di Brebes',
-        'Perencanaan musim tanam dan pengelolaan lahan',
-        'Keterlibatan langsung dengan siklus pasar lokal',
+        'Budidaya padi dan bawang merah di lahan Brebes',
+        'Perencanaan musim tanam, pengairan, dan perawatan lahan',
+        'Penjualan hasil panen melalui siklus pasar lokal',
       ],
       futureOpportunities: [
-        'Identitas merek digital & penceritaan produk',
-        'Keterjangkauan online & akses pasar digital',
-        'Catatan operasional terstruktur & pengumpulan data',
-        'Pemantauan proses & kejelasan alur kerja',
+        'Profil digital komoditas & asal panen Brebes',
+        'Keterjangkauan pembeli regional secara online',
+        'Catatan digital jadwal tanam dan penggunaan pupuk',
+        'Rekap tugas musiman serta catatan hasil panen',
       ],
       overview:
-        'Di samping fokus utamanya pada perangkat lunak, AI terapan, dan produk digital, Fivers Corp terhubung dengan aktivitas pertanian keluarga di Brebes, Jawa Tengah, termasuk budidaya padi dan bawang merah.',
+        'Di samping mengerjakan perangkat lunak dan produk digital, Fivers Corp terhubung dengan usaha tani keluarga untuk budidaya padi dan bawang merah di Brebes, Jawa Tengah.',
       currentActivitiesSummary:
-        'Aktivitas pertanian ini berjalan sebagai usaha tani keluarga di dunia nyata yang mengikuti musim tanam, kondisi cuaca, perawatan lahan, dan siklus panen lokal di Brebes. Operasional ini tetap merupakan usaha fisik mandiri, bukan pertanian otomatis berbasis AI.',
+        'Saat ini seluruh aktivitas pertanian dijalankan langsung oleh petani keluarga sesuai musim tanam, cuaca, pengairan, dan jadwal panen di Brebes. Operasional ini masih manual dan belum menggunakan sistem otomasi.',
       realWorldContext:
-        'Bagi perusahaan yang bertumpu pada teknologi seperti Fivers Corp, kedekatan dengan aktivitas pertanian nyata memberi perspektif yang membumi: terlihat langsung bagaimana operasional lapangan berjalan, bagian mana yang masih dicatat manual, dan di mana perangkat digital sederhana kelak berpotensi memberi nilai nyata.',
+        'Kedekatan dengan pekerjaan lapangan memberi tim kami gambaran nyata bagian mana yang masih dicatat di kertas dan alat digital sederhana apa yang kelak bermanfaat.',
       potentialApplications: [
         {
-          area: 'Kehadiran Digital & Keterjangkauan',
-          note: 'Peluang pengembangan di masa depan untuk memperkenalkan produk pertanian dan cerita asal-usulnya secara jelas di ranah online.',
+          area: 'Profil Digital & Informasi Panen',
+          note: 'Rencana pembuatan halaman profil komoditas untuk memperkenalkan hasil tani Brebes ke calon pembeli.',
         },
         {
-          area: 'Catatan Operasional & Pengumpulan Data',
-          note: 'Peluang eksploratif untuk merapikan jadwal tanam, catatan saprodi, dan dokumentasi musim secara digital.',
+          area: 'Catatan Tanam & Pemakaian Pupuk',
+          note: 'Rencana alat catat digital sederhana untuk menggantikan catatan kertas mengenai bibit, pupuk, dan tanggal tanam.',
         },
         {
-          area: 'Pemantauan Proses & Kejelasan Alur Kerja',
-          note: 'Potensi alat bantu jangka panjang untuk memantau tugas rutin lahan dan jadwal musiman bila memang memberi manfaat praktis.',
+          area: 'Jadwal Perawatan Musiman',
+          note: 'Rencana daftar periksa ringan agar jadwal pengairan dan perawatan tiap petak lahan mudah dipantau.',
         },
         {
-          area: 'Akses Pasar & Optimalisasi Proses',
-          note: 'Penjajakan kanal digital dan visibilitas operasional yang lebih jelas secara bertahap.',
+          area: 'Informasi Ketersediaan Panen',
+          note: 'Rencana penyampaian perkiraan waktu panen yang lebih jelas bagi mitra atau pembeli regional.',
         },
       ],
       seo: {
-        title: 'Pertanian — Konteks Bisnis Nyata di Brebes | Fivers Corp',
+        title: 'Pertanian Padi & Bawang Merah Brebes — Fivers Corp',
         description:
-          'Pelajari keterhubungan Fivers Corp dengan usaha pertanian padi dan bawang merah keluarga di Brebes, Jawa Tengah serta peluang teknologi di masa depan.',
+          'Usaha pertanian padi dan bawang merah keluarga di Brebes, Jawa Tengah yang terhubung dengan Fivers Corp beserta rencana pengembangannya.',
       },
       image: FIVERS_IMAGES.onionBrebes,
       imageAlt:
         'Bedengan bawang merah dan lahan pertanian di Brebes, Jawa Tengah pada pagi hari',
+      ctaLabel: 'Pelajari pertanian ini →',
     },
     {
       id: 'layer-poultry',
       slug: 'layer-poultry',
       route: '/businesses/layer-poultry',
       title: 'Ayam Petelur',
-      subtitle: 'Peternakan & Operasional Harian',
+      subtitle: 'Peternakan & Produksi Telur Harian',
       location: 'Brebes, Jawa Tengah, Indonesia',
       description:
-        'Aktivitas peternakan ayam petelur milik keluarga di Brebes, Jawa Tengah — berlandaskan kedisiplinan harian, perawatan ternak, dan rutinitas operasional yang konsisten.',
+        'Peternakan ayam petelur milik keluarga di Brebes yang dijalankan dengan jadwal pakan teratur dan perawatan kandang harian. Pengelolaan masih dilakukan secara manual.',
       operationalFocus: [
-        'Perawatan harian dan rutinitas kandang ayam petelur',
-        'Kedisiplinan pakan dan pemantauan produksi',
-        'Pengawasan operasional langsung di lapangan',
+        'Perawatan harian ayam petelur dan kebersihan kandang',
+        'Jadwal pakan teratur serta pengambilan telur harian',
+        'Pengawasan langsung oleh pengelola kandang di lapangan',
       ],
       futureOpportunities: [
-        'Catatan produksi digital & dokumentasi operasional',
-        'Pemantauan rutin & data operasional terstruktur',
-        'Optimalisasi proses di area yang terbantu perangkat lunak',
-        'Kehadiran online, merek & akses pasar',
+        'Buku catatan digital produksi telur & pemakaian pakan harian',
+        'Pengingat jadwal vaksinasi serta siklus pemeliharaan',
+        'Ringkasan mingguan perbandingan pakan dan hasil telur',
+        'Keterbukaan stok online bagi mitra pembeli grosir',
       ],
       overview:
-        'Fivers Corp terhubung dengan usaha peternakan ayam petelur milik keluarga di Brebes, Jawa Tengah — sebuah aktivitas berorientasi produksi harian yang menuntut kedisiplinan dan konsistensi operasional.',
+        'Fivers Corp terhubung dengan peternakan ayam petelur milik keluarga di Brebes, Jawa Tengah yang berfokus pada produksi telur harian.',
       currentActivitiesSummary:
-        'Operasional peternakan ayam petelur sehari-hari bertumpu pada jadwal pemberian pakan yang teratur, kebersihan kandang, perhatian kesehatan ternak, dan rutinitas harian yang stabil. Usaha ini berjalan secara langsung di lapangan dan tidak diklaim sebagai peternakan otomatis berbasis AI.',
+        'Saat ini pengelolaan kandang bertumpu pada jadwal pemberian pakan, kebersihan kandang, pemeriksaan kesehatan ayam, dan pencatatan telur secara manual. Usaha ini berjalan langsung di lapangan dan belum memakai otomasi kandang.',
       realWorldContext:
-        'Operasional peternakan harian menghasilkan pengamatan berulang seputar pakan, ritme produksi, dan dokumentasi rutin. Mengamati realitas ini membantu Fivers Corp menilai di mana perangkat lunak, pencatatan terstruktur, dan visibilitas digital kelak dapat memberi daya ungkit.',
+        'Pencatatan jumlah telur dan pakan setiap hari memberi contoh nyata bagaimana aplikasi pencatatan sederhana kelak dapat membantu pengelola kandang.',
       potentialApplications: [
         {
-          area: 'Catatan Operasional & Produksi',
-          note: 'Potensi penerapan catatan harian terstruktur di masa depan untuk mendokumentasikan hasil produksi dan pakan secara lebih konsisten.',
+          area: 'Catatan Produksi & Pakan Harian',
+          note: 'Rencana formulir digital harian untuk mencatat jumlah telur, berat pakan, dan kondisi ayam secara konsisten.',
         },
         {
-          area: 'Pemantauan Produksi & Pengumpulan Data',
-          note: 'Peluang eksploratif untuk mengubah pengamatan harian kandang menjadi arsip data yang rapi dari waktu ke waktu.',
+          area: 'Jadwal Vaksinasi & Pemeliharaan',
+          note: 'Rencana pengingat kalender agar jadwal vitamin, vaksinasi, dan sanitasi kandang tidak terlewat.',
         },
         {
-          area: 'Pelaporan & Optimalisasi Proses',
-          note: 'Potensi ringkasan ringan untuk membaca pola operasional bila perangkat lunak terbukti memudahkan pengelolaan.',
+          area: 'Ringkasan Rasio Pakan & Hasil Telur',
+          note: 'Rencana laporan mingguan sederhana untuk memantau tren produktivitas tiap kandang.',
         },
         {
-          area: 'Visibilitas Digital & Akses Pasar',
-          note: 'Peluang penguatan kehadiran digital dan dokumentasi untuk mendukung kejelasan komersial di masa depan.',
+          area: 'Profil Digital & Koordinasi Pembeli',
+          note: 'Rencana halaman informasi stok harian bagi pembeli grosir atau pelanggan tetap di sekitar Brebes.',
         },
       ],
       seo: {
-        title: 'Ayam Petelur — Konteks Bisnis Nyata di Brebes | Fivers Corp',
+        title: 'Peternakan Ayam Petelur Brebes — Fivers Corp',
         description:
-          'Pelajari konteks bisnis peternakan ayam petelur keluarga di Brebes, Jawa Tengah yang terhubung dengan Fivers Corp serta peluang aplikasi teknologinya.',
+          'Profil peternakan ayam petelur keluarga di Brebes, Jawa Tengah yang terhubung dengan Fivers Corp, mulai dari kondisi saat ini hingga rencana pengembangannya.',
       },
       image: FIVERS_IMAGES.layerChicken,
       imageAlt:
         'Ayam petelur cokelat yang sehat di dalam kandang kayu berventilasi alami di Jawa',
+      ctaLabel: 'Pelajari peternakan ini →',
     },
   ],
 };
@@ -1354,48 +1360,60 @@ export const TECHNOLOGY_AREAS: TechnologyArea[] = [
     number: '01',
     title: 'Applied AI',
     summary:
-      'Using artificial intelligence as a practical lever across product building, internal workflows, and structured analysis.',
+      'Using artificial intelligence as a working tool across product building, internal workflows, and analysis.',
     points: [
       'Research synthesis and domain exploration',
-      'Structured qualitative and quantitative analysis',
+      'Qualitative and quantitative analysis',
       'Workflow automation for repetitive tasks',
-      'Product development and rapid prototyping',
-      'Internal workflows and operational support',
+      'Rapid product prototyping',
+      'Internal operational support',
     ],
+    example:
+      'Summarizing research notes and drafting weekly briefs inside Fivers Digital Office.',
+    icon: 'ai',
   },
   {
     number: '02',
     title: 'Software & Systems',
     summary:
-      'Designing and engineering clean web applications, digital platforms, internal tools, and reliable business systems.',
+      'Designing and engineering web applications, consumer platforms, and internal tools.',
     points: [
       'Consumer-facing web platforms and utilities',
-      'Internal tools tailored to company workflows',
-      'Maintainable full-stack software architecture',
-      'Practical interfaces designed for clarity',
+      'Internal tools tailored to small teams',
+      'Maintainable full-stack web architecture',
+      'Clear interfaces built for daily use',
     ],
+    example:
+      'Built and launched Veluna for digital event invitations and Financial Tracker for personal cashflow.',
+    icon: 'software',
   },
   {
     number: '03',
     title: 'Automation',
     summary:
-      'Reducing repetitive manual operational work so small teams can focus on higher-judgment thinking and execution.',
+      'Cutting down repetitive manual work so small teams can focus on higher-judgment execution.',
     points: [
       'Streamlining recurring administrative tasks',
-      'Connecting structured data across internal tools',
-      'Lightweight operational coordination pipelines',
+      'Connecting data across internal tools',
+      'Lightweight operational coordination flows',
     ],
+    example:
+      '[use case example: automated sync from daily operational logs into weekly team summaries]',
+    icon: 'automation',
   },
   {
     number: '04',
     title: 'Data & Intelligence',
     summary:
-      'Turning scattered product, market, and operational observations into clear information for better decision-making.',
+      'Turning scattered product, market, and operational records into clear information for decisions.',
     points: [
-      'Structured record-keeping and reporting habits',
-      'Clearer visibility into product and operational patterns',
-      'Decision-support frameworks grounded in real evidence',
+      'Consistent record-keeping and reporting habits',
+      'Clearer visibility into spending and usage patterns',
+      'Decision-support views grounded in real logs',
     ],
+    example:
+      'Categorizing monthly cashflow entries in Financial Tracker so spending patterns stay clear.',
+    icon: 'data',
   },
 ];
 
@@ -1404,50 +1422,57 @@ export const CAPABILITIES: Capability[] = [
     number: '01',
     title: 'Technology & Digital Solutions',
     description:
-      'Designing and engineering resilient web applications, internal tools, and reliable software architecture tailored to practical needs.',
+      'Building web applications such as event invitation platforms, personal finance trackers, and internal tools for individual users and small teams.',
     scope: 'Software & infrastructure',
+    icon: 'engineering',
   },
   {
     number: '02',
     title: 'AI & Digital Product',
     description:
-      'Applying artificial intelligence across product prototyping, research synthesis, workflow automation, and user-facing features.',
+      'Applying artificial intelligence across product prototyping, research summaries, workflow automation, and user features.',
     scope: 'Applied AI & product engineering',
+    icon: 'ai',
   },
   {
     number: '03',
     title: 'Commercial & Business Development',
     description:
-      'Evaluating real-market viability, structuring sustainable commercial models, and connecting digital builds with practical execution.',
+      'Evaluating real-market viability, shaping sustainable business models, and connecting software builds with daily needs.',
     scope: 'Strategy & market execution',
+    icon: 'commercial',
   },
   {
     number: '04',
     title: 'Digital Media & Content Ventures',
     description:
-      'Exploring modern digital media formats, content workflows, and structured publishing experiments.',
+      'Testing digital media formats, content clipping workflows, and multi-channel publishing routines.',
     scope: 'Media systems & content',
+    icon: 'media',
   },
   {
     number: '05',
     title: 'Data & Business Intelligence',
     description:
-      'Turning operational and product observations into structured insight for clearer decision-making.',
+      'Organizing product logs and operational records into clear reports for everyday decisions.',
     scope: 'Analytics & decision support',
+    icon: 'data',
   },
   {
     number: '06',
-    title: 'Capital, Investment & Trading',
+    title: 'Capital, Investment & Research',
     description:
-      'Conducting structured market research, disciplined risk evaluation, and exploratory capital analysis.',
+      'Conducting disciplined market research, risk evaluation, and exploratory financial analysis.',
     scope: 'Market research & analysis',
+    icon: 'capital',
   },
   {
     number: '07',
     title: 'Venture & Innovation Studio',
     description:
-      'Taking early concepts from initial hypothesis through focused experimentation toward standalone products or operational tools.',
+      'Taking early product ideas from initial prototype through real-world testing into standalone web tools.',
     scope: 'Concept to execution',
+    icon: 'venture',
   },
 ];
 
@@ -1468,7 +1493,7 @@ export const COMPANY_WORKFLOW_STEPS: WorkflowStep[] = [
     step: '03',
     title: 'AI & Automation',
     description:
-      'Applied to accelerate research, automate repetitive tasks, and assist product and workflow creation.',
+      'Applied to speed up research, cut repetitive tasks, and support product creation.',
   },
   {
     step: '04',

@@ -31,6 +31,17 @@ export type ProductIconKey =
   | 'clip'
   | 'forex';
 
+export type CapabilityIconKey =
+  | 'engineering'
+  | 'ai'
+  | 'commercial'
+  | 'media'
+  | 'data'
+  | 'capital'
+  | 'venture';
+
+export type TechnologyIconKey = 'ai' | 'software' | 'automation' | 'data';
+
 export interface ProductCapabilityItem {
   title: string;
   description: string;
@@ -80,6 +91,7 @@ export interface ProductItem {
   snapshots: ProductSnapshotItem[];
   disclaimer?: string;
   url?: string;
+  visitLabel?: string;
 }
 
 export interface Capability {
@@ -87,6 +99,7 @@ export interface Capability {
   title: string;
   description: string;
   scope: string;
+  icon?: CapabilityIconKey;
 }
 
 export interface BusinessApplicationArea {
@@ -114,6 +127,7 @@ export interface RealBusiness {
   };
   image: string;
   imageAlt: string;
+  ctaLabel?: string;
 }
 
 export interface WorkflowStep {
@@ -133,4 +147,6 @@ export interface TechnologyArea {
   title: string;
   summary: string;
   points: string[];
+  example: string;
+  icon?: TechnologyIconKey;
 }

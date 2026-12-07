@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Language } from '@/context/LanguageContext';
 import { AppRoute } from '@/types';
 import { SeoBreadcrumb, SeoSchemaKind } from './seoSchema';
 
@@ -21,19 +22,25 @@ export const PUBLIC_ROUTES: AppRoute[] = [
   '/contact',
 ];
 
+export const DEFAULT_SITE_URL = 'https://www.fiverscorp.site';
+
 export function resolveSiteOrigin(): string {
-  const configured =
-    process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || '';
+  const configured = process.env.NEXT_PUBLIC_SITE_URL || '';
   if (configured && /^https?:\/\//i.test(configured.trim())) {
     return configured.trim().replace(/\/+$/, '');
   }
-  return '';
+  return DEFAULT_SITE_URL;
+}
+
+export function resolveSitemapOrigin(): string {
+  return resolveSiteOrigin();
 }
 
 export interface BuildRouteMetadataOptions {
   route: AppRoute;
   title: string;
   description: string;
+  language?: Language;
   ogImagePath?: string;
   ogImageAlt?: string;
 }
@@ -42,13 +49,19 @@ export function buildRouteMetadata({
   route,
   title,
   description,
-  ogImagePath = '/images/hero_fivers_tech_core_1795655219553.jpg',
-  ogImageAlt = 'Fivers Corp technology studio workspace representing Technology at the Core',
+  language = 'en',
+  ogImagePath = '/images/products/financial-tracker/desktop-1.webp',
+  ogImageAlt,
 }: BuildRouteMetadataOptions): Metadata {
   const origin = resolveSiteOrigin();
   const normalizedPath = route === '/' ? '/' : route;
   const canonicalUrl = origin ? `${origin}${normalizedPath}` : normalizedPath;
   const ogImageUrl = origin ? `${origin}${ogImagePath}` : ogImagePath;
+  const resolvedAlt =
+    ogImageAlt ??
+    (language === 'id'
+      ? 'Antarmuka desktop Financial Tracker, aplikasi web buatan Fivers Corp'
+      : 'Desktop interface of Financial Tracker built by Fivers Corp');
 
   return {
     title,
@@ -68,11 +81,11 @@ export function buildRouteMetadata({
       title,
       description,
       url: canonicalUrl,
-      locale: 'en_US',
+      locale: language === 'id' ? 'id_ID' : 'en_US',
       images: [
         {
           url: ogImageUrl,
-          alt: ogImageAlt,
+          alt: resolvedAlt,
         },
       ],
     },

@@ -33,6 +33,14 @@ export function ClientMetaSync() {
     if (descMeta) {
       descMeta.setAttribute('content', targetSeo.description);
     }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', targetSeo.title);
+    }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+      ogDesc.setAttribute('content', targetSeo.description);
+    }
   }, [pathname, language]);
 
   return null;

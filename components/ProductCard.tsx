@@ -66,18 +66,26 @@ export function ProductCard({ product, featured = false }: ProductCardProps) {
             <span>{product.subtitle}</span>
           </div>
 
-          <h3
-            className={`font-semibold text-[#F5F7F4] tracking-tight ${
-              featured && isLive ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
-            }`}
-          >
-            <Link
-              href={product.route}
-              className="hover:text-[#C5F03C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C] rounded-sm"
+          <div className="space-y-1">
+            <h3
+              className={`font-semibold text-[#F5F7F4] tracking-tight ${
+                featured && isLive ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
+              }`}
             >
-              {product.name}
-            </Link>
-          </h3>
+              <Link
+                href={product.route}
+                className="hover:text-[#C5F03C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C] rounded-sm"
+              >
+                {product.name}
+              </Link>
+            </h3>
+
+            {product.disclaimer && (
+              <p className="font-mono text-[11px] font-medium tracking-[0.04em] text-[#F2B84B]">
+                {copy.products.notInvestmentAdviceBadge}
+              </p>
+            )}
+          </div>
 
           <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
             {product.description}
@@ -106,7 +114,7 @@ export function ProductCard({ product, featured = false }: ProductCardProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 min-h-[36px] text-xs font-medium text-[#C5F03C] hover:underline underline-offset-4"
           >
-            <span>{copy.common.visitProduct}</span>
+            <span>{product.visitLabel || copy.common.visitProduct}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         )}

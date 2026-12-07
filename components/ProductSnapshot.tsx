@@ -188,9 +188,15 @@ export function ProductSnapshot({
                 {copy.productDetail.snapshotsEyebrow}
               </p>
 
-              {isPreviewWorkInProgress && (
+              {isPreviewWorkInProgress ? (
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[11px] font-medium tracking-[0.06em] text-[#F2B84B]">
                   {copy.productDetail.snapshotsPreviewBadge}
+                </span>
+              ) : (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 font-mono text-[11px] font-medium tracking-[0.06em] text-[#C5F03C]">
+                  {desktopAvailable || mobileAvailable
+                    ? copy.productDetail.snapshotsLiveLabel
+                    : copy.productDetail.snapshotsIllustrationLabel}
                 </span>
               )}
             </div>
@@ -296,7 +302,7 @@ export function ProductSnapshot({
                 {desktopAvailable && activeDesktop ? (
                   <Image
                     src={activeDesktop.src}
-                    alt={`${productName} desktop — ${getCaption(activeDesktop)}`}
+                    alt={`${productName} ${copy.productDetail.snapshotsDesktopTab} — ${getCaption(activeDesktop)}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 840px"
                     priority={safeIndex === 0}
@@ -312,6 +318,9 @@ export function ProductSnapshot({
                       isFading ? 'opacity-65' : 'opacity-100'
                     }`}
                   >
+                    <span className="px-2 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[10px] tracking-[0.06em] text-[#F2B84B]">
+                      {copy.productDetail.snapshotsIllustrationLabel}
+                    </span>
                     <Monitor className="w-6 h-6 text-[#A7B3A9]/70" />
                     <p className="font-mono text-xs sm:text-sm text-[#A7B3A9] text-center">
                       [screenshot: {productName} desktop]
@@ -353,7 +362,7 @@ export function ProductSnapshot({
                 {mobileAvailable && activeMobile ? (
                   <Image
                     src={activeMobile.src}
-                    alt={`${productName} mobile — ${getCaption(activeMobile)}`}
+                    alt={`${productName} ${copy.productDetail.snapshotsMobileTab} — ${getCaption(activeMobile)}`}
                     fill
                     sizes="280px"
                     priority={safeIndex === 0}
@@ -369,6 +378,9 @@ export function ProductSnapshot({
                       isFading ? 'opacity-65' : 'opacity-100'
                     }`}
                   >
+                    <span className="px-2 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[10px] tracking-[0.06em] text-[#F2B84B]">
+                      {copy.productDetail.snapshotsIllustrationLabel}
+                    </span>
                     <Smartphone className="w-5 h-5 text-[#A7B3A9]/70" />
                     <p className="font-mono text-xs text-[#A7B3A9] text-center">
                       [screenshot: {productName} mobile]
@@ -469,15 +481,18 @@ export function ProductSnapshot({
                     {thumbOk && thumb ? (
                       <Image
                         src={thumb.src}
-                        alt={caption}
+                        alt={`${productName} — ${caption}`}
                         fill
-                        sizes="240px"
+                        sizes="(max-width: 768px) 33vw, 240px"
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         onError={() => markFailed(thumb.src)}
                         className="object-cover object-top"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center p-2 bg-[#151C17]">
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 bg-[#151C17]">
+                        <span className="font-mono text-[10px] text-[#F2B84B]">
+                          {copy.productDetail.snapshotsIllustrationLabel}
+                        </span>
                         <span className="font-mono text-[10px] text-[#A7B3A9] text-center">
                           [screenshot: {productName} desktop]
                         </span>
@@ -580,6 +595,9 @@ export function ProductSnapshot({
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6">
+                  <span className="px-2 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[11px] tracking-[0.06em] text-[#F2B84B]">
+                    {copy.productDetail.snapshotsIllustrationLabel}
+                  </span>
                   <p className="font-mono text-sm text-[#A7B3A9] text-center">
                     [screenshot: {productName}{' '}
                     {lightboxDevice === 'mobile' ? 'mobile' : 'desktop'}]

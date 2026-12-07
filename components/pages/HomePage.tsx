@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Cpu, Layers, Sprout } from 'lucide-react';
+import { Cpu, Eye, Hammer, Layers, Play, RefreshCw, Search, Sprout } from 'lucide-react';
 import { BusinessCard } from '@/components/BusinessCard';
 import { CTASection } from '@/components/CTASection';
 import { MediaFrame } from '@/components/MediaFrame';
@@ -11,6 +11,8 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { useLanguage } from '@/context/LanguageContext';
 import { FIVERS_IMAGES } from '@/data/fiversData';
 import { TRANSLATIONS } from '@/data/i18n';
+
+const LEVERAGE_ICONS = [Search, Hammer, Play, Eye, RefreshCw];
 
 export function HomePage() {
   const { language } = useLanguage();
@@ -30,7 +32,7 @@ export function HomePage() {
 
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-22 lg:pt-20 lg:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 animate-enter">
               <p className="font-mono text-xs tracking-[0.16em] text-[#C5F03C]">
                 {copy.home.heroEyebrow}
               </p>
@@ -63,25 +65,24 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 animate-enter animate-enter-delay-1">
               <div className="relative rounded-md border border-[#F5F7F4]/12 bg-[#151C17] overflow-hidden">
                 <div className="aspect-[16/10] sm:aspect-[16/9] w-full">
                   <MediaFrame
-                    src={FIVERS_IMAGES.heroTechCore}
-                    alt="Modern dark architectural technology studio with clean software architecture diagram on a glass display"
-                    fallbackLabel="Fivers Corp — Technology at the Core"
+                    src={FIVERS_IMAGES.heroShowcase}
+                    alt={copy.home.heroImageAlt}
+                    fallbackLabel="Financial Tracker — Fivers Corp"
+                    sizes="(max-width: 1024px) 100vw, 600px"
                     priority
                     className="w-full h-full"
+                    imgClassName="object-top"
                   >
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#0D120F]/88 via-[#0D120F]/15 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#0D120F]/90 via-[#0D120F]/15 to-transparent"
                     />
-                    <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#F5F7F4]/90">
+                    <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-white/95">
                       <span>{copy.home.heroCaptionLeft}</span>
-                      <span className="font-mono text-[#C5F03C]">
-                        {copy.home.heroCaptionRight}
-                      </span>
                     </div>
                   </MediaFrame>
                 </div>
@@ -207,38 +208,42 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {copy.home.leverageFlow.map((step, idx) => (
-              <div
-                key={step.verb}
-                className={`flex flex-col justify-between p-5 sm:p-6 rounded-md border border-[#F5F7F4]/10 bg-[#151C17] space-y-4 ${
-                  idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''
-                }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium tracking-[0.1em] text-[#C5F03C]">
-                      {step.verb}
-                    </span>
-                    {idx < copy.home.leverageFlow.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="text-xs font-mono text-[#A7B3A9]/70 hidden lg:inline"
-                      >
-                        →
+            {copy.home.leverageFlow.map((step, idx) => {
+              const StepIcon = LEVERAGE_ICONS[idx % LEVERAGE_ICONS.length];
+              return (
+                <div
+                  key={step.verb}
+                  className={`animate-enter flex flex-col justify-between p-5 sm:p-6 rounded-md border border-[#F5F7F4]/10 bg-[#151C17] space-y-4 ${
+                    idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.1em] text-[#C5F03C]">
+                        <StepIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{step.verb}</span>
                       </span>
-                    )}
+                      {idx < copy.home.leverageFlow.length - 1 && (
+                        <span
+                          aria-hidden="true"
+                          className="text-xs font-mono text-[#A7B3A9]/70 hidden lg:inline"
+                        >
+                          →
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-lg font-semibold text-[#F5F7F4] leading-snug">
+                      {step.subject}
+                    </h3>
+
+                    <p className="text-sm text-[#A7B3A9] leading-relaxed">
+                      {step.description}
+                    </p>
                   </div>
-
-                  <h3 className="text-lg font-semibold text-[#F5F7F4] leading-snug">
-                    {step.subject}
-                  </h3>
-
-                  <p className="text-sm text-[#A7B3A9] leading-relaxed">
-                    {step.description}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -6,6 +6,7 @@ import { BusinessDetailPage } from '@/components/pages/BusinessDetailPage';
 import { TRANSLATIONS } from '@/data/i18n';
 import { BusinessSlug } from '@/types';
 import { buildRouteMetadata } from '@/utils/seo';
+import { getServerLanguage } from '@/utils/serverLanguage';
 
 interface BusinessRouteParams {
   params: Promise<{ id: string }>;
@@ -21,7 +22,8 @@ export async function generateMetadata({
   params,
 }: BusinessRouteParams): Promise<Metadata> {
   const { id } = await params;
-  const business = TRANSLATIONS.en.businesses.items.find(
+  const language = await getServerLanguage();
+  const business = TRANSLATIONS[language].businesses.items.find(
     (item) => item.slug === id
   );
 
@@ -33,6 +35,7 @@ export async function generateMetadata({
     route: business.route,
     title: business.seo.title,
     description: business.seo.description,
+    language,
     ogImagePath: business.image,
     ogImageAlt: business.imageAlt,
   });
@@ -40,9 +43,9 @@ export async function generateMetadata({
 
 export default async function Page({ params }: BusinessRouteParams) {
   const { id } = await params;
-  const business = TRANSLATIONS.en.businesses.items.find(
-    (item) => item.slug === id
-  );
+  const language = await getServerLanguage();
+  const copy = TRANSLATIONS[language];
+  const business = copy.businesses.items.find((item) => item.slug === id);
 
   if (!business) {
     notFound();
@@ -54,10 +57,10 @@ export default async function Page({ params }: BusinessRouteParams) {
         route={business.route}
         title={business.seo.title}
         description={business.seo.description}
-        language="en"
+        language={language}
         breadcrumbs={[
-          { label: TRANSLATIONS.en.nav.home, route: '/' },
-          { label: TRANSLATIONS.en.nav.businesses, route: '/businesses' },
+          { label: copy.nav.home, route: '/' },
+          { label: copy.nav.businesses, route: '/businesses' },
           { label: business.title, route: business.route },
         ]}
         schemaKind="businessContext"

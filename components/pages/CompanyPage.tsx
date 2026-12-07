@@ -44,6 +44,39 @@ export function CompanyPage() {
             </div>
           </div>
 
+          {/* PLACEHOLDER: isi angka/hasil klien atau pengguna bila sudah tersedia */}
+          <div className="space-y-4 pt-4">
+            <p className="font-mono text-xs tracking-[0.12em] text-[#A7B3A9]">
+              {copy.company.metricsEyebrow}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              {copy.company.metricsItems.map((metric) => (
+                <div
+                  key={metric.label}
+                  className={`p-5 rounded-md border bg-[#151C17] space-y-1.5 ${
+                    metric.isPlaceholder
+                      ? 'border-[#F2B84B]/30'
+                      : 'border-[#F5F7F4]/12'
+                  }`}
+                >
+                  <p className="font-mono text-[11px] tracking-[0.06em] text-[#A7B3A9]">
+                    {metric.label}
+                  </p>
+                  <p
+                    className={`text-lg sm:text-xl font-semibold ${
+                      metric.isPlaceholder ? 'text-[#F2B84B]' : 'text-[#F5F7F4]'
+                    }`}
+                  >
+                    {metric.value}
+                  </p>
+                  <p className="text-xs text-[#A7B3A9] leading-relaxed">
+                    {metric.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 pt-8 border-t border-[#F5F7F4]/10">
             <div className="lg:col-span-6 p-6 sm:p-8 rounded-md border border-[#C5F03C]/30 bg-[#151C17] space-y-4">
               <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
@@ -151,6 +184,7 @@ export function CompanyPage() {
                   src={FIVERS_IMAGES.founderPortrait}
                   alt="Afif Firmansyah, Founder of Fivers Corp"
                   fallbackLabel="Afif Firmansyah"
+                  sizes="(max-width: 768px) 100vw, 380px"
                   className="w-full h-full"
                   imgClassName="object-top"
                 />
@@ -159,6 +193,7 @@ export function CompanyPage() {
               <div className="md:col-span-8 p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div>
+                    {/* PLACEHOLDER: isi nama tim & jabatan tambahan bila ada */}
                     <p className="font-mono text-xs text-[#C5F03C] tracking-[0.08em]">
                       {copy.company.founderRole}
                     </p>

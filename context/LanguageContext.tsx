@@ -11,6 +11,21 @@ interface LanguageContextValue {
 }
 
 const STORAGE_KEY = 'fivers_corp_language';
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+function persistLanguage(lang: Language) {
+  document.documentElement.lang = lang;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage errors
+  }
+  try {
+    document.cookie = `${STORAGE_KEY}=${lang}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+  } catch {
+    // Ignore cookie errors
+  }
+}
 
 const LanguageContext = createContext<LanguageContextValue>({
   language: 'en',
@@ -18,40 +33,45 @@ const LanguageContext = createContext<LanguageContextValue>({
   toggleLanguage: () => {},
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
-  const [hydrated, setHydrated] = useState(false);
+export function LanguageProvider({
+  children,
+  initialLanguage = 'en',
+}: {
+  children: React.ReactNode;
+  initialLanguage?: Language;
+}) {
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
 
   useEffect(() => {
     try {
+      const hasCookie = document.cookie
+        .split(';')
+        .some((c) => c.trim().startsWith(`${STORAGE_KEY}=`));
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'id' || saved === 'en') {
+      if (!hasCookie && (saved === 'id' || saved === 'en')) {
         setLanguageState(saved);
+        persistLanguage(saved);
+      } else {
+        document.documentElement.lang = language;
       }
     } catch {
-      // Ignore storage errors
+      document.documentElement.lang = language;
     }
-    setHydrated(true);
+    // Run once on mount to reconcile pre-cookie localStorage preference
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    if (!hydrated) {
-      return;
-    }
-    document.documentElement.lang = language;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, language);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [language, hydrated]);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
+    persistLanguage(lang);
   }, []);
 
   const toggleLanguage = useCallback(() => {
-    setLanguageState((prev) => (prev === 'en' ? 'id' : 'en'));
+    setLanguageState((prev) => {
+      const next = prev === 'en' ? 'id' : 'en';
+      persistLanguage(next);
+      return next;
+    });
   }, []);
 
   return (

@@ -38,7 +38,11 @@ export function TechnologyPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {copy.technology.areas.map((area) => (
-              <TechnologyCard key={area.number} area={area} />
+              <TechnologyCard
+                key={area.number}
+                area={area}
+                exampleLabel={copy.technology.exampleLabel}
+              />
             ))}
           </div>
         </div>
@@ -95,7 +99,7 @@ export function TechnologyPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F7F4] hover:text-[#C5F03C] hover:underline underline-offset-4"
                     >
-                      <span>{copy.common.visitProduct}</span>
+                      <span>{copy.technology.officeVisitLabel}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -105,8 +109,9 @@ export function TechnologyPage() {
               <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[380px]">
                 <MediaFrame
                   src={FIVERS_IMAGES.digitalOffice}
-                  alt="Minimalist dark-green architectural software studio interior at Fivers"
+                  alt="Ruang kerja arsitektur perangkat lunak Fivers Digital Office"
                   fallbackLabel="Fivers Digital Office"
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="w-full h-full"
                 />
               </div>

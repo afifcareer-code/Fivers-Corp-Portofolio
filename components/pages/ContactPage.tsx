@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 import { useLanguage } from '@/context/LanguageContext';
 import { TRANSLATIONS } from '@/data/i18n';
@@ -34,6 +34,8 @@ export function ContactPage() {
   const copy = TRANSLATIONS[language];
   const [form, setForm] = useState<ContactFormState>(INITIAL_STATE);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<ContactFormState | null>(null);
 
   const validate = (): FormErrors => {
@@ -55,22 +57,55 @@ export function ContactPage() {
     return nextErrors;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      setSubmitError(null);
       return;
     }
+
     setErrors({});
-    setSubmittedData({ ...form });
-    setForm(INITIAL_STATE);
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+
+      if (!response.ok || !payload?.ok) {
+        setSubmitError(
+          payload?.error || copy.contact.submitErrorFallback
+        );
+        return;
+      }
+
+      setSubmittedData({ ...form });
+      setForm(INITIAL_STATE);
+    } catch {
+      setSubmitError(copy.contact.submitErrorFallback);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (field: keyof ContactFormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (field in errors) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+    if (submitError) {
+      setSubmitError(null);
     }
   };
 
@@ -112,6 +147,16 @@ export function ContactPage() {
                   </p>
                   <p className="text-base text-[#F5F7F4]">
                     {copy.contact.locationValue}
+                  </p>
+                </div>
+
+                {/* PLACEHOLDER: isi email resmi atau nomor WhatsApp perusahaan */}
+                <div className="space-y-1 pt-4 border-t border-[#F5F7F4]/10">
+                  <p className="text-xs font-mono text-[#A7B3A9] tracking-[0.06em]">
+                    {copy.contact.directContactLabel}
+                  </p>
+                  <p className="text-sm text-[#F2B84B] font-mono">
+                    {copy.contact.directContactValue}
                   </p>
                 </div>
 
@@ -169,6 +214,23 @@ export function ContactPage() {
                   noValidate
                   className="p-5 sm:p-8 lg:p-10 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-6"
                 >
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-sm border border-[#F2B84B]/40 bg-[#F2B84B]/10 flex items-start gap-3"
+                    >
+                      <AlertCircle className="w-5 h-5 text-[#F2B84B] shrink-0 mt-0.5" />
+                      <div className="space-y-0.5">
+                        <p className="text-sm font-semibold text-[#F5F7F4]">
+                          {copy.contact.submitErrorTitle}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#A7B3A9]">
+                          {submitError}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
                       <label
@@ -288,9 +350,12 @@ export function ContactPage() {
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center min-h-[46px] w-full sm:w-auto px-7 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-sm font-semibold hover:bg-[#d5f863] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center justify-center min-h-[46px] w-full sm:w-auto px-7 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-sm font-semibold hover:bg-[#d5f863] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
                     >
-                      {copy.contact.submitLabel}
+                      {isSubmitting
+                        ? copy.contact.sendingLabel
+                        : copy.contact.submitLabel}
                     </button>
                   </div>
                 </form>

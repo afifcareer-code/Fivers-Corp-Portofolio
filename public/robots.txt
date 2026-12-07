@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-# Configure NEXT_PUBLIC_SITE_URL to emit Sitemap: https://<production-domain>/sitemap.xml

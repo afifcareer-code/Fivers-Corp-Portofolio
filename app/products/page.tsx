@@ -2,27 +2,35 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { ProductsPage } from '@/components/pages/ProductsPage';
-import { STATIC_SEO_ROUTES } from '@/data/seoRoutes';
+import { getLocalizedStaticRouteSeo } from '@/data/seoRoutes';
 import { buildRouteMetadata } from '@/utils/seo';
+import { getServerLanguage } from '@/utils/serverLanguage';
 
-const routeSeo = STATIC_SEO_ROUTES.find((entry) => entry.route === '/products')!;
+export async function generateMetadata(): Promise<Metadata> {
+  const language = await getServerLanguage();
+  const routeSeo = getLocalizedStaticRouteSeo('/products', language);
 
-export const metadata: Metadata = buildRouteMetadata({
-  route: routeSeo.route,
-  title: routeSeo.title,
-  description: routeSeo.description,
-  ogImagePath: routeSeo.ogImagePath,
-  ogImageAlt: routeSeo.ogImageAlt,
-});
+  return buildRouteMetadata({
+    route: routeSeo.route,
+    title: routeSeo.title,
+    description: routeSeo.description,
+    language,
+    ogImagePath: routeSeo.ogImagePath,
+    ogImageAlt: routeSeo.ogImageAlt,
+  });
+}
 
-export default function Page() {
+export default async function Page() {
+  const language = await getServerLanguage();
+  const routeSeo = getLocalizedStaticRouteSeo('/products', language);
+
   return (
     <>
       <JsonLd
         route={routeSeo.route}
         title={routeSeo.title}
         description={routeSeo.description}
-        language="en"
+        language={language}
         breadcrumbs={routeSeo.breadcrumbs}
         schemaKind={routeSeo.schemaKind}
       />

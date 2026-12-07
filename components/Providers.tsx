@@ -1,13 +1,21 @@
 'use client';
 
 import React from 'react';
-import { LanguageProvider } from '@/context/LanguageContext';
+import { Language, LanguageProvider } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  initialLanguage = 'en',
+}: {
+  children: React.ReactNode;
+  initialLanguage?: Language;
+}) {
   return (
     <ThemeProvider>
-      <LanguageProvider>{children}</LanguageProvider>
+      <LanguageProvider initialLanguage={initialLanguage}>
+        {children}
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

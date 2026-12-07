@@ -12,6 +12,9 @@ import {
   CalendarHeart,
   Cpu,
   Film,
+  Layers,
+  ShieldCheck,
+  SlidersHorizontal,
   Wallet,
 } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -33,6 +36,8 @@ const ICON_MAP: Record<ProductIconKey, React.ComponentType<{ className?: string 
   clip: Film,
   forex: BarChart3,
 };
+
+const CAPABILITY_STEP_ICONS = [Layers, SlidersHorizontal, ShieldCheck];
 
 interface ProductDetailPageProps {
   slug: ProductSlug;
@@ -101,6 +106,11 @@ export function ProductDetailPage({
                 <h1 className="text-[clamp(2rem,4.4vw,3.5rem)] font-semibold text-[#F5F7F4] leading-[1.08] tracking-[-0.025em]">
                   {product.name}
                 </h1>
+                {product.disclaimer && (
+                  <p className="inline-flex items-center px-2.5 py-1 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-xs font-medium tracking-[0.04em] text-[#F2B84B]">
+                    {copy.products.notInvestmentAdviceBadge}
+                  </p>
+                )}
                 <p className="text-base sm:text-xl text-[#F5F7F4]/90 leading-relaxed max-w-2xl">
                   {product.positioning}
                 </p>
@@ -117,7 +127,7 @@ export function ProductDetailPage({
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-sm font-semibold hover:bg-[#d5f763] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>{copy.common.visitProduct}</span>
+                    <span>{product.visitLabel || copy.common.visitProduct}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 )}
@@ -149,8 +159,9 @@ export function ProductDetailPage({
                   <div className="aspect-[16/10] w-full">
                     <MediaFrame
                       src={FIVERS_IMAGES.digitalOffice}
-                      alt="Minimalist dark-green architectural software studio interior representing Fivers Digital Office"
+                      alt="Ruang kerja arsitektur perangkat lunak Fivers Digital Office"
                       fallbackLabel="Fivers Digital Office"
+                      sizes="(max-width: 1024px) 100vw, 500px"
                       priority
                       className="w-full h-full"
                     />
@@ -278,22 +289,31 @@ export function ProductDetailPage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {product.capabilities.map((cap, idx) => (
-              <article
-                key={cap.title}
-                className="p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-3"
-              >
-                <span className="font-mono text-xs text-[#C5F03C] tabular-nums">
-                  0{idx + 1}
-                </span>
-                <h3 className="text-lg font-semibold text-[#F5F7F4] leading-snug">
-                  {cap.title}
-                </h3>
-                <p className="text-sm text-[#A7B3A9] leading-relaxed">
-                  {cap.description}
-                </p>
-              </article>
-            ))}
+            {product.capabilities.map((cap, idx) => {
+              const CapIcon =
+                CAPABILITY_STEP_ICONS[idx % CAPABILITY_STEP_ICONS.length];
+              return (
+                <article
+                  key={cap.title}
+                  className="animate-enter p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-8 h-8 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 text-[#C5F03C] flex items-center justify-center shrink-0">
+                      <CapIcon className="w-4 h-4" />
+                    </span>
+                    <span className="font-mono text-xs text-[#C5F03C] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#F5F7F4] leading-snug">
+                    {cap.title}
+                  </h3>
+                  <p className="text-sm text-[#A7B3A9] leading-relaxed">
+                    {cap.description}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

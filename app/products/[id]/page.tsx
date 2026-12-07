@@ -9,6 +9,7 @@ import { FIVERS_IMAGES } from '@/data/fiversData';
 import { TRANSLATIONS } from '@/data/i18n';
 import { ProductSlug } from '@/types';
 import { buildRouteMetadata, SeoSchemaKind } from '@/utils/seo';
+import { getServerLanguage } from '@/utils/serverLanguage';
 
 interface ProductRouteParams {
   params: Promise<{ id: string }>;
@@ -24,7 +25,8 @@ export async function generateMetadata({
   params,
 }: ProductRouteParams): Promise<Metadata> {
   const { id } = await params;
-  const product = TRANSLATIONS.en.products.items.find(
+  const language = await getServerLanguage();
+  const product = TRANSLATIONS[language].products.items.find(
     (item) => item.slug === id
   );
 
@@ -33,14 +35,18 @@ export async function generateMetadata({
   }
 
   const isOffice = product.id === 'fivers-digital-office';
+  const defaultProductSnapshot =
+    product.snapshots.find((item) => item.type === 'desktop')?.src ??
+    FIVERS_IMAGES.heroShowcase;
 
   return buildRouteMetadata({
     route: product.route,
     title: product.seo.title,
     description: product.seo.description,
+    language,
     ogImagePath: isOffice
       ? FIVERS_IMAGES.digitalOffice
-      : FIVERS_IMAGES.heroTechCore,
+      : defaultProductSnapshot,
     ogImageAlt: isOffice
       ? 'Fivers Digital Office studio workspace'
       : `${product.name} — Fivers Corp`,
@@ -49,9 +55,9 @@ export async function generateMetadata({
 
 export default async function Page({ params }: ProductRouteParams) {
   const { id } = await params;
-  const product = TRANSLATIONS.en.products.items.find(
-    (item) => item.slug === id
-  );
+  const language = await getServerLanguage();
+  const copy = TRANSLATIONS[language];
+  const product = copy.products.items.find((item) => item.slug === id);
 
   if (!product) {
     notFound();
@@ -73,10 +79,10 @@ export default async function Page({ params }: ProductRouteParams) {
         route={product.route}
         title={product.seo.title}
         description={product.seo.description}
-        language="en"
+        language={language}
         breadcrumbs={[
-          { label: TRANSLATIONS.en.nav.home, route: '/' },
-          { label: TRANSLATIONS.en.nav.products, route: '/products' },
+          { label: copy.nav.home, route: '/' },
+          { label: copy.nav.products, route: '/products' },
           { label: product.name, route: product.route },
         ]}
         schemaKind={schemaKind}

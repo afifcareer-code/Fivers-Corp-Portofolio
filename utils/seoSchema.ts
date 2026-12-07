@@ -62,6 +62,11 @@ export function buildSeoGraph({
     item: origin ? `${origin}${crumb.route}` : crumb.route,
   }));
 
+  const orgDescription =
+    language === 'id'
+      ? 'Perusahaan rintisan teknologi di Brebes, Jawa Tengah yang membangun perangkat lunak web, AI terapan, dan produk digital.'
+      : 'Technology studio in Brebes, Central Java building web software, applied AI workflows, and digital products.';
+
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'Organization',
@@ -72,8 +77,7 @@ export function buildSeoGraph({
         '@type': 'ImageObject',
         url: logoUrl,
       },
-      description:
-        'Technology at the Core. Opportunities Beyond the Screen. Applied AI, software, digital products, automation, and emerging technologies.',
+      description: orgDescription,
       founder: {
         '@type': 'Person',
         name: 'Afif Firmansyah',
