@@ -63,6 +63,17 @@ export interface SiteCopy {
     contextFlow: string[];
     relatedEyebrow: string;
     relatedTitle: string;
+    snapshotsEyebrow: string;
+    snapshotsTitle: string;
+    snapshotsSubtitle: string;
+    snapshotsPreviewBadge: string;
+    snapshotsPreviewNote: string;
+    snapshotsDesktopTab: string;
+    snapshotsMobileTab: string;
+    snapshotsZoomHint: string;
+    snapshotsCloseLightbox: string;
+    snapshotsPrevious: string;
+    snapshotsNext: string;
     ctaHeadline: string;
     ctaPrimary: string;
     ctaSecondary: string;
@@ -317,6 +328,19 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       contextFlow: ['Technology', 'Product', 'Practical Application', 'Value Creation'],
       relatedEyebrow: '05 · Ecosystem',
       relatedTitle: 'Explore Other Fivers Products',
+      snapshotsEyebrow: 'Product Snapshot',
+      snapshotsTitle: 'Desktop & Mobile Interface',
+      snapshotsSubtitle:
+        'Explore key application views across desktop and mobile before opening or contacting us.',
+      snapshotsPreviewBadge: 'Preview · Work in progress',
+      snapshotsPreviewNote:
+        'This product is currently in development / exploration and has not been publicly released.',
+      snapshotsDesktopTab: 'Desktop',
+      snapshotsMobileTab: 'Mobile',
+      snapshotsZoomHint: 'Click screen to enlarge',
+      snapshotsCloseLightbox: 'Close preview (Esc)',
+      snapshotsPrevious: 'Previous snapshot',
+      snapshotsNext: 'Next snapshot',
       ctaHeadline: 'Interested in this product or collaborating with Fivers?',
       ctaPrimary: 'Contact Fivers →',
       ctaSecondary: 'All Products',
@@ -815,6 +839,19 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       contextFlow: ['Teknologi', 'Produk', 'Penerapan Praktis', 'Penciptaan Nilai'],
       relatedEyebrow: '05 · Ekosistem',
       relatedTitle: 'Jelajahi Produk Fivers Lainnya',
+      snapshotsEyebrow: 'Tampilan Produk',
+      snapshotsTitle: 'Antarmuka Desktop & Mobile',
+      snapshotsSubtitle:
+        'Lihat pratinjau layar utama produk pada desktop dan ponsel sebelum membuka aplikasi atau menghubungi kami.',
+      snapshotsPreviewBadge: 'Preview · Work in progress',
+      snapshotsPreviewNote:
+        'Produk ini masih dalam tahap pengembangan / eksplorasi dan belum dirilis ke publik.',
+      snapshotsDesktopTab: 'Desktop',
+      snapshotsMobileTab: 'Mobile',
+      snapshotsZoomHint: 'Klik layar untuk memperbesar',
+      snapshotsCloseLightbox: 'Tutup pratinjau (Esc)',
+      snapshotsPrevious: 'Tampilan sebelumnya',
+      snapshotsNext: 'Tampilan berikutnya',
       ctaHeadline: 'Tertarik dengan produk ini atau ingin berkolaborasi dengan Fivers?',
       ctaPrimary: 'Hubungi Fivers →',
       ctaSecondary: 'Semua Produk',

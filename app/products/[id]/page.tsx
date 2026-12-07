@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -58,6 +60,13 @@ export default async function Page({ params }: ProductRouteParams) {
   const schemaKind: SeoSchemaKind =
     product.status === 'LIVE' ? 'software' : 'creativeWork';
 
+  const availableSnapshotSrcs = product.snapshots
+    .map((item) => item.src)
+    .filter((src) => {
+      const relative = src.replace(/^\/+/, '');
+      return fs.existsSync(path.join(process.cwd(), 'public', relative));
+    });
+
   return (
     <>
       <JsonLd
@@ -74,7 +83,10 @@ export default async function Page({ params }: ProductRouteParams) {
         entityName={product.name}
         entityCategory={product.category}
       />
-      <ProductDetailPage slug={product.slug as ProductSlug} />
+      <ProductDetailPage
+        slug={product.slug as ProductSlug}
+        availableSnapshotSrcs={availableSnapshotSrcs}
+      />
     </>
   );
 }

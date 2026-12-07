@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { CTASection } from '@/components/CTASection';
 import { Hero } from '@/components/Hero';
 import { MediaFrame } from '@/components/MediaFrame';
@@ -81,12 +82,23 @@ export function TechnologyPage() {
                   <span className="text-xs text-[#A7B3A9]">
                     {copy.technology.officeFooter}
                   </span>
-                  <Link
-                    href="/products/fivers-digital-office"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#C5F03C] hover:underline underline-offset-4"
-                  >
-                    {copy.common.viewProduct}
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                      href="/products/fivers-digital-office"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#C5F03C] hover:underline underline-offset-4"
+                    >
+                      {copy.common.viewProduct}
+                    </Link>
+                    <a
+                      href="https://office.fiverscorp.site/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F7F4] hover:text-[#C5F03C] hover:underline underline-offset-4"
+                    >
+                      <span>{copy.common.visitProduct}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
 

@@ -18,6 +18,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTASection } from '@/components/CTASection';
 import { MediaFrame } from '@/components/MediaFrame';
 import { ProductCard } from '@/components/ProductCard';
+import { ProductSnapshot } from '@/components/ProductSnapshot';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useLanguage } from '@/context/LanguageContext';
 import { FIVERS_IMAGES } from '@/data/fiversData';
@@ -35,9 +36,13 @@ const ICON_MAP: Record<ProductIconKey, React.ComponentType<{ className?: string 
 
 interface ProductDetailPageProps {
   slug: ProductSlug;
+  availableSnapshotSrcs?: string[];
 }
 
-export function ProductDetailPage({ slug }: ProductDetailPageProps) {
+export function ProductDetailPage({
+  slug,
+  availableSnapshotSrcs,
+}: ProductDetailPageProps) {
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language];
 
@@ -197,6 +202,16 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Product Snapshot Gallery */}
+      <ProductSnapshot
+        productName={product.name}
+        slug={product.slug}
+        status={product.status}
+        productUrl={product.url}
+        snapshots={product.snapshots}
+        availableSrcs={availableSnapshotSrcs}
+      />
 
       {/* 2. Product Overview */}
       <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">

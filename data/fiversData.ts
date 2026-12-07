@@ -3,6 +3,8 @@ import {
   Capability,
   LeverageStep,
   ProductItem,
+  ProductSlug,
+  ProductSnapshotItem,
   RealBusiness,
   TechnologyArea,
   WorkflowStep,
@@ -15,6 +17,261 @@ export const FIVERS_IMAGES = {
   digitalOffice: '/images/tech_digital_office_1795654591568.jpg',
   founderPortrait: '/assets/aistudio/WhatsApp_Image_2026-06-22_at_15.44.13_18ea9c48.jpeg',
 } as const;
+
+export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
+  veluna: [
+    {
+      type: 'desktop',
+      src: '/images/products/veluna/desktop-1.webp',
+      caption: 'Landing overview & wedding invitation experience',
+      captionId: 'Halaman utama & ringkasan undangan digital',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/veluna/mobile-1.webp',
+      caption: 'Mobile landing & invitation preview',
+      captionId: 'Tampilan mobile halaman utama & pratinjau undangan',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/veluna/desktop-2.webp',
+      caption: 'Design catalog with theme & style filters',
+      captionId: 'Katalog desain dengan filter tema & gaya',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/veluna/mobile-2.webp',
+      caption: 'Mobile design catalog & category filters',
+      captionId: 'Katalog desain & filter kategori di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/veluna/desktop-3.webp',
+      caption: 'Theme detail & curated color palette',
+      captionId: 'Detail tema & palet warna terkurasi',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/veluna/mobile-3.webp',
+      caption: 'Mobile theme preview & palette selection',
+      captionId: 'Pratinjau detail tema & palet warna di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/veluna/desktop-4.webp',
+      caption: 'Veluna Atelier Workspace sign-in portal',
+      captionId: 'Portal masuk Veluna Atelier Workspace',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/veluna/mobile-4.webp',
+      caption: 'Mobile workspace sign-in screen',
+      captionId: 'Layar masuk workspace versi ponsel',
+    },
+  ],
+  'financial-tracker': [
+    {
+      type: 'desktop',
+      src: '/images/products/financial-tracker/desktop-1.webp',
+      caption: 'Overview & personal financial command center',
+      captionId: 'Ringkasan & pusat kendali keuangan pribadi',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/financial-tracker/mobile-1.webp',
+      caption: 'Mobile overview & feature highlights',
+      captionId: 'Tampilan mobile ringkasan & fitur utama',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/financial-tracker/desktop-2.webp',
+      caption: 'Subscription plans & full feature access',
+      captionId: 'Paket langganan & akses fitur lengkap',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/financial-tracker/mobile-2.webp',
+      caption: 'Mobile subscription plans comparison',
+      captionId: 'Perbandingan paket langganan di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/financial-tracker/desktop-3.webp',
+      caption: 'Sign-in screen & financial health snapshot',
+      captionId: 'Halaman masuk & ringkasan kesehatan finansial',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/financial-tracker/mobile-3.webp',
+      caption: 'Mobile sign-in & quick access',
+      captionId: 'Layar masuk aplikasi versi ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/financial-tracker/desktop-4.webp',
+      caption: 'Account onboarding & registration flow',
+      captionId: 'Alur pendaftaran akun & mulai cepat',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/financial-tracker/mobile-4.webp',
+      caption: 'Mobile account registration form',
+      captionId: 'Formulir pendaftaran akun di ponsel',
+    },
+  ],
+  'fivers-digital-office': [
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-digital-office/desktop-1.webp',
+      caption: 'Internal workspace overview',
+      captionId: 'Ringkasan ruang kerja internal',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-digital-office/mobile-1.webp',
+      caption: 'Mobile workspace overview',
+      captionId: 'Ringkasan ruang kerja di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-digital-office/desktop-2.webp',
+      caption: 'Operational notes & documentation',
+      captionId: 'Catatan operasional & dokumentasi',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-digital-office/mobile-2.webp',
+      caption: 'Mobile documentation view',
+      captionId: 'Tampilan dokumentasi di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-digital-office/desktop-3.webp',
+      caption: 'AI-assisted workflow coordination',
+      captionId: 'Koordinasi alur kerja berbantuan AI',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-digital-office/mobile-3.webp',
+      caption: 'Mobile workflow coordination view',
+      captionId: 'Koordinasi alur kerja di ponsel',
+    },
+  ],
+  linguaflow: [
+    {
+      type: 'desktop',
+      src: '/images/products/linguaflow/desktop-1.webp',
+      caption: 'Contextual study session workspace',
+      captionId: 'Sesi belajar kontekstual',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/linguaflow/mobile-1.webp',
+      caption: 'Mobile contextual study session',
+      captionId: 'Sesi belajar kontekstual di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/linguaflow/desktop-2.webp',
+      caption: 'Structured vocabulary & phrase review',
+      captionId: 'Latihan kosakata & frasa terstruktur',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/linguaflow/mobile-2.webp',
+      caption: 'Mobile vocabulary review card',
+      captionId: 'Kartu latihan kosakata di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/linguaflow/desktop-3.webp',
+      caption: 'Comprehension progress overview',
+      captionId: 'Ringkasan progres pemahaman',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/linguaflow/mobile-3.webp',
+      caption: 'Mobile progress overview',
+      captionId: 'Ringkasan progres di ponsel',
+    },
+  ],
+  fiveclip: [
+    {
+      type: 'desktop',
+      src: '/images/products/fiveclip/desktop-1.webp',
+      caption: 'Media segmentation & timeline workspace',
+      captionId: 'Ruang kerja segmentasi & linimasa media',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fiveclip/mobile-1.webp',
+      caption: 'Mobile clip review queue',
+      captionId: 'Antrean tinjauan klip di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fiveclip/desktop-2.webp',
+      caption: 'AI-assisted highlight selection',
+      captionId: 'Pemilihan bagian utama berbantuan AI',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fiveclip/mobile-2.webp',
+      caption: 'Mobile highlight preview',
+      captionId: 'Pratinjau potongan klip di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fiveclip/desktop-3.webp',
+      caption: 'Multi-format publishing preparation',
+      captionId: 'Persiapan publikasi multi-format',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fiveclip/mobile-3.webp',
+      caption: 'Mobile publishing status view',
+      captionId: 'Status publikasi multi-format di ponsel',
+    },
+  ],
+  'forex-agent': [
+    {
+      type: 'desktop',
+      src: '/images/products/forex-agent/desktop-1.webp',
+      caption: 'Market context synthesis workspace',
+      captionId: 'Ruang kerja sintesis konteks pasar',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/forex-agent/mobile-1.webp',
+      caption: 'Mobile market context summary',
+      captionId: 'Ringkasan konteks pasar di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/forex-agent/desktop-2.webp',
+      caption: 'Analytical research checklist',
+      captionId: 'Daftar periksa riset analitis',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/forex-agent/mobile-2.webp',
+      caption: 'Mobile research checklist view',
+      captionId: 'Tampilan daftar periksa riset di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/forex-agent/desktop-3.webp',
+      caption: 'Macroeconomic & session notes',
+      captionId: 'Catatan makroekonomi & sesi pasar',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/forex-agent/mobile-3.webp',
+      caption: 'Mobile session notes',
+      captionId: 'Catatan sesi pasar di ponsel',
+    },
+  ],
+};
 
 export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
   en: [
@@ -83,6 +340,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Veluna is a live digital wedding and event platform developed by Fivers Corp for creating structured digital invitations and coordinating guest experiences.',
       },
+      url: 'https://veluna.fiverscorp.site/',
+      snapshots: PRODUCT_SNAPSHOTS.veluna,
     },
     {
       id: 'financial-tracker',
@@ -149,6 +408,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Financial Tracker is a live personal finance platform built by Fivers Corp for clear cashflow visibility, budgeting, and disciplined financial habits.',
       },
+      url: 'https://financialtracker.fiverscorp.site/',
+      snapshots: PRODUCT_SNAPSHOTS['financial-tracker'],
     },
     {
       id: 'fivers-digital-office',
@@ -215,6 +476,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers Digital Office is an internal workplace platform in development at Fivers Corp, exploring AI-assisted workflows and operational coordination.',
       },
+      url: 'https://office.fiverscorp.site/',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-digital-office'],
     },
     {
       id: 'linguaflow',
@@ -281,6 +544,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'LinguaFlow is an in-development language learning platform by Fivers Corp exploring interactive, distraction-free, technology-assisted study.',
       },
+      snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
     {
       id: 'fiveclip',
@@ -347,6 +611,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'FiveClip is an experimental Fivers Corp initiative exploring AI-assisted content clipping and structured digital media workflows.',
       },
+      snapshots: PRODUCT_SNAPSHOTS.fiveclip,
     },
     {
       id: 'forex-agent',
@@ -415,6 +680,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       },
       disclaimer:
         'Risk Disclaimer: Forex Agent is an internal research and analysis experiment. Foreign exchange and financial market trading involve substantial risk of loss and are not suitable for every individual. Nothing presented here constitutes financial, trading, or investment advice.',
+      snapshots: PRODUCT_SNAPSHOTS['forex-agent'],
     },
   ],
   id: [
@@ -483,6 +749,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Veluna adalah platform undangan pernikahan dan acara digital aktif dari Fivers Corp untuk menyusun pengalaman undangan web modern dan koordinasi tamu.',
       },
+      url: 'https://veluna.fiverscorp.site/',
+      snapshots: PRODUCT_SNAPSHOTS.veluna,
     },
     {
       id: 'financial-tracker',
@@ -549,6 +817,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Financial Tracker adalah platform keuangan pribadi aktif dari Fivers Corp untuk visibilitas arus kas, penganggaran, dan kebiasaan finansial yang disiplin.',
       },
+      url: 'https://financialtracker.fiverscorp.site/',
+      snapshots: PRODUCT_SNAPSHOTS['financial-tracker'],
     },
     {
       id: 'fivers-digital-office',
@@ -615,6 +885,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers Digital Office adalah konsep ruang kerja digital internal yang sedang dikembangkan di Fivers Corp untuk koordinasi operasional berbantuan AI.',
       },
+      url: 'https://office.fiverscorp.site/',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-digital-office'],
     },
     {
       id: 'linguaflow',
@@ -681,6 +953,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'LinguaFlow adalah platform pembelajaran bahasa yang sedang dikembangkan oleh Fivers Corp untuk pengalaman belajar digital yang interaktif dan terfokus.',
       },
+      snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
     {
       id: 'fiveclip',
@@ -747,6 +1020,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'FiveClip adalah proyek eksperimen Fivers Corp yang mengeksplorasi pemotongan konten dan alur kerja media digital berbantuan AI.',
       },
+      snapshots: PRODUCT_SNAPSHOTS.fiveclip,
     },
     {
       id: 'forex-agent',
@@ -815,6 +1089,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       },
       disclaimer:
         'Penafian Risiko: Forex Agent merupakan eksperimen riset dan analisis internal. Perdagangan valuta asing dan pasar keuangan mengandung risiko kerugian yang signifikan dan tidak cocok untuk semua orang. Informasi ini bukan merupakan saran keuangan, perdagangan, atau investasi.',
+      snapshots: PRODUCT_SNAPSHOTS['forex-agent'],
     },
   ],
 };

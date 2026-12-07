@@ -36,6 +36,13 @@ export interface ProductCapabilityItem {
   description: string;
 }
 
+export interface ProductSnapshotItem {
+  type: 'desktop' | 'mobile';
+  src: string;
+  caption: string;
+  captionId: string;
+}
+
 export interface ProductItem {
   id: ProductSlug;
   slug: ProductSlug;
@@ -70,6 +77,7 @@ export interface ProductItem {
     title: string;
     description: string;
   };
+  snapshots: ProductSnapshotItem[];
   disclaimer?: string;
   url?: string;
 }
