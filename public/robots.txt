@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Configure VITE_SITE_URL at build time to emit Sitemap: https://<production-domain>/sitemap.xml
+# Configure NEXT_PUBLIC_SITE_URL to emit Sitemap: https://<production-domain>/sitemap.xml
