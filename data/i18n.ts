@@ -427,12 +427,12 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
           'Browse live consumer products and internal experiments built at Fivers Corp, including Veluna, Financial Tracker, LinguaFlow, and Fivers Digital Office.',
       },
       '/businesses': {
-        title: 'Real-World Businesses in Brebes — Fivers Corp',
+        title: 'Businesses in Brebes — Fivers Corp',
         description:
           'Discover the family-run agriculture and layer poultry operations in Brebes, Central Java connected to Fivers Corp.',
       },
       '/contact': {
-        title: 'Contact Us — Fivers Corp Products & Collaboration',
+        title: 'Contact — Fivers Corp',
         description:
           'Send an inquiry to Fivers Corp regarding Veluna, Financial Tracker, software development, or potential collaboration.',
       },
@@ -446,7 +446,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       heroPrimaryCta: 'Explore Technology →',
       heroSecondaryCta: 'Explore Products →',
       heroImageAlt:
-        'Desktop interface of Financial Tracker, a live personal finance web application built by Fivers Corp',
+        'Architectural studio workspace overlooking green rice fields and mountains at sunset',
       heroCaptionLeft: 'Software · Applied AI',
       overviewIndex: '01',
       overviewEyebrow: 'Overview',
@@ -690,7 +690,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
     },
     technology: {
       eyebrow: 'TECHNOLOGY & SYSTEMS',
-      title: 'Technology',
+      title: 'Applied AI, software, and automation',
       subtitle:
         'How we apply web software, AI, automation, and data logging across digital products and internal operations.',
       coreIndex: '01',
@@ -802,13 +802,13 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       ctaSecondary: 'Explore Real Businesses',
     },
     businesses: {
-      eyebrow: 'REAL-WORLD CONTEXT · BREBES, CENTRAL JAVA',
-      title: 'Real Businesses.',
+      eyebrow: 'Field context',
+      title: 'Businesses in Brebes',
       secondaryTitle: 'Brebes Operations.',
       subtitle:
         'Family-run agriculture and layer poultry farming in Brebes, Central Java connected to Fivers Corp.',
       contextCallout:
-        'These businesses operate independently in Brebes. We separate their manual day-to-day state today from our planned software improvements for the future.',
+        'These businesses run independently. Software improvements from Fivers are planned, not yet in place.',
       currentFocusLabel: 'Current state',
       futureOpsLabel: 'Development plan',
       planBadge: 'Plan',
@@ -988,12 +988,12 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
           'Jelajahi produk digital aktif dan eksperimen Fivers Corp seperti Veluna, Financial Tracker, LinguaFlow, dan Fivers Digital Office.',
       },
       '/businesses': {
-        title: 'Usaha Nyata di Brebes — Pertanian & Ayam Petelur | Fivers Corp',
+        title: 'Bisnis di Brebes — Fivers Corp',
         description:
           'Profil usaha pertanian dan peternakan ayam petelur keluarga di Brebes, Jawa Tengah yang terhubung dengan Fivers Corp.',
       },
       '/contact': {
-        title: 'Hubungi Kami — Fivers Corp Brebes',
+        title: 'Kontak — Fivers Corp',
         description:
           'Kirim pesan ke tim Fivers Corp untuk pertanyaan seputar Veluna, Financial Tracker, pengembangan perangkat lunak, atau kerja sama.',
       },
@@ -1007,7 +1007,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       heroPrimaryCta: 'Jelajahi Teknologi →',
       heroSecondaryCta: 'Jelajahi Produk →',
       heroImageAlt:
-        'Tampilan antarmuka desktop Financial Tracker, aplikasi web pencatatan keuangan pribadi buatan Fivers Corp',
+        'Ruang kerja studio modern dengan pemandangan hamparan sawah dan pegunungan saat senja',
       heroCaptionLeft: 'Perangkat Lunak · AI Terapan',
       overviewIndex: '01',
       overviewEyebrow: 'Ringkasan',
@@ -1251,7 +1251,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
     },
     technology: {
       eyebrow: 'TEKNOLOGI & SISTEM',
-      title: 'Teknologi',
+      title: 'AI terapan, perangkat lunak, dan otomasi',
       subtitle:
         'Cara kami menerapkan perangkat lunak web, AI, otomasi, dan pencatatan data di produk digital serta kerja internal.',
       coreIndex: '01',
@@ -1363,13 +1363,13 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       ctaSecondary: 'Jelajahi Bisnis Nyata',
     },
     businesses: {
-      eyebrow: 'KONTEKS LAPANGAN · BREBES, JAWA TENGAH',
-      title: 'Bisnis Nyata.',
+      eyebrow: 'Konteks lapangan',
+      title: 'Bisnis di Brebes',
       secondaryTitle: 'Operasional di Brebes.',
       subtitle:
         'Usaha pertanian dan peternakan ayam petelur milik keluarga di Brebes, Jawa Tengah yang terhubung dengan Fivers Corp.',
       contextCallout:
-        'Usaha ini berjalan mandiri secara langsung di Brebes. Kami memisahkan kondisi operasional manual saat ini dari rencana pengembangan digital ke depan.',
+        'Usaha ini berjalan secara mandiri. Pengembangan perangkat lunak dari Fivers masih berupa rencana dan belum diterapkan.',
       currentFocusLabel: 'Kondisi saat ini',
       futureOpsLabel: 'Rencana pengembangan',
       planBadge: 'Rencana',

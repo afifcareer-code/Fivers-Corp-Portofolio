@@ -16,7 +16,6 @@ export function BusinessesPage() {
       <Hero
         eyebrow={copy.businesses.eyebrow}
         title={copy.businesses.title}
-        secondaryTitle={copy.businesses.secondaryTitle}
         subtitle={copy.businesses.subtitle}
         compact
       />

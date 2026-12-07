@@ -11,8 +11,8 @@ import {
 } from '@/types';
 
 export const FIVERS_IMAGES = {
-  heroShowcase: '/images/products/financial-tracker/desktop-1.webp',
-  heroTechCore: '/images/products/financial-tracker/desktop-1.webp',
+  heroShowcase: '/images/hero_fivers_horizon_1795654591626.jpg',
+  heroTechCore: '/images/hero_fivers_horizon_1795654591626.jpg',
   onionBrebes: '/images/business_onion_brebes_1795654591854.jpg',
   layerChicken: '/images/business_layer_chicken_1795654591768.jpg',
   digitalOffice: '/images/tech_digital_office_1795654591568.jpg',

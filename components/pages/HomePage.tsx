@@ -71,16 +71,19 @@ export function HomePage() {
                   <MediaFrame
                     src={FIVERS_IMAGES.heroShowcase}
                     alt={copy.home.heroImageAlt}
-                    fallbackLabel="Financial Tracker — Fivers Corp"
+                    fallbackLabel="Fivers Corp — Ilustrasi"
                     sizes="(max-width: 1024px) 100vw, 600px"
                     priority
                     className="w-full h-full"
-                    imgClassName="object-top"
+                    imgClassName="object-center"
                   >
                     <div
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-[#0D120F]/90 via-[#0D120F]/15 to-transparent"
                     />
+                    <span className="absolute top-3 right-3 sm:top-4 sm:right-4 px-2.5 py-1 rounded-sm bg-black/75 border border-white/20 font-mono text-[11px] tracking-[0.06em] text-white/95">
+                      Ilustrasi
+                    </span>
                     <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-white/95">
                       <span>{copy.home.heroCaptionLeft}</span>
                     </div>
