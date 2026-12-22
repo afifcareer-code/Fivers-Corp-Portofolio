@@ -1,127 +1,92 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #F8F9F7;
+  --band: #F0F3EE;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --ink: #0E1510;
+  --ink-muted: #4A5B50;
+  --ink-subtle: #66756B;
+  --line: rgba(14, 21, 16, 0.09);
+  --line-strong: rgba(14, 21, 16, 0.18);
+  --accent: #3F6D09;
+  --accent-hover: #325707;
+  --accent-soft: rgba(63, 109, 9, 0.08);
+  --accent-ink: #FFFFFF;
+  --warn: #A14A06;
+  --warn-soft: rgba(161, 74, 6, 0.08);
+  --nav-bg: rgba(248, 249, 247, 0.86);
+  --hero-glow: rgba(63, 109, 9, 0.08);
+  --grid-dot: rgba(14, 21, 16, 0.075);
+  --card-shadow: 0 1px 2px rgba(14, 21, 16, 0.04), 0 8px 24px -12px rgba(14, 21, 16, 0.08);
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #090D0A;
+  --band: #0E1410;
+  --surface: #121814;
+  --surface-elevated: #171E19;
+  --ink: #F3F6F2;
+  --ink-muted: #9BA89E;
+  --ink-subtle: #78867C;
+  --line: rgba(243, 246, 242, 0.09);
+  --line-strong: rgba(243, 246, 242, 0.19);
+  --accent: #C5F03C;
+  --accent-hover: #D4F761;
+  --accent-soft: rgba(197, 240, 60, 0.09);
+  --accent-ink: #090D0A;
+  --warn: #F0B44A;
+  --warn-soft: rgba(240, 180, 74, 0.09);
+  --nav-bg: rgba(9, 13, 10, 0.84);
+  --hero-glow: rgba(197, 240, 60, 0.065);
+  --grid-dot: rgba(243, 246, 242, 0.055);
+  --card-shadow: 0 1px 0 rgba(243, 246, 242, 0.03) inset, 0 20px 40px -28px rgba(0, 0, 0, 0.65);
 }
 
 @layer base {
   html {
-    background-color: #0D120F;
-    color: #F5F7F4;
+    background-color: var(--canvas);
+    color: var(--ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
-  html.light {
-    background-color: #F7F9F6;
-    color: #0D120F;
-  }
-
-  html.light header.sticky {
-    background-color: rgba(247, 249, 246, 0.92) !important;
-    border-bottom-color: rgba(13, 18, 15, 0.1) !important;
-  }
-
-  html.light footer {
-    background-color: #EFEFE9 !important;
-    border-top-color: rgba(13, 18, 15, 0.1) !important;
-  }
-
-  html.light .bg-\[\#0D120F\] {
-    background-color: #F7F9F6 !important;
-  }
-
-  html.light .bg-\[\#151C17\] {
-    background-color: #FFFFFF !important;
-  }
-
-  html.light .bg-\[\#151C17\]\/80 {
-    background-color: rgba(255, 255, 255, 0.9) !important;
-  }
-
-  html.light .text-\[\#F5F7F4\] {
-    color: #0D120F !important;
-  }
-
-  html.light .text-\[\#F5F7F4\]\/90 {
-    color: rgba(13, 18, 15, 0.9) !important;
-  }
-
-  html.light .text-\[\#F5F7F4\]\/85 {
-    color: rgba(13, 18, 15, 0.85) !important;
-  }
-
-  html.light .text-\[\#F5F7F4\]\/80 {
-    color: rgba(13, 18, 15, 0.8) !important;
-  }
-
-  html.light .text-\[\#A7B3A9\] {
-    color: #4C5D53 !important;
-  }
-
-  html.light .text-\[\#A7B3A9\]\/80,
-  html.light .text-\[\#A7B3A9\]\/90 {
-    color: #5C6E62 !important;
-  }
-
-  html.light .border-\[\#F5F7F4\]\/8,
-  html.light .border-\[\#F5F7F4\]\/10,
-  html.light .border-\[\#F5F7F4\]\/12,
-  html.light .border-\[\#F5F7F4\]\/15,
-  html.light .border-\[\#F5F7F4\]\/20,
-  html.light .border-\[\#F5F7F4\]\/25 {
-    border-color: rgba(13, 18, 15, 0.12) !important;
-  }
-
-  html.light .bg-\[\#C5F03C\]\/10 {
-    background-color: rgba(77, 124, 15, 0.1) !important;
-  }
-
-  html.light .text-\[\#C5F03C\] {
-    color: #3B6A08 !important;
-  }
-
-  html.light .border-\[\#C5F03C\]\/30,
-  html.light .border-\[\#C5F03C\]\/35,
-  html.light .border-\[\#C5F03C\]\/50 {
-    border-color: rgba(59, 106, 8, 0.35) !important;
-  }
-
-  html.light .bg-\[\#C5F03C\] {
-    background-color: #4D7C0F !important;
-    color: #FFFFFF !important;
-  }
-
-  html.light .hover\:bg-\[\#d5f763\]:hover,
-  html.light .hover\:bg-\[\#d5f861\]:hover {
-    background-color: #3F6212 !important;
-  }
-
-  html.light .bg-\[\#F2B84B\]\/8,
-  html.light .bg-\[\#F2B84B\]\/10 {
-    background-color: rgba(180, 83, 9, 0.1) !important;
-  }
-
-  html.light .text-\[\#F2B84B\] {
-    color: #9A3412 !important;
-  }
-
-  html.light .border-\[\#F2B84B\]\/25,
-  html.light .border-\[\#F2B84B\]\/35,
-  html.light .border-\[\#F2B84B\]\/40 {
-    border-color: rgba(154, 52, 18, 0.3) !important;
-  }
-
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   body {
-    letter-spacing: 0.005em;
-    line-height: 1.6;
+    background-color: var(--canvas);
+    color: var(--ink);
+    letter-spacing: 0.004em;
+    line-height: 1.62;
     overflow-x: hidden;
   }
 
@@ -141,10 +106,84 @@
   font-variant-numeric: tabular-nums;
 }
 
+.editorial-grid-bg {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-radial {
+  background: radial-gradient(62% 62% at 78% 18%, var(--hero-glow) 0%, transparent 72%);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.surface-card-accent:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  transform: translateY(-2px);
+}
+
+.surface-card-warn:hover {
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  transform: translateY(-2px);
+}
+
+.nav-glass {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  transition:
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -153,19 +192,19 @@
 }
 
 .animate-enter {
-  animation: fadeInUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeInUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-enter-delay-1 {
-  animation-delay: 60ms;
+  animation-delay: 70ms;
 }
 
 .animate-enter-delay-2 {
-  animation-delay: 120ms;
+  animation-delay: 140ms;
 }
 
 .animate-enter-delay-3 {
-  animation-delay: 180ms;
+  animation-delay: 210ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,6 +214,13 @@
   .animate-enter-delay-3 {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .surface-card-interactive:hover,
+  .surface-card-accent:hover,
+  .surface-card-warn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
     transform: none !important;
   }
 }

@@ -25,12 +25,12 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#F5F7F4] hover:border-[#C5F03C]/50 hover:text-[#C5F03C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+      className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-line bg-band text-ink-muted hover:border-line-strong hover:text-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {isDark ? (
-        <Sun className="w-4 h-4 text-[#F2B84B]" />
+        <Sun className="w-4 h-4 text-warn" />
       ) : (
-        <Moon className="w-4 h-4 text-[#3B6A08]" />
+        <Moon className="w-4 h-4 text-accent" />
       )}
     </button>
   );

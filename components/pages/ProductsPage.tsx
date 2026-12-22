@@ -5,22 +5,22 @@ import { CTASection } from '@/components/CTASection';
 import { Hero } from '@/components/Hero';
 import { ProductCard } from '@/components/ProductCard';
 import { useLanguage } from '@/context/LanguageContext';
+import { FIVERS_IMAGES } from '@/data/fiversData';
 import { TRANSLATIONS } from '@/data/i18n';
-import { ProductStatus } from '@/types';
+import { ProductSlug, ProductStatus } from '@/types';
 
 type FilterOption = 'ALL' | ProductStatus;
+
+const CARD_PREVIEWS: Partial<Record<ProductSlug, string>> = {
+  veluna: '/images/products/veluna/desktop-1.webp',
+  'financial-tracker': '/images/products/financial-tracker/desktop-1.webp',
+  'fivers-digital-office': FIVERS_IMAGES.digitalOffice,
+};
 
 export function ProductsPage() {
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language];
   const [filter, setFilter] = useState<FilterOption>('ALL');
-
-  const filterTabs: { label: string; value: FilterOption }[] = [
-    { label: copy.products.filterAll, value: 'ALL' },
-    { label: copy.products.filterLive, value: 'LIVE' },
-    { label: copy.products.filterDev, value: 'IN DEVELOPMENT' },
-    { label: copy.products.filterExp, value: 'EXPERIMENT' },
-  ];
 
   const liveProducts = copy.products.items.filter((p) => p.status === 'LIVE');
   const devProducts = copy.products.items.filter(
@@ -29,6 +29,13 @@ export function ProductsPage() {
   const experimentProducts = copy.products.items.filter(
     (p) => p.status === 'EXPERIMENT'
   );
+
+  const filterTabs: { label: string; value: FilterOption; count: number }[] = [
+    { label: copy.products.filterAll, value: 'ALL', count: copy.products.items.length },
+    { label: copy.products.filterLive, value: 'LIVE', count: liveProducts.length },
+    { label: copy.products.filterDev, value: 'IN DEVELOPMENT', count: devProducts.length },
+    { label: copy.products.filterExp, value: 'EXPERIMENT', count: experimentProducts.length },
+  ];
 
   const showGroup = (status: ProductStatus) =>
     filter === 'ALL' || filter === status;
@@ -42,14 +49,14 @@ export function ProductsPage() {
         compact
       />
 
-      <section className="bg-[#0D120F] py-12 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
-          {/* Interactive Filter Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#F5F7F4]/10">
+      <section className="bg-band py-12 sm:py-20">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+          {/* Interactive Segmented Filter Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-line">
             <div
               role="tablist"
               aria-label="Filter products by status"
-              className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-md bg-[#151C17] border border-[#F5F7F4]/10 w-full sm:w-auto"
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-surface border border-line w-full sm:w-auto"
             >
               {filterTabs.map((tab) => {
                 const active = filter === tab.value;
@@ -60,19 +67,26 @@ export function ProductsPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(tab.value)}
-                    className={`min-h-[38px] px-3 sm:px-4 py-1.5 rounded-sm text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C] ${
+                    className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       active
-                        ? 'bg-[#C5F03C] text-[#0D120F]'
-                        : 'text-[#A7B3A9] hover:text-[#F5F7F4]'
+                        ? 'bg-accent text-accent-ink shadow-xs'
+                        : 'text-ink-muted hover:text-ink'
                     }`}
                   >
-                    {tab.label}
+                    <span>{tab.label}</span>
+                    <span
+                      className={`font-mono text-[11px] tabular-nums ${
+                        active ? 'opacity-80' : 'text-ink-subtle'
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <p className="text-xs font-mono text-[#A7B3A9] tabular-nums">
+            <p className="text-xs font-mono text-ink-subtle tabular-nums">
               {filter === 'ALL'
                 ? copy.products.countAll
                 : `${
@@ -84,46 +98,51 @@ export function ProductsPage() {
           {/* LIVE */}
           {showGroup('LIVE') && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F5F7F4]/10 pb-3">
-                <h2 className="font-mono text-sm tracking-[0.1em] text-[#C5F03C]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+                <h2 className="font-mono text-xs tracking-[0.1em] text-accent">
                   {copy.products.liveHeading}
                 </h2>
-                <span className="text-xs text-[#A7B3A9]">
+                <span className="text-xs text-ink-subtle">
                   {copy.products.liveSub}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                {liveProducts.map((product) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {liveProducts.slice(0, 3).map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
                     featured
+                    previewImage={CARD_PREVIEWS[product.slug]}
                   />
                 ))}
               </div>
+
+              {liveProducts.length > 3 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {liveProducts.slice(3).map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
           {/* IN DEVELOPMENT */}
           {showGroup('IN DEVELOPMENT') && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F5F7F4]/10 pb-3">
-                <h2 className="font-mono text-sm tracking-[0.1em] text-[#F2B84B]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+                <h2 className="font-mono text-xs tracking-[0.1em] text-warn">
                   {copy.products.devHeading}
                 </h2>
-                <span className="text-xs text-[#A7B3A9]">
+                <span className="text-xs text-ink-subtle">
                   {copy.products.devSub}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {devProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    featured
-                  />
+                  <ProductCard key={product.id} product={product} featured />
                 ))}
               </div>
             </div>
@@ -132,22 +151,18 @@ export function ProductsPage() {
           {/* EXPERIMENTS */}
           {showGroup('EXPERIMENT') && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#F5F7F4]/10 pb-3">
-                <h2 className="font-mono text-sm tracking-[0.1em] text-[#A7B3A9]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+                <h2 className="font-mono text-xs tracking-[0.1em] text-ink-muted">
                   {copy.products.expHeading}
                 </h2>
-                <span className="text-xs text-[#A7B3A9]">
+                <span className="text-xs text-ink-subtle">
                   {copy.products.expSub}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {experimentProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    featured
-                  />
+                  <ProductCard key={product.id} product={product} featured />
                 ))}
               </div>
             </div>

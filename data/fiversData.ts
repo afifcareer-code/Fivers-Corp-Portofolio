@@ -273,6 +273,136 @@ export const PRODUCT_SNAPSHOTS: Record<ProductSlug, ProductSnapshotItem[]> = {
       captionId: 'Catatan sesi pasar di ponsel',
     },
   ],
+  'fivers-labs': [
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-labs/desktop-1.webp',
+      caption: 'Fivers Labs home & Boomyard game launcher',
+      captionId: 'Halaman utama Fivers Labs & peluncur game Boomyard',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-labs/mobile-1.webp',
+      caption: 'Mobile Boomyard gameplay preview',
+      captionId: 'Pratinjau permainan Boomyard di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-labs/desktop-2.webp',
+      caption: 'Boomyard active game arena',
+      captionId: 'Arena permainan Boomyard siap dimainkan',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-labs/mobile-2.webp',
+      caption: 'Mobile game controls & score view',
+      captionId: 'Kontrol permainan & skor di ponsel',
+    },
+  ],
+  fitmatch: [
+    {
+      type: 'desktop',
+      src: '/images/products/fitmatch/desktop-1.webp',
+      caption: 'FitMatch men’s outfit color-matching studio',
+      captionId: 'Studio padu padan warna pakaian pria FitMatch',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fitmatch/mobile-1.webp',
+      caption: 'Mobile outfit color palette selector',
+      captionId: 'Pemilih palet warna pakaian di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fitmatch/desktop-2.webp',
+      caption: 'Color pairing preview & clothing combinations',
+      captionId: 'Pratinjau kombinasi warna pakaian pria',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fitmatch/mobile-2.webp',
+      caption: 'Mobile pairing recommendations',
+      captionId: 'Rekomendasi padu padan di ponsel',
+    },
+  ],
+  'fivers-social-intelligence': [
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-social-intelligence/desktop-1.webp',
+      caption: 'Analytics dashboard preview (demo data)',
+      captionId: 'Dasbor analitik (masih berlabel data demo)',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-social-intelligence/mobile-1.webp',
+      caption: 'Mobile analytics summary (demo data)',
+      captionId: 'Ringkasan analitik di ponsel (data demo)',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-social-intelligence/desktop-2.webp',
+      caption: 'Metric breakdown charts (demo data)',
+      captionId: 'Grafik rincian metrik (data demo)',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-social-intelligence/mobile-2.webp',
+      caption: 'Mobile metric trends view (demo data)',
+      captionId: 'Tampilan tren metrik di ponsel (data demo)',
+    },
+  ],
+  'fivers-corp-portfolio': [
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-corp-portfolio/desktop-1.webp',
+      caption: 'Company profile & product showcase overview',
+      captionId: 'Profil perusahaan dengan daftar produk',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-corp-portfolio/mobile-1.webp',
+      caption: 'Mobile company profile overview',
+      captionId: 'Tampilan profil perusahaan di ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/fivers-corp-portfolio/desktop-2.webp',
+      caption: 'Product directory & company highlights',
+      captionId: 'Daftar produk & ringkasan perusahaan',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/fivers-corp-portfolio/mobile-2.webp',
+      caption: 'Mobile product directory view',
+      captionId: 'Daftar produk versi ponsel',
+    },
+  ],
+  'afif-firmansyah-portfolio': [
+    {
+      type: 'desktop',
+      src: '/images/products/afif-firmansyah-portfolio/desktop-1.webp',
+      caption: 'Personal portfolio landing page preview',
+      captionId: 'Pratinjau halaman utama portofolio pribadi',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/afif-firmansyah-portfolio/mobile-1.webp',
+      caption: 'Mobile portfolio preview',
+      captionId: 'Pratinjau portofolio versi ponsel',
+    },
+    {
+      type: 'desktop',
+      src: '/images/products/afif-firmansyah-portfolio/desktop-2.webp',
+      caption: 'Selected projects & experience overview',
+      captionId: 'Ringkasan proyek & pengalaman',
+    },
+    {
+      type: 'mobile',
+      src: '/images/products/afif-firmansyah-portfolio/mobile-2.webp',
+      caption: 'Mobile projects overview',
+      captionId: 'Daftar proyek versi ponsel',
+    },
+  ],
 };
 
 export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
@@ -284,33 +414,34 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Veluna',
       subtitle: 'Digital Wedding & Event Platform',
       positioning:
-        'Web-based digital wedding invitations and guest experience coordination built for modern celebrations.',
+        'Web-based digital wedding invitations with design catalog, pricing, and guest coordination.',
       description:
-        'A web platform for creating digital wedding invitations and managing guest RSVPs through one mobile-friendly link.',
+        'A digital wedding invitation site complete with a design catalog, transparent pricing, and mobile-friendly guest RSVP links.',
       focusArea: 'Digital Products & Consumer Software',
       status: 'LIVE',
       category: 'Event Platform',
       icon: 'veluna',
+      hosting: 'SkyCloud',
       highlights: [
-        'Clean digital wedding invitations',
+        'Complete wedding invitation catalog & pricing',
         'RSVP and guest attendance coordination',
         'Responsive editorial layout across devices',
       ],
       overview: {
         whatItIs:
-          'Veluna is a live consumer web platform built by Fivers Corp for publishing digital wedding invitations and organizing guest information in one accessible link.',
+          'Veluna is a live wedding invitation web platform hosted on SkyCloud, featuring a browsable theme catalog and clear pricing.',
         problemAddressed:
           'Printed invitations and scattered chat messages make it difficult to share schedule updates, venue directions, and track guest attendance on mobile devices.',
         intendedFor:
-          'Couples, families, and event hosts looking for a clean, mobile-friendly digital invitation and guest coordination tool.',
+          'Couples, families, and event hosts looking for a clean, mobile-friendly digital invitation with clear package pricing.',
         whyItExists:
           'To provide a clear digital alternative to static flyers and fragmented event messaging.',
       },
       capabilities: [
         {
-          title: 'Digital Invitation Presentation',
+          title: 'Theme Catalog & Pricing',
           description:
-            'Presents couple stories, event schedules, and venue details in a clean mobile-first layout.',
+            'Lets couples compare wedding invitation designs and transparent package pricing directly on the site.',
         },
         {
           title: 'RSVP & Guest Coordination',
@@ -325,9 +456,9 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'Veluna is an active, live digital platform within the Fivers Corp product portfolio.',
+          'Veluna is live on SkyCloud with a complete wedding invitation catalog and pricing.',
         availability:
-          'Available as a live Fivers Corp product. Reach out through our Contact page for inquiries or collaboration.',
+          'Live at veluna.fiverscorp.site (SkyCloud). Reach out through our Contact page for inquiries or collaboration.',
       },
       technologyApproach: {
         summary:
@@ -336,13 +467,13 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       },
       productContext:
         'Veluna demonstrates how Fivers applies software engineering and editorial design to everyday social milestones.',
-      relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
+      relatedIds: ['financial-tracker', 'fitmatch', 'linguaflow'],
       seo: {
         title: 'Veluna — Digital Wedding & Event Platform | Fivers Corp',
         description:
-          'Veluna is a live digital wedding and event platform developed by Fivers Corp for creating digital invitations and coordinating guests.',
+          'Veluna is a live digital wedding invitation site on SkyCloud complete with design catalog, pricing, and RSVP coordination.',
       },
-      url: 'https://veluna.fiverscorp.site/',
+      url: 'https://veluna.fiverscorp.site',
       visitLabel: 'Open Veluna',
       snapshots: PRODUCT_SNAPSHOTS.veluna,
     },
@@ -353,21 +484,22 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Financial Tracker',
       subtitle: 'Personal Finance Platform',
       positioning:
-        'Focused personal finance software built for clear cashflow visibility, budgeting, and everyday financial discipline.',
+        'Focused personal finance software built for clear cashflow visibility, budgeting, and a 14-day trial.',
       description:
-        'A personal finance web application focused on daily cashflow visibility, budgeting, and spending awareness.',
+        'A personal finance web application with a 14-day trial for daily cashflow visibility, budgeting, and spending awareness.',
       focusArea: 'Consumer Software & Personal Utility',
       status: 'LIVE',
       category: 'Personal Finance',
       icon: 'finance',
+      hosting: 'SkyCloud',
       highlights: [
+        '14-day trial available on sign-up',
         'Income and expense categorization',
         'Clear monthly cashflow overview',
-        'Focused daily budgeting workflow',
       ],
       overview: {
         whatItIs:
-          'Financial Tracker is a live personal finance web application created by Fivers Corp to keep recording and reviewing daily finances straightforward.',
+          'Financial Tracker is a live personal finance web application hosted on SkyCloud that helps users try and adopt daily cashflow tracking with a 14-day trial.',
         problemAddressed:
           'Many finance tools either overwhelm individuals with accounting jargon or scatter records across notes and spreadsheets.',
         intendedFor:
@@ -387,16 +519,16 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
             'Summarizes monthly spending and balance patterns so users can see where money actually goes.',
         },
         {
-          title: 'Lightweight Daily Workflow',
+          title: '14-Day Trial Onboarding',
           description:
-            'Designed around low-friction entry so tracking stays manageable over months rather than abandoned after a week.',
+            'Gives new users full access for 14 days to evaluate daily tracking and budgeting before choosing a plan.',
         },
       ],
       statusDetail: {
         summary:
-          'Financial Tracker is a live personal utility platform in the Fivers Corp portfolio.',
+          'Financial Tracker is live on SkyCloud with a front-facing overview and 14-day trial.',
         availability:
-          'Live at financialtracker.fiverscorp.site. Inquiries regarding the platform can be sent via our Contact page.',
+          'Live at financialtracker.fiverscorp.site (SkyCloud). Inquiries can be sent via our Contact page.',
       },
       technologyApproach: {
         summary:
@@ -409,9 +541,9 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       seo: {
         title: 'Financial Tracker — Personal Finance Web App | Fivers Corp',
         description:
-          'Financial Tracker is a live personal finance web application built by Fivers Corp for clear cashflow tracking and monthly budgeting.',
+          'Financial Tracker is a live personal finance web application on SkyCloud with a 14-day trial for cashflow tracking and budgeting.',
       },
-      url: 'https://financialtracker.fiverscorp.site/',
+      url: 'https://financialtracker.fiverscorp.site',
       visitLabel: 'Open Financial Tracker',
       snapshots: PRODUCT_SNAPSHOTS['financial-tracker'],
     },
@@ -419,28 +551,29 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       id: 'fivers-digital-office',
       slug: 'fivers-digital-office',
       route: '/products/fivers-digital-office',
-      name: 'Fivers Digital Office',
-      subtitle: 'Internal Digital Workplace',
+      name: 'Fivers Office',
+      subtitle: 'Digital Workplace Portal',
       positioning:
-        'An evolving internal workspace exploring how AI, software, and automation support company operations.',
+        'Fivers Office is our deployed workspace coordinating documentation, notes, and internal operations.',
       description:
-        'An internal workspace in development for coordinating company documentation, research notes, and AI-assisted workflows.',
+        'A live web workspace hosted on SkyCloud for coordinating Fivers documentation, notes, and AI-assisted daily routines.',
       focusArea: 'Internal Systems & Operations',
-      status: 'IN DEVELOPMENT',
+      status: 'LIVE',
       category: 'Digital Workplace',
       icon: 'office',
+      hosting: 'SkyCloud',
       highlights: [
+        'Live web portal at office.fiverscorp.site',
         'Unified internal coordination and documentation',
-        'AI-assisted research and workflow support',
         'Built around real day-to-day company needs',
       ],
       overview: {
         whatItIs:
-          'Fivers Digital Office is an internal operating workspace and software initiative currently in development at Fivers Corp.',
+          'Fivers Office (deployed from the Fivers-World repository) is Fivers Corp’s live digital workspace hosted on SkyCloud.',
         problemAddressed:
           'A small team running software builds, experiments, and physical operations needs one place to organize notes and decisions without heavy enterprise bloat.',
         intendedFor:
-          'Internal Fivers Corp coordination — not positioned as a public SaaS offering at this stage.',
+          'Fivers Corp team operations and workspace coordination.',
         whyItExists:
           'To test AI-assisted workflows and internal tools on Fivers Corp’s own daily work first.',
       },
@@ -458,13 +591,13 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         {
           title: 'Workflow Automation Trials',
           description:
-            'Tests lightweight automation patterns aimed at cutting down repetitive admin tasks.',
+            'Supports lightweight automation patterns aimed at cutting down repetitive admin tasks.',
         },
       ],
       statusDetail: {
         summary:
-          'Currently in active internal development. It is an internal company workspace rather than a publicly launched SaaS product.',
-        availability: 'Internal / In Development within Fivers Corp.',
+          'Fivers Office is live on SkyCloud as Fivers Corp’s digital office workspace.',
+        availability: 'Live at office.fiverscorp.site (SkyCloud).',
       },
       technologyApproach: {
         summary:
@@ -472,16 +605,152 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         relatedCapabilityLabel: 'Applied AI & Automation',
       },
       productContext:
-        'Fivers Digital Office serves as our internal testbed where software tools and AI workflows are evaluated on real company tasks.',
-      relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
+        'Fivers Office serves as our workspace hub where software tools and AI workflows run on real company tasks.',
+      relatedIds: ['financial-tracker', 'fivers-corp-portfolio', 'linguaflow'],
       seo: {
-        title: 'Fivers Digital Office — Internal Workspace | Fivers Corp',
+        title: 'Fivers Office — Digital Workplace | Fivers Corp',
         description:
-          'Fivers Digital Office is an internal workplace platform in development at Fivers Corp for AI-assisted workflows and documentation.',
+          'Fivers Office is Fivers Corp’s live digital workspace hosted on SkyCloud for team coordination and documentation.',
       },
-      url: 'https://office.fiverscorp.site/',
-      visitLabel: 'Open Fivers Digital Office',
+      url: 'https://office.fiverscorp.site',
+      visitLabel: 'Open Fivers Office',
       snapshots: PRODUCT_SNAPSHOTS['fivers-digital-office'],
+    },
+    {
+      id: 'fivers-labs',
+      slug: 'fivers-labs',
+      route: '/products/fivers-labs',
+      name: 'Fivers Labs',
+      subtitle: 'Interactive Web Games',
+      positioning:
+        'Playable web game experiments from Fivers Corp, led by the browser game Boomyard.',
+      description:
+        'A live experimental playground featuring Boomyard, a ready-to-play web game hosted on Vercel.',
+      focusArea: 'Interactive Web & Playable Experiments',
+      status: 'LIVE',
+      category: 'Web Game',
+      icon: 'labs',
+      hosting: 'Vercel',
+      highlights: [
+        'Boomyard game ready to play in browser',
+        'No download or installation required',
+        'Fast deployment on Vercel',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers Labs is a live web showcase hosted on Vercel featuring Boomyard, a browser game ready to play immediately.',
+        problemAddressed:
+          'Testing interactive UI loops, game physics, and responsive input controls directly in the browser.',
+        intendedFor:
+          'Casual players and visitors exploring interactive software built at Fivers Corp.',
+        whyItExists:
+          'To sharpen interactive frontend engineering skills by shipping playable web experiences.',
+      },
+      capabilities: [
+        {
+          title: 'Instant Browser Gameplay',
+          description:
+            'Opens straight into Boomyard without sign-ups, plugins, or app store installs.',
+        },
+        {
+          title: 'Responsive Game Controls',
+          description:
+            'Designed for quick play sessions across desktop and mobile screens.',
+        },
+        {
+          title: 'Iterative Game Lab',
+          description:
+            'Provides a dedicated space for shipping future mini-games and interactive demos.',
+        },
+      ],
+      statusDetail: {
+        summary: 'Fivers Labs is live on Vercel with Boomyard ready to play.',
+        availability: 'Live at fivers-labs.vercel.app (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Focuses on low-latency browser rendering and responsive state handling deployed via Vercel.',
+        relatedCapabilityLabel: 'Software & Systems',
+      },
+      productContext:
+        'Fivers Labs explores playful frontend engineering outside traditional productivity apps.',
+      relatedIds: ['fitmatch', 'fiveclip', 'linguaflow'],
+      seo: {
+        title: 'Fivers Labs — Boomyard Browser Game | Fivers Corp',
+        description:
+          'Play Boomyard on Fivers Labs, a live interactive web game deployment hosted on Vercel.',
+      },
+      url: 'https://fivers-labs.vercel.app',
+      visitLabel: 'Open Fivers Game Lab',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-labs'],
+    },
+    {
+      id: 'fitmatch',
+      slug: 'fitmatch',
+      route: '/products/fitmatch',
+      name: 'Fivers FitMatch',
+      subtitle: 'Men’s Outfit Color Studio',
+      positioning:
+        'A browser studio for pairing and previewing men’s clothing color combinations.',
+      description:
+        'A live men’s outfit color-matching studio hosted on Vercel for trying clean color pairings quickly.',
+      focusArea: 'Consumer Web Utility & Style Tools',
+      status: 'LIVE',
+      category: 'Lifestyle Utility',
+      icon: 'fitmatch',
+      hosting: 'Vercel',
+      highlights: [
+        'Men’s outfit color-matching studio',
+        'Visual palette pairing previews',
+        'Fast web access on Vercel',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers FitMatch is a live web studio hosted on Vercel designed to help men match clothing colors effortlessly.',
+        problemAddressed:
+          'Choosing coordinated shirts, trousers, and outerwear colors often relies on guesswork.',
+        intendedFor:
+          'Men looking for quick visual color pairing references before getting dressed or shopping.',
+        whyItExists:
+          'To apply clean visual design to a small, everyday styling decision.',
+      },
+      capabilities: [
+        {
+          title: 'Interactive Color Pairing',
+          description:
+            'Lets users mix and compare top, bottom, and layer color tones in one studio view.',
+        },
+        {
+          title: 'Balanced Palette Previews',
+          description:
+            'Highlights readable contrast and neutral combinations for daily wear.',
+        },
+        {
+          title: 'Mobile-Friendly Studio',
+          description:
+            'Works cleanly in smartphone browsers for quick checks on the go.',
+        },
+      ],
+      statusDetail: {
+        summary: 'Fivers FitMatch is live on Vercel as a men’s color-matching studio.',
+        availability: 'Live at fitmatch-mu.vercel.app (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Built as a lightweight, fast-loading frontend studio deployed on Vercel.',
+        relatedCapabilityLabel: 'Software & Systems',
+      },
+      productContext:
+        'FitMatch showcases focused single-purpose consumer web utilities built at Fivers Corp.',
+      relatedIds: ['veluna', 'fivers-labs', 'linguaflow'],
+      seo: {
+        title: 'Fivers FitMatch — Men’s Outfit Color Studio | Fivers Corp',
+        description:
+          'Fivers FitMatch is a live men’s clothing color-matching studio hosted on Vercel.',
+      },
+      url: 'https://fitmatch-mu.vercel.app',
+      visitLabel: 'Open FitMatch',
+      snapshots: PRODUCT_SNAPSHOTS.fitmatch,
     },
     {
       id: 'linguaflow',
@@ -490,38 +759,39 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'LinguaFlow',
       subtitle: 'Language Learning Platform',
       positioning:
-        'An in-development language learning platform focused on interactive, distraction-free study.',
+        'A language learning web platform featuring login, registration, and instant guest mode.',
       description:
-        'An in-development language learning web app focused on calm, contextual reading and phrase practice.',
+        'A live language learning app on Vercel supporting user login, sign-up, and guest mode for immediate practice.',
       focusArea: 'EdTech & Interactive Software',
-      status: 'IN DEVELOPMENT',
+      status: 'LIVE',
       category: 'Language Learning',
       icon: 'lingua',
+      hosting: 'Vercel',
       highlights: [
-        'Interactive contextual study sessions',
-        'Vocabulary and phrase comprehension loops',
-        'Clean, distraction-free learning environment',
+        'Account login & registration flows',
+        'Instant guest mode without sign-up',
+        'Clean, distraction-free learning interface',
       ],
       overview: {
         whatItIs:
-          'LinguaFlow is a language learning web application currently in development at Fivers Corp.',
+          'LinguaFlow is a live language learning web platform hosted on Vercel with login, registration, and guest mode access.',
         problemAddressed:
-          'Many learning apps rely on noisy gamification instead of calm, contextual practice that helps learners retain real phrases.',
+          'Many learning apps force account creation immediately and rely on noisy gamification instead of focused practice.',
         intendedFor:
-          'Self-directed learners who want a quiet, focused study tool for everyday reading and comprehension.',
+          'Self-directed learners who want to jump in via guest mode or keep progress with an account.',
         whyItExists:
           'To test how clean web software can make daily language practice easier to stick with.',
       },
       capabilities: [
         {
-          title: 'Contextual Study Sessions',
+          title: 'Login, Sign-Up & Guest Mode',
           description:
-            'Organizes practice around realistic phrases and short dialogues rather than isolated word lists.',
+            'Allows visitors to register an account or immediately try learning sessions as a guest.',
         },
         {
-          title: 'Vocabulary & Comprehension Review',
+          title: 'Contextual Study Sessions',
           description:
-            'Supports spaced repetition loops tailored for steady familiarity and recall.',
+            'Organizes practice around realistic phrases and comprehension checks rather than isolated word lists.',
         },
         {
           title: 'Distraction-Free Interface',
@@ -531,8 +801,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'Currently in development. Core learning flows and exercise screens are being built and tested.',
-        availability: 'In Development — not yet publicly launched.',
+          'LinguaFlow is live on Vercel with login, sign-up, and guest mode ready to access.',
+        availability: 'Live at language-learning-platform-pied.vercel.app (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -541,102 +811,312 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       },
       productContext:
         'LinguaFlow extends Fivers Corp’s product work into language education and everyday study habits.',
-      relatedIds: ['veluna', 'fivers-digital-office', 'fiveclip'],
+      relatedIds: ['veluna', 'fivers-labs', 'fitmatch'],
       seo: {
         title: 'LinguaFlow — Language Learning Web App | Fivers Corp',
         description:
-          'LinguaFlow is an in-development language learning web application by Fivers Corp for calm, contextual study.',
+          'LinguaFlow is a live language learning web app on Vercel featuring login, registration, and guest mode.',
       },
+      url: 'https://language-learning-platform-pied.vercel.app',
+      visitLabel: 'Open LinguaFlow',
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
     {
       id: 'fiveclip',
       slug: 'fiveclip',
       route: '/products/fiveclip',
-      name: 'FiveClip',
-      subtitle: 'Digital Media & Content Workflows',
+      name: 'FIVECLIP Chronicles',
+      subtitle: 'Digital Media & Content Project',
       positioning:
-        'An experimental media workflow project exploring AI-assisted content clipping and publishing.',
+        'FIVECLIP Chronicles is a live web showcase for Fivers’ digital media and short-form content workflows.',
       description:
-        'An experimental workflow tool exploring AI-assisted video segmentation and multi-format content prep.',
+        'A live web project hosted on Vercel presenting FIVECLIP Chronicles and digital media storytelling.',
       focusArea: 'Digital Media & Content Systems',
-      status: 'EXPERIMENT',
-      category: 'Media Experiment',
+      status: 'LIVE',
+      category: 'Digital Media',
       icon: 'clip',
+      hosting: 'Vercel',
       highlights: [
-        'Short-form content segmentation exploration',
-        'AI-assisted media workflow testing',
-        'Multi-format digital publishing research',
+        'Live deployment at fiveclip-chronicles.fiverscorp.site',
+        'Short-form content & storytelling showcase',
+        'Hosted on Vercel',
       ],
       overview: {
         whatItIs:
-          'FiveClip is an experimental media project inside Fivers Corp examining how software can speed up clipping long-form content.',
+          'FIVECLIP Chronicles is a live web deployment hosted on Vercel under the Fivers Corp media initiative.',
         problemAddressed:
-          'Repurposing long-form recordings into concise short-form clips manually takes repetitive editing effort.',
+          'Organizing short-form media outputs and storytelling experiments in one accessible web destination.',
         intendedFor:
-          'Internal media workflow trials and content publishing research at Fivers Corp.',
+          'Readers, viewers, and creators following Fivers Corp’s media experiments.',
         whyItExists:
-          'To evaluate where automated assistance saves preparation time while keeping human editorial review in control.',
+          'To publish and organize media workflows cleanly on the web.',
       },
       capabilities: [
         {
-          title: 'Content Segmentation Exploration',
+          title: 'Media Showcase Delivery',
           description:
-            'Tests ways to flag and extract concise short-form highlights from longer recordings.',
+            'Presents FIVECLIP Chronicles cleanly across desktop and mobile web browsers.',
         },
         {
-          title: 'AI-Assisted Editorial Testing',
+          title: 'Editorial Workflow Foundation',
           description:
-            'Evaluates automated drafting and caption prep ahead of human review.',
+            'Supports repeatable short-form content formatting and publishing experiments.',
         },
         {
-          title: 'Multi-Format Publishing Research',
+          title: 'Fast Web Hosting',
           description:
-            'Tests repeatable workflows for adapting clips across social and web formats.',
+            'Served on Vercel under a custom Fivers Corp subdomain.',
+        },
+      ],
+      statusDetail: {
+        summary: 'FIVECLIP Chronicles is live on Vercel.',
+        availability: 'Live at fiveclip-chronicles.fiverscorp.site (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Combines clean editorial web layout with media workflow experimentation deployed on Vercel.',
+        relatedCapabilityLabel: 'Applied AI & Digital Media',
+      },
+      productContext:
+        'FIVECLIP Chronicles anchors Fivers Corp’s digital media and content workflow line.',
+      relatedIds: ['fivers-social-intelligence', 'fivers-labs', 'fivers-corp-portfolio'],
+      seo: {
+        title: 'FIVECLIP Chronicles — Digital Media | Fivers Corp',
+        description:
+          'FIVECLIP Chronicles is live on Vercel at fiveclip-chronicles.fiverscorp.site.',
+      },
+      url: 'https://fiveclip-chronicles.fiverscorp.site',
+      visitLabel: 'Open FIVECLIP Chronicles',
+      snapshots: PRODUCT_SNAPSHOTS.fiveclip,
+    },
+    {
+      id: 'fivers-corp-portfolio',
+      slug: 'fivers-corp-portfolio',
+      route: '/products/fivers-corp-portfolio',
+      name: 'Fivers Corp Portfolio',
+      subtitle: 'Company Profile & Product Index',
+      positioning:
+        'The company profile deployment listing Fivers Corp’s products and active initiatives.',
+      description:
+        'A live company profile site hosted on Vercel showcasing Fivers Corp’s overview and product lineup.',
+      focusArea: 'Brand Presence & Product Catalog',
+      status: 'LIVE',
+      category: 'Company Profile',
+      icon: 'corp',
+      hosting: 'Vercel',
+      highlights: [
+        'Company overview and product listing',
+        'Deployed live on Vercel',
+        'Clean portfolio navigation across devices',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers Corp Portfolio is a live company profile site deployed on Vercel that indexes Fivers Corp’s product roster.',
+        problemAddressed:
+          'Visitors need a single reference page showing what Fivers Corp builds across its repositories.',
+        intendedFor:
+          'Collaborators, prospective partners, and visitors exploring Fivers Corp’s catalog.',
+        whyItExists:
+          'To keep company capabilities and live web projects organized in one shareable link.',
+      },
+      capabilities: [
+        {
+          title: 'Product Directory',
+          description:
+            'Gathers active Fivers Corp projects into a browsable web catalog.',
+        },
+        {
+          title: 'Company Profile Presentation',
+          description:
+            'Communicates studio focus, engineering work, and contact routes clearly.',
+        },
+        {
+          title: 'Responsive Web Hosting',
+          description:
+            'Hosted on Vercel for fast delivery across mobile and desktop.',
+        },
+      ],
+      statusDetail: {
+        summary: 'Fivers Corp Portfolio is live on Vercel.',
+        availability: 'Live at fivers-corp-portofolio.vercel.app (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Modern web profile architecture deployed cleanly on Vercel.',
+        relatedCapabilityLabel: 'Software & Systems',
+      },
+      productContext:
+        'Serves as the live company portfolio deployment alongside the main Fivers Corp site.',
+      relatedIds: ['afif-firmansyah-portfolio', 'fivers-digital-office', 'veluna'],
+      seo: {
+        title: 'Fivers Corp Portfolio — Company Profile | Fivers Corp',
+        description:
+          'Fivers Corp Portfolio is a live company profile site on Vercel displaying the Fivers product catalog.',
+      },
+      url: 'https://fivers-corp-portofolio.vercel.app',
+      visitLabel: 'Open Fivers Corp Portfolio',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-corp-portfolio'],
+    },
+    {
+      id: 'afif-firmansyah-portfolio',
+      slug: 'afif-firmansyah-portfolio',
+      route: '/products/afif-firmansyah-portfolio',
+      name: 'Afif Firmansyah Portfolio',
+      subtitle: 'Founder Personal Website',
+      positioning:
+        'Founder portfolio site linked to afiffirmansyah.com, currently awaiting server recovery.',
+      description:
+        'Personal portfolio website for Afif Firmansyah pointing to afiffirmansyah.com. The domain is currently returning a 502 error and will resume normally once fixed.',
+      focusArea: 'Personal Brand & Engineering Portfolio',
+      status: 'IN DEVELOPMENT',
+      category: 'Personal Portfolio',
+      icon: 'portfolio',
+      highlights: [
+        'Linked directly to afiffirmansyah.com',
+        'Currently under maintenance (HTTP 502)',
+        'Will serve normally once server recovery finishes',
+      ],
+      overview: {
+        whatItIs:
+          'Afif Firmansyah Portfolio is the personal portfolio website for Fivers Corp’s founder, linked to afiffirmansyah.com.',
+        problemAddressed:
+          'Collecting personal engineering projects, background, and contact links under a dedicated personal domain.',
+        intendedFor:
+          'Recruiters, collaborators, and visitors wanting to learn more about Afif Firmansyah.',
+        whyItExists:
+          'To provide a permanent personal hub alongside Fivers Corp’s product sites.',
+      },
+      capabilities: [
+        {
+          title: 'Personal Project Archive',
+          description:
+            'Showcases software builds, experiments, and background details under afiffirmansyah.com.',
+        },
+        {
+          title: 'Direct Domain Link',
+          description:
+            'Already wired to afiffirmansyah.com so visitors reach the live site automatically once hosting is restored.',
+        },
+        {
+          title: 'Ongoing Maintenance',
+          description:
+            'Currently listed while server recovery (502 error) is being resolved.',
         },
       ],
       statusDetail: {
         summary:
-          'FiveClip is an active internal experiment rather than an established commercial platform.',
-        availability: 'Experiment — exploratory initiative within Fivers Corp.',
+          'Not live right now — afiffirmansyah.com returned HTTP 502 during the latest check. The link is intentionally listed so it opens normally once fixed.',
+        availability: 'Awaiting server fix at afiffirmansyah.com (currently HTTP 502).',
       },
       technologyApproach: {
         summary:
-          'Combines media processing automation with applied AI while leaving final creative decisions to human editors.',
-        relatedCapabilityLabel: 'Applied AI & Digital Media',
+          'Dedicated portfolio site deployment connected to the custom afiffirmansyah.com domain.',
+        relatedCapabilityLabel: 'Software & Systems',
       },
       productContext:
-        'FiveClip reflects Fivers Corp’s habit of testing lightweight workflow tools before committing to full product launches.',
-      relatedIds: ['fivers-digital-office', 'linguaflow', 'forex-agent'],
+        'Connects founder background directly to Fivers Corp’s product lineup.',
+      relatedIds: ['fivers-corp-portfolio', 'fivers-digital-office', 'veluna'],
       seo: {
-        title: 'FiveClip — Media Workflow Experiment | Fivers Corp',
+        title: 'Afif Firmansyah Portfolio | Fivers Corp',
         description:
-          'FiveClip is an experimental Fivers Corp initiative testing AI-assisted content clipping and media workflows.',
+          'Founder personal portfolio website linked to afiffirmansyah.com (currently undergoing server recovery).',
       },
-      snapshots: PRODUCT_SNAPSHOTS.fiveclip,
+      url: 'https://afiffirmansyah.com',
+      visitLabel: 'Open Portfolio',
+      snapshots: PRODUCT_SNAPSHOTS['afif-firmansyah-portfolio'],
+    },
+    {
+      id: 'fivers-social-intelligence',
+      slug: 'fivers-social-intelligence',
+      route: '/products/fivers-social-intelligence',
+      name: 'Fivers Social Intelligence',
+      subtitle: 'Social Analytics Dashboard (Demo)',
+      positioning:
+        'An analytics dashboard deployment currently labeled with demo data for testing interface and reporting flows.',
+      description:
+        'A live analytics dashboard hosted on Vercel for exploring social insights; charts are currently populated with demo data.',
+      focusArea: 'Data & Social Analytics',
+      status: 'EXPERIMENT',
+      category: 'Analytics Demo',
+      icon: 'social',
+      hosting: 'Vercel',
+      highlights: [
+        'Live analytics dashboard UI on Vercel',
+        'Clearly labeled demo dataset',
+        'Explores social performance reporting views',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers Social Intelligence is an experimental analytics dashboard deployed on Vercel. All metrics currently shown are explicitly labeled as demo data.',
+        problemAddressed:
+          'Testing clean social performance dashboards and chart layouts before connecting live data feeds.',
+        intendedFor:
+          'Internal review and visitors exploring Fivers Corp’s data visualization prototypes.',
+        whyItExists:
+          'To validate social analytics UI patterns using realistic sample metrics first.',
+      },
+      capabilities: [
+        {
+          title: 'Analytics Dashboard Layout',
+          description:
+            'Presents high-level engagement summaries, trends, and comparative cards clearly.',
+        },
+        {
+          title: 'Demo Data Transparency',
+          description:
+            'Labels placeholder figures clearly as demo data so visitors know live connectors are not active yet.',
+        },
+        {
+          title: 'Vercel Preview Hosting',
+          description:
+            'Deployed online so interface refinements can be tested directly in the browser.',
+        },
+      ],
+      statusDetail: {
+        summary:
+          'Accessible online on Vercel as an experimental dashboard running on demo data.',
+        availability: 'Live demo at fiverssocialintelligence.vercel.app (Vercel · demo data).',
+      },
+      technologyApproach: {
+        summary:
+          'Responsive web analytics interface built to evaluate data presentation before backend ingestion.',
+        relatedCapabilityLabel: 'Data & Intelligence',
+      },
+      productContext:
+        'Fivers Social Intelligence complements our media projects like FIVECLIP Chronicles by prototyping reporting views.',
+      relatedIds: ['fiveclip', 'forex-agent', 'financial-tracker'],
+      seo: {
+        title: 'Fivers Social Intelligence — Analytics Demo | Fivers Corp',
+        description:
+          'Fivers Social Intelligence is an experimental analytics dashboard on Vercel currently labeled with demo data.',
+      },
+      url: 'https://fiverssocialintelligence.vercel.app',
+      visitLabel: 'Open Dashboard Demo',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-social-intelligence'],
     },
     {
       id: 'forex-agent',
       slug: 'forex-agent',
       route: '/products/forex-agent',
-      name: 'Forex Agent',
+      name: 'Fivers FX Pilot',
       subtitle: 'Experimental Market Research',
       positioning:
-        'An internal experimental market research tool for summarizing economic updates and analytical checklists.',
+        'An experimental market research web app deployed on Vercel for organizing economic updates and analytical checklists.',
       description:
-        'An experimental market research system for organizing macroeconomic notes and analytical checklists internally.',
+        'Fivers FX Pilot is an experimental market research project on Vercel for organizing macroeconomic notes and analytical checklists.',
       focusArea: 'Market Research & Data Analysis',
       status: 'EXPERIMENT',
       category: 'Experimental Market Research',
       icon: 'forex',
+      hosting: 'Vercel',
       highlights: [
+        'Deployed live at fxpilot.fiverscorp.site',
         'Market context synthesis for internal study',
-        'Repeatable analytical research checklists',
-        'Human-reviewed decision-support notes',
+        'Human-reviewed decision-support checklists',
       ],
       overview: {
         whatItIs:
-          'Forex Agent is an internal research experiment developed within Fivers Corp to study how software and AI can organize macroeconomic notes.',
+          'Fivers FX Pilot is an experimental market research web app hosted on Vercel to study how software and AI organize macroeconomic notes.',
         problemAddressed:
           'Economic releases and market commentary are scattered across sources, making consistent research review slow.',
         intendedFor:
@@ -648,7 +1128,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         {
           title: 'Market Context Synthesis',
           description:
-            'Experiments with organizing macroeconomic releases and price observations into readable internal briefs.',
+            'Experiments with organizing macroeconomic releases and market observations into readable briefs.',
         },
         {
           title: 'Analytical Research Workflows',
@@ -663,25 +1143,27 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'Forex Agent is strictly an internal experiment. It is not a commercial product, financial advisor, or guaranteed system.',
+          'Fivers FX Pilot is accessible online on Vercel strictly as an experimental market research tool. It is not a financial advisor or guaranteed system.',
         availability:
-          'Internal Experiment — subject to strict market risk limitations.',
+          'Live experiment at fxpilot.fiverscorp.site (Vercel) — subject to strict market risk limitations.',
       },
       technologyApproach: {
         summary:
-          'Explores structured data organization and applied AI synthesis for research workflows under human oversight.',
+          'Explores organized data presentation and applied AI synthesis for research workflows under human oversight.',
         relatedCapabilityLabel: 'Data & Intelligence',
       },
       productContext:
-        'Forex Agent explores analytical research tooling inside Fivers Corp with explicit risk boundaries.',
-      relatedIds: ['financial-tracker', 'fiveclip', 'fivers-digital-office'],
+        'Fivers FX Pilot explores analytical research tooling inside Fivers Corp with explicit risk boundaries.',
+      relatedIds: ['financial-tracker', 'fivers-social-intelligence', 'fivers-digital-office'],
       seo: {
-        title: 'Forex Agent — Experimental Market Research | Fivers Corp',
+        title: 'Fivers FX Pilot — Experimental Market Research | Fivers Corp',
         description:
-          'Forex Agent is an experimental Fivers Corp internal market research project. Not investment advice.',
+          'Fivers FX Pilot is an experimental Fivers Corp market research project hosted on Vercel. Not investment advice.',
       },
+      url: 'https://fxpilot.fiverscorp.site',
+      visitLabel: 'Open FX Pilot',
       disclaimer:
-        'Financial Risk Disclaimer: Forex Agent is an internal experimental market research project. Financial markets involve substantial risk of loss and are not suitable for every individual. Nothing presented here constitutes financial or investment advice.',
+        'Financial Risk Disclaimer: Fivers FX Pilot is an experimental market research project. Financial markets involve substantial risk of loss and are not suitable for every individual. Nothing presented here constitutes financial or investment advice.',
       snapshots: PRODUCT_SNAPSHOTS['forex-agent'],
     },
   ],
@@ -693,33 +1175,34 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Veluna',
       subtitle: 'Platform Undangan Pernikahan & Acara Digital',
       positioning:
-        'Platform undangan pernikahan digital berbasis web dengan fitur RSVP dan jadwal acara untuk tamu.',
+        'Situs undangan pernikahan digital dengan katalog desain, daftar harga, dan fitur RSVP tamu.',
       description:
-        'Platform web untuk membuat undangan pernikahan digital dan mengelola konfirmasi kehadiran tamu lewat satu tautan.',
+        'Situs undangan pernikahan digital lengkap dengan katalog tema, informasi harga, dan tautan RSVP tamu yang nyaman di ponsel.',
       focusArea: 'Produk Digital & Perangkat Lunak Konsumen',
       status: 'LIVE',
       category: 'Platform Acara',
       icon: 'veluna',
+      hosting: 'SkyCloud',
       highlights: [
-        'Undangan pernikahan digital yang rapi di ponsel',
+        'Katalog undangan pernikahan dan harga yang jelas',
         'Pengelolaan RSVP dan daftar kehadiran tamu',
-        'Tampilan editorial responsif di berbagai perangkat',
+        'Tampilan responsif di ponsel maupun desktop',
       ],
       overview: {
         whatItIs:
-          'Veluna adalah platform web konsumen aktif dari Fivers Corp untuk mempublikasikan undangan pernikahan digital dan informasi acara tamu dalam satu tautan.',
+          'Veluna adalah situs undangan pernikahan digital aktif di SkyCloud yang dilengkapi katalog desain dan daftar harga.',
         problemAddressed:
           'Undangan cetak dan pesan obrolan yang tersebar menyulitkan penyampaian pembaruan jadwal, lokasi, dan pencatatan kehadiran tamu di ponsel.',
         intendedFor:
-          'Pasangan, keluarga, dan penyelenggara acara yang membutuhkan undangan digital serta koordinasi tamu yang rapi.',
+          'Pasangan, keluarga, dan penyelenggara acara yang membutuhkan undangan digital dengan pilihan tema dan harga yang terbuka.',
         whyItExists:
           'Menghadirkan alternatif web yang bersih dan mudah dibuka dibanding selebaran statis atau pesan grup yang berantakan.',
       },
       capabilities: [
         {
-          title: 'Penyajian Undangan Digital',
+          title: 'Katalog Tema & Daftar Harga',
           description:
-            'Menampilkan cerita pasangan, jadwal acara, dan detail lokasi dalam tata letak yang nyaman dibuka di ponsel.',
+            'Memudahkan calon pengantin membandingkan pilihan desain undangan dan paket harga langsung di situs.',
         },
         {
           title: 'Koordinasi RSVP & Tamu',
@@ -734,9 +1217,9 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'Veluna merupakan platform digital aktif (LIVE) di bawah naungan Fivers Corp.',
+          'Veluna aktif di SkyCloud sebagai situs undangan pernikahan lengkap dengan katalog dan harga.',
         availability:
-          'Tersedia online di veluna.fiverscorp.site. Hubungi kami melalui halaman Kontak untuk pertanyaan atau kerja sama.',
+          'Aktif di veluna.fiverscorp.site (SkyCloud). Hubungi kami melalui halaman Kontak untuk pertanyaan atau kerja sama.',
       },
       technologyApproach: {
         summary:
@@ -745,13 +1228,13 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       },
       productContext:
         'Veluna menunjukkan penerapan rekayasa web dan desain antarmuka Fivers Corp untuk kebutuhan acara sehari-hari.',
-      relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
+      relatedIds: ['financial-tracker', 'fitmatch', 'linguaflow'],
       seo: {
         title: 'Veluna — Platform Undangan Pernikahan Digital | Fivers Corp',
         description:
-          'Veluna adalah platform undangan pernikahan dan acara digital aktif dari Fivers Corp untuk mengelola undangan web dan RSVP tamu.',
+          'Veluna adalah situs undangan pernikahan digital aktif di SkyCloud lengkap dengan katalog tema, harga, dan RSVP tamu.',
       },
-      url: 'https://veluna.fiverscorp.site/',
+      url: 'https://veluna.fiverscorp.site',
       visitLabel: 'Buka Veluna',
       snapshots: PRODUCT_SNAPSHOTS.veluna,
     },
@@ -762,21 +1245,22 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Financial Tracker',
       subtitle: 'Aplikasi Keuangan Pribadi',
       positioning:
-        'Aplikasi web keuangan pribadi untuk mencatat arus kas harian, anggaran bulanan, dan pola pengeluaran.',
+        'Aplikasi web keuangan pribadi dengan masa uji coba 14 hari untuk memantau arus kas dan anggaran bulanan.',
       description:
-        'Aplikasi web keuangan pribadi untuk memantau arus kas harian, mengatur anggaran bulanan, dan melihat pola pengeluaran.',
+        'Aplikasi web keuangan pribadi dengan trial 14 hari untuk mencatat pemasukan, pengeluaran harian, dan anggaran bulanan.',
       focusArea: 'Perangkat Lunak Konsumen & Utilitas Pribadi',
       status: 'LIVE',
       category: 'Keuangan Pribadi',
       icon: 'finance',
+      hosting: 'SkyCloud',
       highlights: [
+        'Tersedia masa coba (trial) 14 hari',
         'Kategorisasi pemasukan dan pengeluaran harian',
         'Ringkasan arus kas bulanan yang jelas',
-        'Alur pencatatan anggaran yang ringan',
       ],
       overview: {
         whatItIs:
-          'Financial Tracker adalah aplikasi web keuangan pribadi aktif dari Fivers Corp untuk mencatat pemasukan dan pengeluaran harian.',
+          'Financial Tracker adalah aplikasi web keuangan pribadi aktif di SkyCloud dengan halaman depan dan akses trial 14 hari.',
         problemAddressed:
           'Banyak aplikasi keuangan terasa rumit dengan istilah akuntansi atau justru membuat catatan tersebar di catatan ponsel dan spreadsheet.',
         intendedFor:
@@ -796,16 +1280,16 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
             'Merangkum pola pengeluaran dan sisa saldo bulanan agar pengguna tahu ke mana dana mengalir.',
         },
         {
-          title: 'Alur Pencatatan Harian yang Ringan',
+          title: 'Masa Coba 14 Hari',
           description:
-            'Dirancang agar cepat dipakai setiap hari sehingga kebiasaan mencatat tetap terjaga dalam jangka panjang.',
+            'Memberi pengguna baru akses selama 14 hari untuk mencoba pencatatan harian sebelum memilih paket.',
         },
       ],
       statusDetail: {
         summary:
-          'Financial Tracker adalah aplikasi keuangan pribadi berstatus aktif (LIVE) milik Fivers Corp.',
+          'Financial Tracker aktif di SkyCloud lengkap dengan halaman depan aplikasi keuangan dan trial 14 hari.',
         availability:
-          'Tersedia online di financialtracker.fiverscorp.site. Pertanyaan terkait aplikasi ini dapat dikirim lewat halaman Kontak.',
+          'Aktif di financialtracker.fiverscorp.site (SkyCloud). Pertanyaan terkait aplikasi ini dapat dikirim lewat halaman Kontak.',
       },
       technologyApproach: {
         summary:
@@ -818,9 +1302,9 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       seo: {
         title: 'Financial Tracker — Aplikasi Keuangan Pribadi | Fivers Corp',
         description:
-          'Financial Tracker adalah aplikasi web keuangan pribadi aktif dari Fivers Corp untuk mencatat arus kas dan anggaran bulanan.',
+          'Financial Tracker adalah aplikasi web keuangan pribadi aktif di SkyCloud dengan trial 14 hari untuk mencatat arus kas.',
       },
-      url: 'https://financialtracker.fiverscorp.site/',
+      url: 'https://financialtracker.fiverscorp.site',
       visitLabel: 'Buka Financial Tracker',
       snapshots: PRODUCT_SNAPSHOTS['financial-tracker'],
     },
@@ -828,28 +1312,29 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       id: 'fivers-digital-office',
       slug: 'fivers-digital-office',
       route: '/products/fivers-digital-office',
-      name: 'Fivers Digital Office',
-      subtitle: 'Ruang Kerja Digital Internal',
+      name: 'Fivers Office',
+      subtitle: 'Portal Ruang Kerja Digital',
       positioning:
-        'Ruang kerja internal yang sedang dikembangkan untuk menyatukan dokumentasi, catatan proyek, dan alur kerja berbantuan AI.',
+        'Fivers Office adalah ruang kerja digital yang aktif di SkyCloud untuk dokumentasi dan koordinasi harian.',
       description:
-        'Platform ruang kerja internal yang sedang dibangun untuk menyatukan dokumentasi proyek dan alur kerja berbantuan AI.',
+        'Ruang kerja web Fivers Office yang aktif di SkyCloud untuk menyatukan dokumentasi proyek dan alur kerja internal.',
       focusArea: 'Sistem & Operasional Internal',
-      status: 'IN DEVELOPMENT',
+      status: 'LIVE',
       category: 'Ruang Kerja Digital',
       icon: 'office',
+      hosting: 'SkyCloud',
       highlights: [
+        'Aktif online di office.fiverscorp.site',
         'Koordinasi catatan dan dokumentasi internal',
-        'Dukungan riset dan ringkasan berbantuan AI',
         'Dibangun sesuai kebutuhan tim kecil Fivers Corp',
       ],
       overview: {
         whatItIs:
-          'Fivers Digital Office adalah ruang kerja digital internal yang saat ini sedang dikembangkan di Fivers Corp.',
+          'Fivers Office (dari repositori Fivers-World) adalah ruang kerja digital Fivers Corp yang sudah aktif di SkyCloud.',
         problemAddressed:
           'Tim kecil yang mengerjakan perangkat lunak, riset, dan operasional lapangan membutuhkan satu tempat untuk merapikan catatan tanpa kerumitan alat enterprise.',
         intendedFor:
-          'Kebutuhan koordinasi internal Fivers Corp — belum dipasarkan sebagai layanan SaaS publik.',
+          'Kebutuhan operasional dan koordinasi internal Fivers Corp.',
         whyItExists:
           'Untuk menguji alur kerja berbantuan AI dan perangkat internal pada pekerjaan harian tim sendiri.',
       },
@@ -867,13 +1352,12 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         {
           title: 'Uji Coba Otomasi Alur Kerja',
           description:
-            'Menguji alur otomasi ringan guna mengurangi pekerjaan administratif yang berulang.',
+            'Mendukung alur otomasi ringan guna mengurangi pekerjaan administratif yang berulang.',
         },
       ],
       statusDetail: {
-        summary:
-          'Saat ini dalam pengembangan internal aktif (IN DEVELOPMENT) dan digunakan khusus untuk kebutuhan tim internal.',
-        availability: 'Internal / Dalam Pengembangan di Fivers Corp.',
+        summary: 'Fivers Office sudah aktif di SkyCloud.',
+        availability: 'Aktif di office.fiverscorp.site (SkyCloud).',
       },
       technologyApproach: {
         summary:
@@ -881,16 +1365,152 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         relatedCapabilityLabel: 'AI Terapan & Otomasi',
       },
       productContext:
-        'Fivers Digital Office menjadi tempat uji internal bagi alur kerja perangkat lunak dan bantuan AI sebelum dipakai lebih luas.',
-      relatedIds: ['financial-tracker', 'linguaflow', 'fiveclip'],
+        'Fivers Office menjadi pusat kerja digital bagi proyek dan catatan harian tim Fivers Corp.',
+      relatedIds: ['financial-tracker', 'fivers-corp-portfolio', 'linguaflow'],
       seo: {
-        title: 'Fivers Digital Office — Ruang Kerja Internal | Fivers Corp',
+        title: 'Fivers Office — Ruang Kerja Digital | Fivers Corp',
         description:
-          'Fivers Digital Office adalah ruang kerja digital internal yang dikembangkan Fivers Corp untuk dokumentasi dan alur kerja AI.',
+          'Fivers Office adalah ruang kerja digital Fivers Corp yang aktif di SkyCloud untuk koordinasi dan dokumentasi tim.',
       },
-      url: 'https://office.fiverscorp.site/',
-      visitLabel: 'Buka Fivers Digital Office',
+      url: 'https://office.fiverscorp.site',
+      visitLabel: 'Buka Fivers Office',
       snapshots: PRODUCT_SNAPSHOTS['fivers-digital-office'],
+    },
+    {
+      id: 'fivers-labs',
+      slug: 'fivers-labs',
+      route: '/products/fivers-labs',
+      name: 'Fivers Labs',
+      subtitle: 'Game Web Interaktif',
+      positioning:
+        'Wadah eksperimen game web dari Fivers Corp, termasuk game Boomyard yang sudah siap dimainkan.',
+      description:
+        'Halaman eksperimen interaktif aktif di Vercel dengan game Boomyard yang langsung siap dimainkan di peramban.',
+      focusArea: 'Web Interaktif & Game',
+      status: 'LIVE',
+      category: 'Game Web',
+      icon: 'labs',
+      hosting: 'Vercel',
+      highlights: [
+        'Game Boomyard siap dimainkan langsung',
+        'Tanpa unduhan atau instalasi tambahan',
+        'Berjalan cepat melalui hosting Vercel',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers Labs adalah halaman proyek interaktif aktif di Vercel yang menghadirkan game web Boomyard siap dimainkan.',
+        problemAddressed:
+          'Menguji responsivitas kontrol, animasi, dan pengalaman bermain langsung di peramban.',
+        intendedFor:
+          'Pengunjung umum dan penikmat game ringan di peramban web.',
+        whyItExists:
+          'Mengasah kemampuan rekayasa antarmuka interaktif melalui produk permainan yang langsung bisa dicoba.',
+      },
+      capabilities: [
+        {
+          title: 'Main Langsung di Peramban',
+          description:
+            'Boomyard dapat langsung dibuka dan dimainkan tanpa daftar akun atau memasang aplikasi.',
+        },
+        {
+          title: 'Kontrol Responsif',
+          description:
+            'Dirancang agar nyaman dimainkan baik di layar desktop maupun ponsel.',
+        },
+        {
+          title: 'Ruang Eksperimen Game',
+          description:
+            'Menjadi tempat rilis game web dan demo interaktif berikutnya dari Fivers Corp.',
+        },
+      ],
+      statusDetail: {
+        summary: 'Fivers Labs aktif di Vercel dengan game Boomyard siap dimainkan.',
+        availability: 'Aktif di fivers-labs.vercel.app (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Mengutamakan respons input cepat dan tampilan ringan di peramban yang di-deploy lewat Vercel.',
+        relatedCapabilityLabel: 'Perangkat Lunak & Sistem',
+      },
+      productContext:
+        'Fivers Labs memperlihatkan sisi eksplorasi web interaktif di luar aplikasi produktivitas.',
+      relatedIds: ['fitmatch', 'fiveclip', 'linguaflow'],
+      seo: {
+        title: 'Fivers Labs — Game Boomyard | Fivers Corp',
+        description:
+          'Mainkan game Boomyard di Fivers Labs, proyek game web interaktif Fivers Corp yang aktif di Vercel.',
+      },
+      url: 'https://fivers-labs.vercel.app',
+      visitLabel: 'Open Fivers Game Lab',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-labs'],
+    },
+    {
+      id: 'fitmatch',
+      slug: 'fitmatch',
+      route: '/products/fitmatch',
+      name: 'Fivers FitMatch',
+      subtitle: 'Studio Padu Padan Warna Pakaian Pria',
+      positioning:
+        'Studio web untuk membantu memadukan dan meninjau kombinasi warna pakaian pria.',
+      description:
+        'Studio padu padan warna pakaian pria berbasis web yang aktif di Vercel untuk mencoba kombinasi warna dengan cepat.',
+      focusArea: 'Utilitas Web Konsumen & Gaya Hidup',
+      status: 'LIVE',
+      category: 'Utilitas Gaya',
+      icon: 'fitmatch',
+      hosting: 'Vercel',
+      highlights: [
+        'Studio padu padan warna pakaian pria',
+        'Pratinjau kombinasi warna atasan dan bawahan',
+        'Akses cepat lewat hosting Vercel',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers FitMatch adalah studio web aktif di Vercel untuk membantu memilih padu padan warna pakaian pria.',
+        problemAddressed:
+          'Memilih warna baju, celana, dan luaran yang serasi sering kali hanya mengandalkan tebakan.',
+        intendedFor:
+          'Pria yang ingin referensi visual padu padan warna pakaian sebelum berpakaian atau berbelanja.',
+        whyItExists:
+          'Menerapkan desain visual yang bersih pada kebutuhan memilih pakaian sehari-hari.',
+      },
+      capabilities: [
+        {
+          title: 'Padu Padan Warna Interaktif',
+          description:
+            'Memungkinkan pengguna mencoba dan membandingkan warna atasan, bawahan, serta luaran dalam satu layar.',
+        },
+        {
+          title: 'Pratinjau Palet Seimbang',
+          description:
+            'Menampilkan kontras dan kombinasi warna netral yang nyaman dilihat untuk pemakaian harian.',
+        },
+        {
+          title: 'Nyaman di Ponsel',
+          description:
+            'Berjalan ringan di peramban ponsel agar mudah dibuka kapan saja.',
+        },
+      ],
+      statusDetail: {
+        summary: 'Fivers FitMatch aktif di Vercel sebagai studio padu padan warna pakaian pria.',
+        availability: 'Aktif di fitmatch-mu.vercel.app (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Dibangun sebagai aplikasi web ringan dengan respons visual cepat di hosting Vercel.',
+        relatedCapabilityLabel: 'Perangkat Lunak & Sistem',
+      },
+      productContext:
+        'FitMatch memperluas portofolio utilitas web konsumen yang ringkas dari Fivers Corp.',
+      relatedIds: ['veluna', 'fivers-labs', 'linguaflow'],
+      seo: {
+        title: 'Fivers FitMatch — Padu Padan Warna Pakaian Pria | Fivers Corp',
+        description:
+          'Fivers FitMatch adalah studio web padu padan warna pakaian pria yang aktif di Vercel.',
+      },
+      url: 'https://fitmatch-mu.vercel.app',
+      visitLabel: 'Buka FitMatch',
+      snapshots: PRODUCT_SNAPSHOTS.fitmatch,
     },
     {
       id: 'linguaflow',
@@ -899,38 +1519,39 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'LinguaFlow',
       subtitle: 'Aplikasi Pembelajaran Bahasa',
       positioning:
-        'Aplikasi pembelajaran bahasa yang sedang dikembangkan dengan fokus pada latihan membaca kontekstual tanpa gangguan.',
+        'Platform pembelajaran bahasa berbasis web yang menyediakan login, daftar akun, dan mode tamu.',
       description:
-        'Aplikasi belajar bahasa yang sedang dibangun untuk membantu latihan frasa kontekstual dengan tampilan yang tenang.',
+        'Aplikasi belajar bahasa aktif di Vercel yang mendukung fitur login, pendaftaran akun, dan mode tamu tanpa perlu mendaftar.',
       focusArea: 'EdTech & Perangkat Lunak Interaktif',
-      status: 'IN DEVELOPMENT',
+      status: 'LIVE',
       category: 'Pembelajaran Bahasa',
       icon: 'lingua',
+      hosting: 'Vercel',
       highlights: [
-        'Sesi belajar frasa berbasis konteks nyata',
-        'Latihan kosakata dan pemahaman berkala',
+        'Tersedia login, daftar, dan mode tamu',
+        'Akses latihan langsung tanpa hambatan awal',
         'Antarmuka tenang bebas distraksi',
       ],
       overview: {
         whatItIs:
-          'LinguaFlow adalah aplikasi web pembelajaran bahasa yang sedang dikembangkan di Fivers Corp.',
+          'LinguaFlow adalah aplikasi web pembelajaran bahasa aktif di Vercel yang dilengkapi halaman login, daftar, dan mode tamu.',
         problemAddressed:
-          'Banyak aplikasi bahasa mengandalkan gamifikasi yang ramai sehingga pembelajar sulit fokus memahami frasa dalam konteks nyata.',
+          'Banyak aplikasi bahasa memaksa pengguna membuat akun sejak awal dan dipenuhi gamifikasi yang ramai.',
         intendedFor:
-          'Pembelajar mandiri yang menginginkan sesi belajar membaca dan kosakata yang tenang dan terarah.',
+          'Pembelajar mandiri yang ingin mencoba langsung lewat mode tamu atau menyimpan progres lewat akun.',
         whyItExists:
           'Menguji bagaimana antarmuka web yang bersih membantu membangun rutinitas belajar bahasa harian.',
       },
       capabilities: [
         {
+          title: 'Login, Daftar & Mode Tamu',
+          description:
+            'Pengguna dapat membuat akun baru, masuk kembali, atau langsung mencoba aplikasi melalui mode tamu.',
+        },
+        {
           title: 'Sesi Belajar Kontekstual',
           description:
             'Menyusun latihan dari frasa sehari-hari dan dialog singkat, bukan sekadar daftar kata terpisah.',
-        },
-        {
-          title: 'Latihan Kosakata & Pemahaman',
-          description:
-            'Mendukung pengulangan bertahap agar kosakata baru lebih mudah diingat.',
         },
         {
           title: 'Antarmuka Bebas Distraksi',
@@ -940,8 +1561,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'Saat ini dalam tahap pengembangan (IN DEVELOPMENT). Alur latihan inti dan antarmuka sedang dibangun.',
-        availability: 'Dalam Pengembangan — belum dirilis ke publik.',
+          'LinguaFlow sudah aktif di Vercel lengkap dengan halaman login, daftar, dan mode tamu.',
+        availability: 'Aktif di language-learning-platform-pied.vercel.app (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -949,103 +1570,313 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         relatedCapabilityLabel: 'Perangkat Lunak & AI Terapan',
       },
       productContext:
-        'LinguaFlow memperluas eksplorasi produk Fivers Corp ke ranah pendidikan digital.',
-      relatedIds: ['veluna', 'fivers-digital-office', 'fiveclip'],
+        'LinguaFlow memperluas karya produk Fivers Corp ke ranah pendidikan digital.',
+      relatedIds: ['veluna', 'fivers-labs', 'fitmatch'],
       seo: {
         title: 'LinguaFlow — Aplikasi Pembelajaran Bahasa | Fivers Corp',
         description:
-          'LinguaFlow adalah aplikasi pembelajaran bahasa yang sedang dikembangkan Fivers Corp untuk latihan frasa kontekstual.',
+          'LinguaFlow adalah aplikasi pembelajaran bahasa aktif di Vercel dengan login, daftar, dan mode tamu.',
       },
+      url: 'https://language-learning-platform-pied.vercel.app',
+      visitLabel: 'Buka LinguaFlow',
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
     {
       id: 'fiveclip',
       slug: 'fiveclip',
       route: '/products/fiveclip',
-      name: 'FiveClip',
-      subtitle: 'Alur Kerja Media Digital & Konten',
+      name: 'FIVECLIP Chronicles',
+      subtitle: 'Media Digital & Konten',
       positioning:
-        'Proyek eksperimen alur kerja media untuk memotong video panjang dan menyiapkan draf publikasi dengan bantuan AI.',
+        'FIVECLIP Chronicles adalah situs aktif di Vercel untuk lini media digital dan konten Fivers Corp.',
       description:
-        'Alat eksperimen untuk menjajaki pemotongan video format pendek dan persiapan publikasi multi-format berbantuan AI.',
+        'Situs FIVECLIP Chronicles yang aktif di Vercel sebagai etalase cerita dan alur konten media digital Fivers Corp.',
       focusArea: 'Media Digital & Sistem Konten',
-      status: 'EXPERIMENT',
-      category: 'Eksperimen Media',
+      status: 'LIVE',
+      category: 'Media Digital',
       icon: 'clip',
+      hosting: 'Vercel',
       highlights: [
-        'Segmentasi konten video berdurasi panjang',
-        'Penyusunan draf takarir berbantuan AI',
-        'Riset alur publikasi multi-format',
+        'Aktif online di fiveclip-chronicles.fiverscorp.site',
+        'Etalase konten dan proyek media digital',
+        'Hosting cepat di Vercel',
       ],
       overview: {
         whatItIs:
-          'FiveClip adalah proyek eksperimen media digital di Fivers Corp untuk mempercepat proses pemotongan video dan persiapan konten.',
+          'FIVECLIP Chronicles adalah proyek web media digital aktif dari Fivers Corp yang di-deploy di Vercel.',
         problemAddressed:
-          'Mengolah rekaman video panjang menjadi beberapa klip singkat secara manual menyita banyak waktu tim editorial.',
+          'Menyatukan publikasi konten pendek dan catatan media dalam satu alamat web yang mudah diakses.',
         intendedFor:
-          'Uji coba alur produksi media internal dan riset format publikasi di Fivers Corp.',
+          'Pembaca, penonton, dan kolaborator yang mengikuti eksperimen media Fivers Corp.',
         whyItExists:
-          'Menilai sejauh mana bantuan otomasi dapat menghemat waktu persiapan tanpa mengorbankan kualitas penyuntingan manusia.',
+          'Menyajikan karya media digital dan uji coba format konten secara rapi di web.',
       },
       capabilities: [
         {
-          title: 'Segmentasi Konten',
+          title: 'Penyajian Media Digital',
           description:
-            'Menguji cara menandai dan mengekstrak bagian penting dari rekaman panjang menjadi klip singkat.',
+            'Menampilkan FIVECLIP Chronicles secara bersih di layar desktop maupun ponsel.',
         },
         {
-          title: 'Pengujian Editorial Berbantuan AI',
+          title: 'Landasan Alur Editorial',
           description:
-            'Membantu penyusunan draf ringkasan dan takarir sebelum ditinjau langsung oleh editor.',
+            'Mendukung penyusunan konten pendek yang konsisten untuk publikasi web.',
         },
         {
-          title: 'Riset Publikasi Multi-Format',
+          title: 'Akses Cepat di Vercel',
           description:
-            'Meneliti alur penyesuaian rasio dan format materi untuk berbagai kanal digital.',
+            'Berjalan pada subdomain khusus Fivers Corp dengan performa muat yang ringan.',
+        },
+      ],
+      statusDetail: {
+        summary: 'FIVECLIP Chronicles sudah aktif di Vercel.',
+        availability: 'Aktif di fiveclip-chronicles.fiverscorp.site (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Memadukan tata letak editorial web yang rapi dengan hosting Vercel.',
+        relatedCapabilityLabel: 'AI Terapan & Media Digital',
+      },
+      productContext:
+        'FIVECLIP Chronicles menjadi etalase utama lini media digital di Fivers Corp.',
+      relatedIds: ['fivers-social-intelligence', 'fivers-labs', 'fivers-corp-portfolio'],
+      seo: {
+        title: 'FIVECLIP Chronicles — Media Digital | Fivers Corp',
+        description:
+          'FIVECLIP Chronicles adalah situs media digital Fivers Corp yang aktif di Vercel.',
+      },
+      url: 'https://fiveclip-chronicles.fiverscorp.site',
+      visitLabel: 'Buka FIVECLIP Chronicles',
+      snapshots: PRODUCT_SNAPSHOTS.fiveclip,
+    },
+    {
+      id: 'fivers-corp-portfolio',
+      slug: 'fivers-corp-portfolio',
+      route: '/products/fivers-corp-portfolio',
+      name: 'Fivers Corp Portfolio',
+      subtitle: 'Profil Perusahaan & Daftar Produk',
+      positioning:
+        'Situs profil perusahaan Fivers Corp di Vercel yang memuat ringkasan usaha dan daftar produk.',
+      description:
+        'Situs profil perusahaan aktif di Vercel yang menyajikan informasi Fivers Corp beserta daftar produknya.',
+      focusArea: 'Identitas Perusahaan & Katalog Produk',
+      status: 'LIVE',
+      category: 'Profil Perusahaan',
+      icon: 'corp',
+      hosting: 'Vercel',
+      highlights: [
+        'Profil perusahaan dengan daftar produk',
+        'Aktif online di Vercel',
+        'Tampilan responsif lintas perangkat',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers Corp Portfolio adalah situs profil perusahaan yang aktif di Vercel untuk menampilkan daftar produk Fivers Corp.',
+        problemAddressed:
+          'Pengunjung membutuhkan satu halaman rujukan yang merangkum produk dan inisiatif yang telah dibuat.',
+        intendedFor:
+          'Mitra, calon kolaborator, dan pengunjung yang ingin melihat katalog Fivers Corp.',
+        whyItExists:
+          'Menjaga daftar proyek aktif tetap mudah dibagikan dalam satu tautan.',
+      },
+      capabilities: [
+        {
+          title: 'Daftar Produk',
+          description:
+            'Mengumpulkan produk web Fivers Corp dalam satu katalog yang mudah ditelusuri.',
+        },
+        {
+          title: 'Profil Perusahaan',
+          description:
+            'Memperkenalkan arah kerja, kemampuan utama, dan cara menghubungi Fivers Corp.',
+        },
+        {
+          title: 'Hosting Responsif',
+          description:
+            'Di-deploy di Vercel agar cepat dibuka di ponsel maupun desktop.',
+        },
+      ],
+      statusDetail: {
+        summary: 'Fivers Corp Portfolio aktif di Vercel.',
+        availability: 'Aktif di fivers-corp-portofolio.vercel.app (Vercel).',
+      },
+      technologyApproach: {
+        summary:
+          'Arsitektur web profil modern yang ringan dan di-deploy melalui Vercel.',
+        relatedCapabilityLabel: 'Perangkat Lunak & Sistem',
+      },
+      productContext:
+        'Mendampingi situs utama Fivers Corp sebagai etalase profil perusahaan dan produk.',
+      relatedIds: ['afif-firmansyah-portfolio', 'fivers-digital-office', 'veluna'],
+      seo: {
+        title: 'Fivers Corp Portfolio — Profil Perusahaan | Fivers Corp',
+        description:
+          'Fivers Corp Portfolio adalah situs profil perusahaan aktif di Vercel dengan daftar produk Fivers Corp.',
+      },
+      url: 'https://fivers-corp-portofolio.vercel.app',
+      visitLabel: 'Buka Fivers Corp Portfolio',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-corp-portfolio'],
+    },
+    {
+      id: 'afif-firmansyah-portfolio',
+      slug: 'afif-firmansyah-portfolio',
+      route: '/products/afif-firmansyah-portfolio',
+      name: 'Afif Firmansyah Portfolio',
+      subtitle: 'Situs Pribadi Pendiri',
+      positioning:
+        'Portofolio pribadi pendiri yang mengarah ke afiffirmansyah.com dan saat ini sedang menunggu pemulihan server.',
+      description:
+        'Situs portofolio pribadi Afif Firmansyah dengan tautan langsung ke afiffirmansyah.com. Saat ini masih mengalami error 502 dan akan berjalan normal begitu perbaikan selesai.',
+      focusArea: 'Portofolio Pribadi & Rekayasa Web',
+      status: 'IN DEVELOPMENT',
+      category: 'Portofolio Pribadi',
+      icon: 'portfolio',
+      highlights: [
+        'Tautan langsung mengarah ke afiffirmansyah.com',
+        'Saat ini masih error 502 (menunggu perbaikan)',
+        'Langsung aktif normal begitu server pulih',
+      ],
+      overview: {
+        whatItIs:
+          'Afif Firmansyah Portfolio adalah situs portofolio pribadi pendiri Fivers Corp yang terhubung ke domain afiffirmansyah.com.',
+        problemAddressed:
+          'Menyatukan arsip proyek, latar belakang, dan informasi kontak pribadi di satu domain khusus.',
+        intendedFor:
+          'Mitra kerja, perekrut, dan pengunjung yang ingin mengenal lebih jauh rekam jejak Afif Firmansyah.',
+        whyItExists:
+          'Menyediakan halaman pribadi permanen yang berdampingan dengan katalog produk Fivers Corp.',
+      },
+      capabilities: [
+        {
+          title: 'Arsip Proyek Pribadi',
+          description:
+            'Menampilkan karya perangkat lunak, eksperimen, dan pengalaman di domain afiffirmansyah.com.',
+        },
+        {
+          title: 'Tautan Domain Langsung',
+          description:
+            'Sudah diarahkan ke afiffirmansyah.com sehingga langsung berfungsi normal saat server kembali aktif.',
+        },
+        {
+          title: 'Pemulihan Layanan',
+          description:
+            'Saat ini masih dalam tahap perbaikan kendala error 502.',
         },
       ],
       statusDetail: {
         summary:
-          'FiveClip berstatus eksperimen aktif (EXPERIMENT) untuk uji alur kerja internal, bukan produk komersial.',
-        availability: 'Eksperimen — inisiatif internal di Fivers Corp.',
+          'Belum live saat dicek terakhir (error 502). Tetap dicantumkan beserta tautan ke afiffirmansyah.com agar langsung berjalan normal begitu selesai diperbaiki.',
+        availability: 'Menunggu perbaikan server di afiffirmansyah.com (error 502).',
       },
       technologyApproach: {
         summary:
-          'Memadukan otomasi pemrosesan media dengan tinjauan AI ringan sambil tetap menempatkan keputusan kreatif pada editor manusia.',
-        relatedCapabilityLabel: 'AI Terapan & Media Digital',
+          'Situs portofolio pribadi terpisah yang terhubung langsung ke domain afiffirmansyah.com.',
+        relatedCapabilityLabel: 'Perangkat Lunak & Sistem',
       },
       productContext:
-        'FiveClip menjadi eksperimen terarah di bidang media sebelum diputuskan apakah layak dikembangkan menjadi produk penuh.',
-      relatedIds: ['fivers-digital-office', 'linguaflow', 'forex-agent'],
+        'Menghubungkan profil pendiri secara langsung dengan jajaran proyek Fivers Corp.',
+      relatedIds: ['fivers-corp-portfolio', 'fivers-digital-office', 'veluna'],
       seo: {
-        title: 'FiveClip — Eksperimen Alur Kerja Media | Fivers Corp',
+        title: 'Afif Firmansyah Portfolio | Fivers Corp',
         description:
-          'FiveClip adalah eksperimen Fivers Corp yang menguji pemotongan konten dan persiapan media multi-format berbantuan AI.',
+          'Situs portofolio pribadi Afif Firmansyah dengan tautan ke afiffirmansyah.com (saat ini menunggu perbaikan server 502).',
       },
-      snapshots: PRODUCT_SNAPSHOTS.fiveclip,
+      url: 'https://afiffirmansyah.com',
+      visitLabel: 'Buka Portofolio',
+      snapshots: PRODUCT_SNAPSHOTS['afif-firmansyah-portfolio'],
+    },
+    {
+      id: 'fivers-social-intelligence',
+      slug: 'fivers-social-intelligence',
+      route: '/products/fivers-social-intelligence',
+      name: 'Fivers Social Intelligence',
+      subtitle: 'Dasbor Analitik (Data Demo)',
+      positioning:
+        'Dasbor analitik aktif di Vercel yang saat ini masih menampilkan data demo untuk pengujian tampilan laporan.',
+      description:
+        'Dasbor analitik media sosial di Vercel yang sudah dapat dibuka, namun seluruh metriknya masih berlabel data demo.',
+      focusArea: 'Data & Analitik Media Sosial',
+      status: 'EXPERIMENT',
+      category: 'Demo Analitik',
+      icon: 'social',
+      hosting: 'Vercel',
+      highlights: [
+        'Tampilan dasbor analitik aktif di Vercel',
+        'Masih berlabel data demo secara jelas',
+        'Menguji alur penyajian laporan performa',
+      ],
+      overview: {
+        whatItIs:
+          'Fivers Social Intelligence adalah prototipe dasbor analitik aktif di Vercel. Seluruh angka yang tampil saat ini masih berlabel data demo.',
+        problemAddressed:
+          'Menguji kejelasan grafik dan susunan kartu laporan analitik sebelum menghubungkan sumber data nyata.',
+        intendedFor:
+          'Tinjauan internal dan pengunjung yang ingin melihat purwarupa visualisasi data Fivers Corp.',
+        whyItExists:
+          'Memvalidasi tampilan analitik media sosial dengan contoh data yang jelas.',
+      },
+      capabilities: [
+        {
+          title: 'Tata Letak Dasbor Analitik',
+          description:
+            'Menyajikan ringkasan performa, tren angka, dan kartu perbandingan secara rapi.',
+        },
+        {
+          title: 'Label Data Demo yang Transparan',
+          description:
+            'Menandai angka simulasi sebagai data demo agar tidak disalahartikan sebagai data produksi.',
+        },
+        {
+          title: 'Hosting Pratinjau di Vercel',
+          description:
+            'Dapat dibuka langsung melalui peramban untuk evaluasi antarmuka.',
+        },
+      ],
+      statusDetail: {
+        summary:
+          'Sudah dapat dibuka di Vercel sebagai dasbor eksperimen yang masih berlabel data demo.',
+        availability: 'Aktif di fiverssocialintelligence.vercel.app (Vercel · data demo).',
+      },
+      technologyApproach: {
+        summary:
+          'Antarmuka analitik web responsif untuk menguji penyajian metrik sebelum integrasi data langsung.',
+        relatedCapabilityLabel: 'Data & Inteligensi',
+      },
+      productContext:
+        'Fivers Social Intelligence melengkapi lini media digital seperti FIVECLIP Chronicles dengan prototipe laporan.',
+      relatedIds: ['fiveclip', 'forex-agent', 'financial-tracker'],
+      seo: {
+        title: 'Fivers Social Intelligence — Demo Analitik | Fivers Corp',
+        description:
+          'Fivers Social Intelligence adalah dasbor analitik eksperimen di Vercel yang masih berlabel data demo.',
+      },
+      url: 'https://fiverssocialintelligence.vercel.app',
+      visitLabel: 'Buka Dasbor Demo',
+      snapshots: PRODUCT_SNAPSHOTS['fivers-social-intelligence'],
     },
     {
       id: 'forex-agent',
       slug: 'forex-agent',
       route: '/products/forex-agent',
-      name: 'Forex Agent',
+      name: 'Fivers FX Pilot',
       subtitle: 'Riset Pasar Eksperimental',
       positioning:
-        'Sistem riset pasar eksperimental internal untuk merangkum berita makroekonomi dan daftar periksa analisis.',
+        'Aplikasi web riset pasar eksperimental di Vercel untuk merangkum berita makroekonomi dan daftar periksa analisis.',
       description:
-        'Sistem riset pasar eksperimental berbantuan AI untuk merangkum berita makroekonomi dan catatan analisis internal.',
+        'Fivers FX Pilot adalah proyek riset pasar eksperimental di Vercel untuk merangkum berita makroekonomi dan catatan analisis internal.',
       focusArea: 'Riset Pasar & Analisis Data',
       status: 'EXPERIMENT',
       category: 'Riset Pasar Eksperimental',
       icon: 'forex',
+      hosting: 'Vercel',
       highlights: [
+        'Aktif online di fxpilot.fiverscorp.site',
         'Rangkuman konteks makroekonomi untuk studi internal',
-        'Daftar periksa riset analitis yang konsisten',
-        'Catatan pendukung evaluasi manusia',
+        'Daftar periksa riset pendukung evaluasi manusia',
       ],
       overview: {
         whatItIs:
-          'Forex Agent adalah sistem riset pasar eksperimental internal di Fivers Corp untuk merangkum berita ekonomi dan catatan analisis.',
+          'Fivers FX Pilot adalah proyek riset pasar eksperimental di Vercel untuk merangkum berita ekonomi dan catatan analisis.',
         problemAddressed:
           'Rilis data makroekonomi dan catatan pasar tersebar di banyak sumber sehingga peninjauan riset rutin memakan waktu lama.',
         intendedFor:
@@ -1057,7 +1888,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         {
           title: 'Rangkuman Konteks Pasar',
           description:
-            'Mencoba merangkum rilis berita makroekonomi dan pergerakan harga menjadi catatan internal yang mudah dibaca.',
+            'Mencoba merangkum rilis berita makroekonomi dan pergerakan pasar menjadi catatan yang mudah dibaca.',
         },
         {
           title: 'Alur Kerja Riset Analitis',
@@ -1072,25 +1903,27 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'Forex Agent sepenuhnya merupakan eksperimen internal. Ini bukan produk komersial, penasihat keuangan, ataupun layanan rekomendasi.',
+          'Fivers FX Pilot aktif di Vercel sebagai eksperimen riset pasar internal. Ini bukan produk penasihat keuangan ataupun layanan rekomendasi.',
         availability:
-          'Eksperimen Internal — tunduk pada batas risiko finansial yang ketat.',
+          'Aktif di fxpilot.fiverscorp.site (Vercel) — tunduk pada batas risiko finansial yang ketat.',
       },
       technologyApproach: {
         summary:
-          'Menguji pengumpulan catatan ekonomi dan ringkasan AI terapan untuk riset internal di bawah pengawasan manusia.',
+          'Menguji pengumpulan catatan ekonomi dan ringkasan AI terapan untuk riset di bawah pengawasan manusia.',
         relatedCapabilityLabel: 'Data & Inteligensi',
       },
       productContext:
-        'Forex Agent merupakan bagian dari eksperimen analisis data internal di Fivers Corp dengan batasan risiko yang jelas.',
-      relatedIds: ['financial-tracker', 'fiveclip', 'fivers-digital-office'],
+        'Fivers FX Pilot merupakan bagian dari eksperimen analisis data Fivers Corp dengan batasan risiko yang jelas.',
+      relatedIds: ['financial-tracker', 'fivers-social-intelligence', 'fivers-digital-office'],
       seo: {
-        title: 'Forex Agent — Riset Pasar Eksperimental | Fivers Corp',
+        title: 'Fivers FX Pilot — Riset Pasar Eksperimental | Fivers Corp',
         description:
-          'Forex Agent adalah eksperimen riset pasar internal Fivers Corp untuk merangkum catatan makroekonomi. Bukan saran investasi.',
+          'Fivers FX Pilot adalah eksperimen riset pasar Fivers Corp di Vercel untuk merangkum catatan makroekonomi. Bukan saran investasi.',
       },
+      url: 'https://fxpilot.fiverscorp.site',
+      visitLabel: 'Buka FX Pilot',
       disclaimer:
-        'Penafian Risiko Finansial: Forex Agent merupakan eksperimen riset pasar internal. Aktivitas di pasar keuangan mengandung risiko kerugian yang besar dan tidak cocok untuk semua orang. Informasi di halaman ini bukan merupakan saran keuangan maupun saran investasi.',
+        'Penafian Risiko Finansial: Fivers FX Pilot merupakan eksperimen riset pasar. Aktivitas di pasar keuangan mengandung risiko kerugian yang besar dan tidak cocok untuk semua orang. Informasi di halaman ini bukan merupakan saran keuangan maupun saran investasi.',
       snapshots: PRODUCT_SNAPSHOTS['forex-agent'],
     },
   ],

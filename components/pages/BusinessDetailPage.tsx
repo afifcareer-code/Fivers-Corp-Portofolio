@@ -30,8 +30,13 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
   return (
     <div>
       {/* 1. Business Hero & Breadcrumbs */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F]">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
+      <section className="relative border-b border-line bg-canvas overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 editorial-grid-bg opacity-45 [mask-image:radial-gradient(ellipse_60%_55%_at_80%_20%,black,transparent)]"
+        />
+
+        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
           <Breadcrumbs
             items={[
               { label: copy.nav.home, to: '/' },
@@ -40,21 +45,21 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
             ]}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[#F2B84B]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-2">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] text-warn uppercase">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{business.location}</span>
               </div>
 
               <div className="space-y-3">
-                <h1 className="text-[clamp(2rem,4.4vw,3.5rem)] font-semibold text-[#F5F7F4] leading-[1.08] tracking-[-0.025em]">
+                <h1 className="text-[clamp(2.1rem,4.6vw,3.6rem)] font-semibold text-ink leading-[1.06] tracking-[-0.03em]">
                   {business.title}
                 </h1>
-                <p className="text-base sm:text-lg font-medium text-[#F5F7F4]/90">
+                <p className="text-base sm:text-lg font-medium text-ink/90">
                   {business.subtitle}
                 </p>
-                <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
                   {business.description}
                 </p>
               </div>
@@ -62,14 +67,14 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
               <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-sm font-semibold hover:bg-[#d5f763] transition-colors whitespace-nowrap shrink-0"
+                  className="btn-primary inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md text-sm font-semibold whitespace-nowrap shrink-0"
                 >
                   {copy.businessDetail.ctaPrimary}
                 </Link>
 
                 <Link
                   href="/businesses"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#A7B3A9] text-sm font-medium hover:text-[#F5F7F4] hover:border-[#F5F7F4]/30 transition-colors whitespace-nowrap shrink-0"
+                  className="btn-secondary inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md text-sm font-medium whitespace-nowrap shrink-0"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>{copy.common.backToBusinesses}</span>
@@ -78,7 +83,7 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-md border border-[#F5F7F4]/12 bg-[#151C17] overflow-hidden">
+              <div className="surface-card rounded-lg overflow-hidden">
                 <div className="aspect-[4/3] w-full">
                   <MediaFrame
                     src={business.image}
@@ -89,8 +94,9 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
                     className="w-full h-full"
                   />
                 </div>
-                <div className="px-4 py-3 border-t border-[#F5F7F4]/10 text-xs text-[#A7B3A9]">
-                  {copy.businesses.cardFooter}
+                <div className="px-5 py-3 border-t border-line flex items-center justify-between text-xs font-mono text-ink-subtle">
+                  <span>{copy.businesses.cardFooter}</span>
+                  <span className="text-warn">{business.location}</span>
                 </div>
               </div>
             </div>
@@ -98,43 +104,43 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
         </div>
       </section>
 
-      {/* 2. Business Overview & Current Activities */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          <div className="lg:col-span-6 p-6 sm:p-8 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-4">
-            <p className="font-mono text-xs tracking-[0.12em] text-[#F2B84B]">
+      {/* 2. Business Overview & Current Activities — Open Hairline Split */}
+      <section className="border-b border-line bg-band py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="lg:col-span-6 space-y-4 lg:pr-10 lg:border-r lg:border-line">
+            <p className="font-mono text-xs tracking-[0.14em] text-warn uppercase">
               {copy.businessDetail.overviewEyebrow}
             </p>
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#F5F7F4] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
               {copy.businessDetail.overviewTitle}
             </h2>
-            <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {business.overview}
             </p>
           </div>
 
-          <div className="lg:col-span-6 p-6 sm:p-8 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-5">
-            <div className="space-y-2">
-              <p className="font-mono text-xs tracking-[0.12em] text-[#F2B84B]">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-3">
+              <p className="font-mono text-xs tracking-[0.14em] text-warn uppercase">
                 {copy.businessDetail.currentEyebrow}
               </p>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#F5F7F4] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 {copy.businessDetail.currentTitle}
               </h2>
-              <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 {business.currentActivitiesSummary}
               </p>
             </div>
 
-            <ul className="pt-4 border-t border-[#F5F7F4]/10 space-y-2.5">
+            <ul className="pt-5 border-t border-line space-y-3">
               {business.operationalFocus.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm text-[#F5F7F4]/90"
+                  className="flex items-start gap-3 text-sm text-ink/90"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-2 w-1.5 h-1.5 bg-[#F2B84B] shrink-0"
+                    className="mt-2 w-1.5 h-1.5 rounded-full bg-warn shrink-0"
                   />
                   <span>{item}</span>
                 </li>
@@ -144,53 +150,54 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
         </div>
       </section>
 
-      {/* 3. Real-World Context (Fivers Positioning Clarification) */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
+      {/* 3. Real-World Context Statement */}
+      <section className="border-b border-line bg-canvas py-14 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="p-6 sm:p-10 rounded-md border border-[#F2B84B]/25 bg-[#151C17] space-y-5">
-            <div className="space-y-2 max-w-3xl">
-              <p className="font-mono text-xs tracking-[0.12em] text-[#F2B84B]">
+          <div className="border-l-2 border-warn pl-6 sm:pl-8 space-y-4 max-w-4xl">
+            <div className="space-y-1.5">
+              <p className="font-mono text-xs tracking-[0.14em] text-warn uppercase">
                 {copy.businessDetail.contextEyebrow}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 {copy.businessDetail.contextTitle}
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-[#F5F7F4]/90 leading-relaxed max-w-4xl">
+            <p className="text-base sm:text-lg text-ink/90 leading-relaxed">
               {business.realWorldContext}
             </p>
 
-            <p className="pt-4 border-t border-[#F5F7F4]/10 text-xs sm:text-sm text-[#A7B3A9] leading-relaxed max-w-4xl">
+            <p className="pt-3 border-t border-line text-xs sm:text-sm text-ink-muted leading-relaxed">
               {copy.businessDetail.contextNote}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. Potential Technology & Digital Applications */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* 4. Planned Development Opportunities */}
+      <section className="border-b border-line bg-band py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
                   {copy.businessDetail.opportunitiesEyebrow}
                 </p>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 font-mono text-[10px] font-medium tracking-[0.06em] text-[#C5F03C]">
+                <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-accent uppercase border-b border-accent/50 pb-0.5">
                   {copy.businessDetail.opportunitiesBadge}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 {copy.businessDetail.opportunitiesTitle}
               </h2>
             </div>
 
             <Link
               href="/technology"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#C5F03C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
-              {copy.productDetail.exploreTechCta}
+              <span>{copy.productDetail.exploreTechCta.replace(/\s*→$/, '')}</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
@@ -200,20 +207,20 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
               return (
                 <article
                   key={app.area}
-                  className="animate-enter p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-3"
+                  className="animate-enter surface-card surface-card-accent rounded-lg p-7 sm:p-8 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-8 h-8 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 text-[#C5F03C] flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-md bg-accent-soft text-accent flex items-center justify-center shrink-0">
                       <AppIcon className="w-4 h-4" />
                     </span>
-                    <span className="font-mono text-xs text-[#C5F03C] tabular-nums">
+                    <span className="font-mono text-xs text-ink-subtle tabular-nums">
                       0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-[#F5F7F4]">
+                  <h3 className="text-lg font-semibold text-ink tracking-tight">
                     {app.area}
                   </h3>
-                  <p className="text-sm text-[#A7B3A9] leading-relaxed">
+                  <p className="text-sm text-ink-muted leading-relaxed">
                     {app.note}
                   </p>
                 </article>
@@ -221,7 +228,7 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
             })}
           </div>
 
-          <p className="text-xs sm:text-sm text-[#A7B3A9]/90 leading-relaxed max-w-4xl">
+          <p className="text-xs sm:text-sm text-ink-subtle leading-relaxed max-w-4xl">
             {copy.businessDetail.opportunitiesDisclaimer}
           </p>
         </div>
@@ -229,32 +236,32 @@ export function BusinessDetailPage({ slug }: BusinessDetailPageProps) {
 
       {/* 5. Other Real-World Business */}
       {otherBusiness && (
-        <section className="bg-[#0D120F] py-14 sm:py-16">
+        <section className="border-b border-line bg-canvas py-16 sm:py-20">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6">
-            <h2 className="font-mono text-xs tracking-[0.12em] text-[#A7B3A9]">
+            <h2 className="font-mono text-xs tracking-[0.14em] text-ink-subtle uppercase">
               {copy.businessDetail.otherBusinessTitle}
             </h2>
 
             <Link
               href={otherBusiness.route}
-              className="group block rounded-md border border-[#F5F7F4]/12 bg-[#151C17] hover:border-[#F2B84B]/45 transition-colors p-6 sm:p-8"
+              className="group surface-card surface-card-warn block rounded-lg p-7 sm:p-9"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <p className="font-mono text-xs text-[#F2B84B]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="space-y-2">
+                  <p className="font-mono text-xs text-warn tracking-[0.08em] uppercase">
                     {otherBusiness.location}
                   </p>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-[#F5F7F4] group-hover:text-[#C5F03C] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-ink group-hover:text-accent transition-colors tracking-tight">
                     {otherBusiness.title} — {otherBusiness.subtitle}
                   </h3>
-                  <p className="text-sm text-[#A7B3A9] max-w-2xl">
+                  <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
                     {otherBusiness.description}
                   </p>
                 </div>
 
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-[#C5F03C] whitespace-nowrap shrink-0">
-                  <span>{otherBusiness.ctaLabel || copy.common.viewBusiness}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent whitespace-nowrap shrink-0">
+                  <span>{(otherBusiness.ctaLabel || copy.common.viewBusiness).replace(/\s*→$/, '')}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                 </span>
               </div>
             </Link>

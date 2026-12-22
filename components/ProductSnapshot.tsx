@@ -178,22 +178,24 @@ export function ProductSnapshot({
   const lightboxAvailable = isSrcRenderable(lightboxItem?.src);
 
   return (
-    <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-12 sm:py-16">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+    <section className="border-b border-line bg-band py-14 sm:py-20">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         {/* Header & Work-in-Progress Notice */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
                 {copy.productDetail.snapshotsEyebrow}
               </p>
 
               {isPreviewWorkInProgress ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[11px] font-medium tracking-[0.06em] text-[#F2B84B]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-warn uppercase">
+                  <span className="w-1.5 h-1.5 rounded-full bg-warn" aria-hidden="true" />
                   {copy.productDetail.snapshotsPreviewBadge}
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 font-mono text-[11px] font-medium tracking-[0.06em] text-[#C5F03C]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-accent uppercase">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                   {desktopAvailable || mobileAvailable
                     ? copy.productDetail.snapshotsLiveLabel
                     : copy.productDetail.snapshotsIllustrationLabel}
@@ -201,11 +203,11 @@ export function ProductSnapshot({
               )}
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
               {copy.productDetail.snapshotsTitle}
             </h2>
 
-            <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {isPreviewWorkInProgress
                 ? copy.productDetail.snapshotsPreviewNote
                 : copy.productDetail.snapshotsSubtitle}
@@ -217,7 +219,7 @@ export function ProductSnapshot({
             <div
               role="tablist"
               aria-label="Preview device mode"
-              className="inline-flex items-center gap-1 p-1 rounded-md border border-[#F5F7F4]/12 bg-[#151C17]"
+              className="inline-flex items-center gap-1 p-1 rounded-md border border-line bg-surface"
             >
               <button
                 type="button"
@@ -226,8 +228,8 @@ export function ProductSnapshot({
                 onClick={() => setActiveDeviceTab('desktop')}
                 className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
                   activeDeviceTab === 'desktop'
-                    ? 'bg-[#C5F03C] text-[#0D120F]'
-                    : 'text-[#A7B3A9] hover:text-[#F5F7F4]'
+                    ? 'bg-accent text-accent-ink'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <Monitor className="w-3.5 h-3.5" />
@@ -240,8 +242,8 @@ export function ProductSnapshot({
                 onClick={() => setActiveDeviceTab('mobile')}
                 className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
                   activeDeviceTab === 'mobile'
-                    ? 'bg-[#C5F03C] text-[#0D120F]'
-                    : 'text-[#A7B3A9] hover:text-[#F5F7F4]'
+                    ? 'bg-accent text-accent-ink'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <Smartphone className="w-3.5 h-3.5" />
@@ -249,7 +251,7 @@ export function ProductSnapshot({
               </button>
             </div>
 
-            <span className="font-mono text-xs text-[#A7B3A9] tabular-nums">
+            <span className="font-mono text-xs text-ink-subtle tabular-nums">
               {safeIndex + 1} / {totalSlides}
             </span>
           </div>
@@ -267,17 +269,17 @@ export function ProductSnapshot({
               activeDeviceTab === 'desktop' ? 'block' : 'hidden lg:block'
             }`}
           >
-            <div className="rounded-md border border-[#F5F7F4]/15 bg-[#151C17] overflow-hidden">
-              {/* Simple Browser Top Bar: Window Dots + Address Bar (no clock / system icons) */}
-              <div className="h-9 sm:h-10 px-3.5 border-b border-[#F5F7F4]/10 bg-[#0D120F] flex items-center gap-3">
-                <div className="flex items-center gap-1.5 shrink-0 text-[#A7B3A9]" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full bg-current opacity-45" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-current opacity-30" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-current opacity-20" />
+            <div className="surface-card rounded-lg overflow-hidden">
+              {/* Thin-bezel Browser Top Bar */}
+              <div className="h-9 sm:h-10 px-3.5 border-b border-line bg-canvas flex items-center gap-3">
+                <div className="flex items-center gap-1.5 shrink-0 text-ink-subtle" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-current opacity-40" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-current opacity-25" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-current opacity-15" />
                 </div>
 
-                <div className="flex-1 min-w-0 max-w-md mx-auto h-6 px-2.5 rounded-sm border border-[#F5F7F4]/10 bg-[#151C17] flex items-center justify-center gap-1.5 text-[11px] font-mono text-[#A7B3A9]">
-                  <Lock className="w-3 h-3 text-[#C5F03C] shrink-0" aria-hidden="true" />
+                <div className="flex-1 min-w-0 max-w-md mx-auto h-6 px-2.5 rounded-sm border border-line bg-surface flex items-center justify-center gap-1.5 text-[11px] font-mono text-ink-muted">
+                  <Lock className="w-3 h-3 text-accent shrink-0" aria-hidden="true" />
                   <span className="truncate">{displayAddress}</span>
                 </div>
 
@@ -286,7 +288,7 @@ export function ProductSnapshot({
                   onClick={() => setLightboxDevice('desktop')}
                   aria-label={copy.productDetail.snapshotsZoomHint}
                   title={copy.productDetail.snapshotsZoomHint}
-                  className="p-1 rounded-sm text-[#A7B3A9] hover:text-[#C5F03C] transition-colors cursor-pointer shrink-0"
+                  className="p-1 rounded-sm text-ink-subtle hover:text-accent transition-colors cursor-pointer shrink-0"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
@@ -297,7 +299,7 @@ export function ProductSnapshot({
                 type="button"
                 onClick={() => setLightboxDevice('desktop')}
                 aria-label={`${productName} ${copy.productDetail.snapshotsDesktopTab} — ${copy.productDetail.snapshotsZoomHint}`}
-                className="group relative block w-full aspect-[16/10] bg-[#0D120F] overflow-hidden text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+                className="group relative block w-full aspect-[16/10] bg-canvas overflow-hidden text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {desktopAvailable && activeDesktop ? (
                   <Image
@@ -314,27 +316,27 @@ export function ProductSnapshot({
                   />
                 ) : (
                   <div
-                    className={`w-full h-full flex flex-col items-center justify-center gap-2 p-6 bg-[#151C17] transition-opacity duration-200 motion-reduce:transition-none ${
+                    className={`w-full h-full flex flex-col items-center justify-center gap-2.5 p-6 bg-canvas editorial-grid-bg transition-opacity duration-200 motion-reduce:transition-none ${
                       isFading ? 'opacity-65' : 'opacity-100'
                     }`}
                   >
-                    <span className="px-2 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[10px] tracking-[0.06em] text-[#F2B84B]">
+                    <span className="font-mono text-[10px] tracking-[0.08em] text-warn uppercase">
                       {copy.productDetail.snapshotsIllustrationLabel}
                     </span>
-                    <Monitor className="w-6 h-6 text-[#A7B3A9]/70" />
-                    <p className="font-mono text-xs sm:text-sm text-[#A7B3A9] text-center">
+                    <Monitor className="w-6 h-6 text-ink-subtle" />
+                    <p className="font-mono text-xs sm:text-sm text-ink-muted text-center">
                       [screenshot: {productName} desktop]
                     </p>
                     {activeDesktop && (
-                      <p className="text-xs text-[#A7B3A9]/80 text-center max-w-md">
+                      <p className="text-xs text-ink-subtle text-center max-w-md">
                         {getCaption(activeDesktop)}
                       </p>
                     )}
                   </div>
                 )}
 
-                <span className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-sm bg-[#151C17] border border-[#F5F7F4]/20 text-[11px] font-mono text-[#F5F7F4] opacity-0 group-hover:opacity-100 transition-opacity duration-150 hidden sm:inline-flex items-center gap-1.5 shadow-sm">
-                  <Maximize2 className="w-3 h-3 text-[#C5F03C]" />
+                <span className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-sm bg-surface/95 border border-line-strong text-[11px] font-mono text-ink opacity-0 group-hover:opacity-100 transition-opacity duration-150 hidden sm:inline-flex items-center gap-1.5 shadow-sm backdrop-blur-sm">
+                  <Maximize2 className="w-3 h-3 text-accent" />
                   <span>{copy.productDetail.snapshotsZoomHint}</span>
                 </span>
               </button>
@@ -347,17 +349,16 @@ export function ProductSnapshot({
               activeDeviceTab === 'mobile' ? 'block' : 'hidden lg:block'
             }`}
           >
-            <div className="mx-auto w-full max-w-[260px] sm:max-w-[275px] rounded-[26px] border-2 border-[#F5F7F4]/20 bg-[#151C17] p-2.5 space-y-2">
-              {/* Simple Phone Speaker Bar (no clock / battery / signal icons) */}
-              <div className="flex justify-center pt-0.5 text-[#A7B3A9]" aria-hidden="true">
-                <span className="w-12 h-1 rounded-full bg-current opacity-40" />
+            <div className="mx-auto w-full max-w-[260px] sm:max-w-[275px] rounded-[28px] border border-line-strong bg-surface p-2.5 space-y-2 shadow-[var(--card-shadow)]">
+              <div className="flex justify-center pt-0.5 text-ink-subtle" aria-hidden="true">
+                <span className="w-12 h-1 rounded-full bg-current opacity-35" />
               </div>
 
               <button
                 type="button"
                 onClick={() => setLightboxDevice('mobile')}
                 aria-label={`${productName} ${copy.productDetail.snapshotsMobileTab} — ${copy.productDetail.snapshotsZoomHint}`}
-                className="group relative block w-full aspect-[9/19.5] rounded-[18px] border border-[#F5F7F4]/10 bg-[#0D120F] overflow-hidden text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+                className="group relative block w-full aspect-[9/19.5] rounded-[20px] border border-line bg-canvas overflow-hidden text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {mobileAvailable && activeMobile ? (
                   <Image
@@ -374,19 +375,19 @@ export function ProductSnapshot({
                   />
                 ) : (
                   <div
-                    className={`w-full h-full flex flex-col items-center justify-center gap-2 p-4 bg-[#151C17] transition-opacity duration-200 motion-reduce:transition-none ${
+                    className={`w-full h-full flex flex-col items-center justify-center gap-2 p-4 bg-canvas editorial-grid-bg transition-opacity duration-200 motion-reduce:transition-none ${
                       isFading ? 'opacity-65' : 'opacity-100'
                     }`}
                   >
-                    <span className="px-2 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[10px] tracking-[0.06em] text-[#F2B84B]">
+                    <span className="font-mono text-[10px] tracking-[0.08em] text-warn uppercase">
                       {copy.productDetail.snapshotsIllustrationLabel}
                     </span>
-                    <Smartphone className="w-5 h-5 text-[#A7B3A9]/70" />
-                    <p className="font-mono text-xs text-[#A7B3A9] text-center">
+                    <Smartphone className="w-5 h-5 text-ink-subtle" />
+                    <p className="font-mono text-xs text-ink-muted text-center">
                       [screenshot: {productName} mobile]
                     </p>
                     {activeMobile && (
-                      <p className="text-[11px] text-[#A7B3A9]/80 text-center">
+                      <p className="text-[11px] text-ink-subtle text-center">
                         {getCaption(activeMobile)}
                       </p>
                     )}
@@ -394,20 +395,20 @@ export function ProductSnapshot({
                 )}
               </button>
 
-              <div className="flex justify-center pb-0.5 text-[#A7B3A9]" aria-hidden="true">
-                <span className="w-16 h-1 rounded-full bg-current opacity-30" />
+              <div className="flex justify-center pb-0.5 text-ink-subtle" aria-hidden="true">
+                <span className="w-16 h-1 rounded-full bg-current opacity-25" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Active Caption + Mobile Dot Carousel Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-[#F5F7F4]/10">
+        {/* Active Caption + Carousel Controls */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-line">
           <div className="space-y-0.5">
-            <p className="text-sm sm:text-base font-medium text-[#F5F7F4]">
+            <p className="text-sm sm:text-base font-medium text-ink">
               {activeCaption}
             </p>
-            <p className="text-xs font-mono text-[#A7B3A9] tabular-nums">
+            <p className="text-xs font-mono text-ink-subtle tabular-nums">
               {safeIndex + 1} / {totalSlides} · {copy.productDetail.snapshotsZoomHint}
             </p>
           </div>
@@ -418,12 +419,11 @@ export function ProductSnapshot({
                 type="button"
                 onClick={() => selectSlide(safeIndex - 1)}
                 aria-label={copy.productDetail.snapshotsPrevious}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#A7B3A9] hover:text-[#F5F7F4] hover:border-[#C5F03C]/50 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-line-strong bg-surface text-ink-muted hover:text-ink hover:border-accent transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
-              {/* Dot indicators (carousel dots on mobile, helpful indicators on all screens) */}
               <div className="flex items-center gap-2" role="tablist" aria-label="Snapshot slides">
                 {pairs.map((pair, idx) => {
                   const isActive = idx === safeIndex;
@@ -437,8 +437,8 @@ export function ProductSnapshot({
                       onClick={() => selectSlide(idx)}
                       className={`h-2 rounded-full transition-all duration-150 cursor-pointer ${
                         isActive
-                          ? 'w-5 bg-[#C5F03C]'
-                          : 'w-2 bg-[#A7B3A9]/45 hover:bg-[#A7B3A9]/80'
+                          ? 'w-5 bg-accent'
+                          : 'w-2 bg-line-strong hover:bg-ink-subtle'
                       }`}
                     />
                   );
@@ -449,7 +449,7 @@ export function ProductSnapshot({
                 type="button"
                 onClick={() => selectSlide(safeIndex + 1)}
                 aria-label={copy.productDetail.snapshotsNext}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#A7B3A9] hover:text-[#F5F7F4] hover:border-[#C5F03C]/50 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-line-strong bg-surface text-ink-muted hover:text-ink hover:border-accent transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -457,7 +457,7 @@ export function ProductSnapshot({
           )}
         </div>
 
-        {/* Thumbnail Strip (hidden on very small mobile where swipe carousel + dots are primary) */}
+        {/* Thumbnail Strip */}
         {totalSlides > 1 && (
           <div className="hidden sm:grid sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
             {pairs.map((pair, idx) => {
@@ -471,13 +471,13 @@ export function ProductSnapshot({
                   key={pair.index}
                   type="button"
                   onClick={() => selectSlide(idx)}
-                  className={`group text-left rounded-md border overflow-hidden transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C] ${
+                  className={`group text-left rounded-md border overflow-hidden transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isSelected
-                      ? 'border-[#C5F03C] bg-[#151C17]'
-                      : 'border-[#F5F7F4]/12 bg-[#151C17]/70 hover:border-[#F5F7F4]/30'
+                      ? 'border-accent bg-surface shadow-[var(--card-shadow)]'
+                      : 'border-line bg-surface/70 hover:border-line-strong'
                   }`}
                 >
-                  <div className="relative aspect-[16/10] w-full bg-[#0D120F] overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full bg-canvas overflow-hidden">
                     {thumbOk && thumb ? (
                       <Image
                         src={thumb.src}
@@ -486,28 +486,28 @@ export function ProductSnapshot({
                         sizes="(max-width: 768px) 33vw, 240px"
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         onError={() => markFailed(thumb.src)}
-                        className="object-cover object-top"
+                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 bg-[#151C17]">
-                        <span className="font-mono text-[10px] text-[#F2B84B]">
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-2 bg-canvas editorial-grid-bg">
+                        <span className="font-mono text-[10px] text-warn uppercase">
                           {copy.productDetail.snapshotsIllustrationLabel}
                         </span>
-                        <span className="font-mono text-[10px] text-[#A7B3A9] text-center">
+                        <span className="font-mono text-[10px] text-ink-subtle text-center">
                           [screenshot: {productName} desktop]
                         </span>
                       </div>
                     )}
                   </div>
-                  <div className="px-3 py-2 border-t border-[#F5F7F4]/10 flex items-center gap-2">
+                  <div className="px-3 py-2 border-t border-line flex items-center gap-2">
                     <span
                       className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                        isSelected ? 'text-[#C5F03C]' : 'text-[#A7B3A9]'
+                        isSelected ? 'text-accent font-medium' : 'text-ink-subtle'
                       }`}
                     >
                       0{idx + 1}
                     </span>
-                    <span className="text-xs text-[#F5F7F4]/90 truncate">
+                    <span className="text-xs text-ink truncate">
                       {caption}
                     </span>
                   </div>
@@ -525,22 +525,22 @@ export function ProductSnapshot({
           aria-modal="true"
           aria-label={`${productName} — ${getCaption(lightboxItem)}`}
           onClick={() => setLightboxDevice(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl rounded-md border border-[#F5F7F4]/15 bg-[#151C17] p-4 sm:p-6 flex flex-col items-center gap-4 max-h-[92vh]"
+            className="w-full max-w-5xl rounded-lg border border-line-strong bg-surface p-4 sm:p-6 flex flex-col items-center gap-4 max-h-[92vh] shadow-2xl"
           >
             <div className="w-full flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-mono text-xs text-[#C5F03C]">
+                <p className="font-mono text-xs text-accent">
                   {productName} ·{' '}
                   {lightboxDevice === 'mobile'
                     ? copy.productDetail.snapshotsMobileTab
                     : copy.productDetail.snapshotsDesktopTab}{' '}
                   ({safeIndex + 1}/{totalSlides})
                 </p>
-                <p className="text-sm sm:text-base font-medium text-[#F5F7F4] truncate">
+                <p className="text-sm sm:text-base font-medium text-ink truncate">
                   {getCaption(lightboxItem)}
                 </p>
               </div>
@@ -552,7 +552,7 @@ export function ProductSnapshot({
                       type="button"
                       onClick={() => selectSlide(safeIndex - 1)}
                       aria-label={copy.productDetail.snapshotsPrevious}
-                      className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#F5F7F4]/20 bg-[#0D120F] text-[#F5F7F4] hover:border-[#C5F03C]/60 hover:text-[#C5F03C] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-line-strong bg-canvas text-ink hover:border-accent hover:text-accent transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -560,7 +560,7 @@ export function ProductSnapshot({
                       type="button"
                       onClick={() => selectSlide(safeIndex + 1)}
                       aria-label={copy.productDetail.snapshotsNext}
-                      className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#F5F7F4]/20 bg-[#0D120F] text-[#F5F7F4] hover:border-[#C5F03C]/60 hover:text-[#C5F03C] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-line-strong bg-canvas text-ink hover:border-accent hover:text-accent transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -571,7 +571,7 @@ export function ProductSnapshot({
                   type="button"
                   onClick={() => setLightboxDevice(null)}
                   aria-label={copy.productDetail.snapshotsCloseLightbox}
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#F5F7F4]/20 bg-[#0D120F] text-[#F5F7F4] hover:border-[#C5F03C]/60 hover:text-[#C5F03C] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-line-strong bg-canvas text-ink hover:border-accent hover:text-accent transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -579,7 +579,7 @@ export function ProductSnapshot({
             </div>
 
             <div
-              className={`relative rounded-md border border-[#F5F7F4]/15 bg-[#0D120F] overflow-hidden ${
+              className={`relative rounded-md border border-line bg-canvas overflow-hidden ${
                 lightboxDevice === 'mobile'
                   ? 'w-full max-w-[330px] aspect-[9/19.5] max-h-[72vh]'
                   : 'w-full aspect-[16/10] max-h-[72vh]'
@@ -594,15 +594,15 @@ export function ProductSnapshot({
                   className="object-contain"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6">
-                  <span className="px-2 py-0.5 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-[11px] tracking-[0.06em] text-[#F2B84B]">
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6 editorial-grid-bg">
+                  <span className="font-mono text-[11px] tracking-[0.08em] text-warn uppercase">
                     {copy.productDetail.snapshotsIllustrationLabel}
                   </span>
-                  <p className="font-mono text-sm text-[#A7B3A9] text-center">
+                  <p className="font-mono text-sm text-ink-muted text-center">
                     [screenshot: {productName}{' '}
                     {lightboxDevice === 'mobile' ? 'mobile' : 'desktop'}]
                   </p>
-                  <p className="text-xs text-[#A7B3A9]/80 text-center">
+                  <p className="text-xs text-ink-subtle text-center">
                     {getCaption(lightboxItem)}
                   </p>
                 </div>

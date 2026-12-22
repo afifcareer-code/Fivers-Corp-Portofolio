@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CTASection } from '@/components/CTASection';
 import { Hero } from '@/components/Hero';
 import { MediaFrame } from '@/components/MediaFrame';
@@ -27,8 +27,8 @@ export function TechnologyPage() {
       />
 
       {/* Core Technology Areas */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-22 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <section className="border-b border-line bg-canvas py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
           <SectionHeader
             index={copy.technology.coreIndex}
             eyebrow={copy.technology.coreEyebrow}
@@ -49,7 +49,7 @@ export function TechnologyPage() {
       </section>
 
       {/* Fivers Digital Office */}
-      <section className="bg-[#0D120F] py-14 sm:py-22 lg:py-24">
+      <section className="border-b border-line bg-band py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
           <SectionHeader
             index={copy.technology.officeIndex}
@@ -58,46 +58,47 @@ export function TechnologyPage() {
             subtitle={copy.technology.officeSubtitle}
           />
 
-          <div className="rounded-md border border-[#F5F7F4]/12 bg-[#151C17] overflow-hidden">
+          <div className="surface-card rounded-lg overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
+              <div className="lg:col-span-6 p-7 sm:p-10 lg:p-14 flex flex-col justify-between gap-8">
+                <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[#C5F03C] tracking-[0.08em]">
+                    <span className="font-mono text-xs text-accent tracking-[0.12em] uppercase">
                       {copy.technology.officeTag}
                     </span>
-                    <StatusBadge status="IN DEVELOPMENT" />
+                    <StatusBadge status="LIVE" />
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                     {copy.technology.officeHeading}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+                  <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                     {copy.technology.officeP1}
                   </p>
 
-                  <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+                  <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                     {copy.technology.officeP2}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#F5F7F4]/10 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-[#A7B3A9]">
+                <div className="pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-xs font-mono text-ink-subtle">
                     {copy.technology.officeFooter}
                   </span>
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-5">
                     <Link
                       href="/products/fivers-digital-office"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#C5F03C] hover:underline underline-offset-4"
+                      className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
                     >
-                      {copy.common.viewProduct}
+                      <span>{copy.common.viewProduct.replace(/\s*→$/, '')}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </Link>
                     <a
                       href="https://office.fiverscorp.site/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F7F4] hover:text-[#C5F03C] hover:underline underline-offset-4"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent hover:underline underline-offset-4 transition-colors"
                     >
                       <span>{copy.technology.officeVisitLabel}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -106,12 +107,12 @@ export function TechnologyPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[380px]">
+              <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[400px] border-t lg:border-t-0 lg:border-l border-line">
                 <MediaFrame
                   src={FIVERS_IMAGES.digitalOffice}
                   alt="Ruang kerja arsitektur perangkat lunak Fivers Digital Office"
                   fallbackLabel="Fivers Digital Office"
-                  sizes="(max-width: 1024px) 100vw, 600px"
+                  sizes="(max-width: 1024px) 100vw, 620px"
                   className="w-full h-full"
                 />
               </div>

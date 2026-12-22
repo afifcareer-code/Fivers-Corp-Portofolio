@@ -28,7 +28,7 @@ export function MediaFrame({
   const [hasError, setHasError] = useState(false);
 
   return (
-    <div className={`relative overflow-hidden bg-[#151C17] ${className}`}>
+    <div className={`relative overflow-hidden bg-band ${className}`}>
       {!hasError ? (
         <Image
           src={src}
@@ -42,11 +42,11 @@ export function MediaFrame({
       ) : (
         <div
           aria-label={alt}
-          className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-br from-[#151C17] via-[#1B241E] to-[#0D120F]"
+          className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 bg-band"
         >
-          <FiversLogo iconOnly variant="dark" />
+          <FiversLogo iconOnly />
           {fallbackLabel && (
-            <span className="text-xs text-[#A7B3A9] text-center max-w-[20ch]">
+            <span className="text-xs text-ink-muted text-center max-w-[20ch]">
               {fallbackLabel}
             </span>
           )}

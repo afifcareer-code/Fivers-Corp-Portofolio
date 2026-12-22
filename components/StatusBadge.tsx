@@ -13,24 +13,18 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   const { language } = useLanguage();
   const label = TRANSLATIONS[language].statusLabels[status];
 
-  const styles: Record<
-    ProductStatus,
-    { border: string; text: string; square: string }
-  > = {
+  const styles: Record<ProductStatus, { text: string; marker: string }> = {
     LIVE: {
-      border: 'border-[#C5F03C]/35 bg-[#C5F03C]/8',
-      text: 'text-[#C5F03C]',
-      square: 'bg-[#C5F03C]',
+      text: 'text-accent',
+      marker: 'bg-accent',
     },
     'IN DEVELOPMENT': {
-      border: 'border-[#F2B84B]/35 bg-[#F2B84B]/8',
-      text: 'text-[#F2B84B]',
-      square: 'bg-[#F2B84B]',
+      text: 'text-warn',
+      marker: 'bg-warn',
     },
     EXPERIMENT: {
-      border: 'border-[#A7B3A9]/30 bg-[#F5F7F4]/4',
-      text: 'text-[#A7B3A9]',
-      square: 'bg-[#A7B3A9]',
+      text: 'text-ink-muted',
+      marker: 'bg-ink-subtle',
     },
   };
 
@@ -38,9 +32,9 @@ export function StatusBadge({ status }: StatusBadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-sm border font-mono text-[11px] font-medium tracking-[0.08em] whitespace-nowrap shrink-0 ${config.border} ${config.text}`}
+      className={`inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.06em] font-mono whitespace-nowrap shrink-0 ${config.text}`}
     >
-      <span className={`w-1.5 h-1.5 shrink-0 ${config.square}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-[1px] shrink-0 ${config.marker}`} aria-hidden="true" />
       <span>{label}</span>
     </span>
   );

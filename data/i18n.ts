@@ -403,7 +403,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       copyright: '© 2026 Fivers Corp. All rights reserved.',
       tags: 'Software · Applied AI · Digital Products · Brebes, Indonesia',
       disclaimer:
-        'Financial Risk Disclaimer: Experimental projects such as Forex Agent explore AI-assisted market research for internal study only. Financial markets carry significant risk of loss and nothing on this website constitutes financial or investment advice.',
+        'Financial Risk Disclaimer: Experimental projects such as Fivers FX Pilot explore AI-assisted market research for internal study only. Financial markets carry significant risk of loss and nothing on this website constitutes financial or investment advice.',
     },
     seo: {
       '/': {
@@ -424,7 +424,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       '/products': {
         title: 'Digital Products & Experiments — Fivers Corp',
         description:
-          'Browse live consumer products and internal experiments built at Fivers Corp, including Veluna, Financial Tracker, LinguaFlow, and Fivers Digital Office.',
+          'Browse live web products and experiments built at Fivers Corp, including Veluna, Financial Tracker, Fivers Office, Fivers Labs, FitMatch, and LinguaFlow.',
       },
       '/businesses': {
         title: 'Businesses in Brebes — Fivers Corp',
@@ -550,8 +550,8 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
         },
         {
           label: 'Released Products',
-          value: '2 Live Platforms',
-          note: 'Veluna & Financial Tracker publicly accessible online',
+          value: '8 Live Products',
+          note: 'Web apps deployed on SkyCloud and Vercel',
         },
         {
           label: 'Client & User Outcomes',
@@ -785,14 +785,14 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       filterLive: 'Live',
       filterDev: 'In Development',
       filterExp: 'Experiments',
-      countAll: '6 products & experiments',
+      countAll: '11 products & projects',
       countFiltered: 'items',
       liveHeading: 'Live',
-      liveSub: 'Public consumer web apps',
+      liveSub: 'Deployed web apps on SkyCloud & Vercel',
       devHeading: 'In Development',
-      devSub: 'Active internal & product builds',
+      devSub: 'Projects awaiting launch or server recovery',
       expHeading: 'Experiments',
-      expSub: 'Media & market research tests',
+      expSub: 'Analytics demos & internal market research tests',
       notInvestmentAdviceBadge: 'Not investment advice',
       forexShortDisclaimer:
         'Financial risk notice: experimental market research tool for internal study only; not investment advice.',
@@ -964,7 +964,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       copyright: '© 2026 Fivers Corp. Seluruh hak cipta dilindungi.',
       tags: 'Perangkat Lunak · AI Terapan · Produk Digital · Brebes',
       disclaimer:
-        'Penafian Risiko Finansial: Proyek eksperimen seperti Forex Agent meneliti rangkuman informasi pasar hanya untuk pembelajaran internal. Pasar keuangan memiliki risiko kerugian yang besar dan tidak ada informasi di situs ini yang merupakan saran keuangan maupun saran investasi.',
+        'Penafian Risiko Finansial: Proyek eksperimen seperti Fivers FX Pilot meneliti rangkuman informasi pasar hanya untuk pembelajaran internal. Pasar keuangan memiliki risiko kerugian yang besar dan tidak ada informasi di situs ini yang merupakan saran keuangan maupun saran investasi.',
     },
     seo: {
       '/': {
@@ -985,7 +985,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       '/products': {
         title: 'Produk Digital & Eksperimen — Fivers Corp',
         description:
-          'Jelajahi produk digital aktif dan eksperimen Fivers Corp seperti Veluna, Financial Tracker, LinguaFlow, dan Fivers Digital Office.',
+          'Jelajahi produk web aktif dan eksperimen Fivers Corp seperti Veluna, Financial Tracker, Fivers Office, Fivers Labs, FitMatch, dan LinguaFlow.',
       },
       '/businesses': {
         title: 'Bisnis di Brebes — Fivers Corp',
@@ -1111,8 +1111,8 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
         },
         {
           label: 'Produk Dirilis',
-          value: '2 Aplikasi Aktif',
-          note: 'Veluna dan Financial Tracker dapat diakses online',
+          value: '8 Aplikasi Aktif',
+          note: 'Aplikasi web aktif di SkyCloud dan Vercel',
         },
         {
           label: 'Hasil & Klien',
@@ -1346,14 +1346,14 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       filterLive: 'Aktif',
       filterDev: 'Pengembangan',
       filterExp: 'Eksperimen',
-      countAll: '6 produk & eksperimen',
+      countAll: '11 produk & proyek',
       countFiltered: 'item',
       liveHeading: 'Aktif (Live)',
-      liveSub: 'Aplikasi web yang sudah bisa digunakan',
+      liveSub: 'Aplikasi web aktif di SkyCloud & Vercel',
       devHeading: 'Dalam Pengembangan',
-      devSub: 'Produk & alat internal yang sedang dibangun',
+      devSub: 'Proyek menunggu peluncuran atau pemulihan server',
       expHeading: 'Eksperimen',
-      expSub: 'Uji coba media & riset pasar internal',
+      expSub: 'Dasbor data demo & riset pasar internal',
       notInvestmentAdviceBadge: 'Bukan saran investasi',
       forexShortDisclaimer:
         'Peringatan risiko finansial: alat riset pasar eksperimental hanya untuk studi internal; bukan saran investasi.',

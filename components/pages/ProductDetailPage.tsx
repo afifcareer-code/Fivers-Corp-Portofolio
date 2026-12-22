@@ -5,37 +5,23 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
-  BarChart3,
-  BookOpen,
-  Building2,
-  CalendarHeart,
   Cpu,
-  Film,
   Layers,
   ShieldCheck,
   SlidersHorizontal,
-  Wallet,
 } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTASection } from '@/components/CTASection';
 import { MediaFrame } from '@/components/MediaFrame';
-import { ProductCard } from '@/components/ProductCard';
+import { PRODUCT_ICON_MAP, ProductCard } from '@/components/ProductCard';
 import { ProductSnapshot } from '@/components/ProductSnapshot';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useLanguage } from '@/context/LanguageContext';
 import { FIVERS_IMAGES } from '@/data/fiversData';
 import { TRANSLATIONS } from '@/data/i18n';
-import { ProductIconKey, ProductItem, ProductSlug } from '@/types';
-
-const ICON_MAP: Record<ProductIconKey, React.ComponentType<{ className?: string }>> = {
-  veluna: CalendarHeart,
-  finance: Wallet,
-  office: Building2,
-  lingua: BookOpen,
-  clip: Film,
-  forex: BarChart3,
-};
+import { ProductItem, ProductSlug } from '@/types';
 
 const CAPABILITY_STEP_ICONS = [Layers, SlidersHorizontal, ShieldCheck];
 
@@ -57,20 +43,21 @@ export function ProductDetailPage({
     .map((id) => copy.products.items.find((item) => item.id === id))
     .filter((item): item is ProductItem => Boolean(item));
 
-  const Icon = ICON_MAP[product.icon];
+  const Icon = PRODUCT_ICON_MAP[product.icon];
   const isLive = product.status === 'LIVE';
   const showOfficeVisual = product.id === 'fivers-digital-office';
 
   return (
     <div>
       {/* 1. Product Hero & Breadcrumbs */}
-      <section className="relative border-b border-[#F5F7F4]/10 bg-[#0D120F] overflow-hidden">
+      <section className="relative border-b border-line bg-canvas overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 w-[480px] h-[480px] rounded-full bg-[#C5F03C]/[0.03] blur-3xl"
+          className="pointer-events-none absolute inset-0 editorial-grid-bg opacity-50 [mask-image:radial-gradient(ellipse_60%_55%_at_80%_20%,black,transparent)]"
         />
+        <div className="pointer-events-none absolute inset-0 hero-radial" aria-hidden="true" />
 
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
+        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
           <Breadcrumbs
             items={[
               { label: copy.nav.home, to: '/' },
@@ -79,14 +66,14 @@ export function ProductDetailPage({
             ]}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mt-2">
             <div className={`${showOfficeVisual ? 'lg:col-span-7' : 'lg:col-span-8'} space-y-6`}>
               <div className="flex flex-wrap items-center gap-3">
                 <div
-                  className={`w-11 h-11 rounded-sm border flex items-center justify-center shrink-0 ${
+                  className={`w-11 h-11 rounded-md flex items-center justify-center shrink-0 ${
                     isLive
-                      ? 'border-[#C5F03C]/35 bg-[#C5F03C]/10 text-[#C5F03C]'
-                      : 'border-[#F5F7F4]/15 bg-[#151C17] text-[#A7B3A9]'
+                      ? 'bg-accent-soft text-accent'
+                      : 'bg-band text-ink-muted'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -94,27 +81,34 @@ export function ProductDetailPage({
 
                 <StatusBadge status={product.status} />
 
-                <span className="font-mono text-xs tracking-[0.08em] text-[#A7B3A9]">
+                <span className="font-mono text-xs tracking-[0.08em] text-ink-subtle">
                   {product.category}
                 </span>
+
+                {product.hosting && (
+                  <span className="font-mono text-xs tracking-[0.06em] text-ink-subtle">
+                    · {product.hosting}
+                  </span>
+                )}
               </div>
 
               <div className="space-y-3">
-                <p className="text-sm font-medium text-[#C5F03C]">
+                <p className="text-sm font-medium text-accent">
                   {product.subtitle}
                 </p>
-                <h1 className="text-[clamp(2rem,4.4vw,3.5rem)] font-semibold text-[#F5F7F4] leading-[1.08] tracking-[-0.025em]">
+                <h1 className="text-[clamp(2.1rem,4.6vw,3.6rem)] font-semibold text-ink leading-[1.06] tracking-[-0.03em]">
                   {product.name}
                 </h1>
                 {product.disclaimer && (
-                  <p className="inline-flex items-center px-2.5 py-1 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/10 font-mono text-xs font-medium tracking-[0.04em] text-[#F2B84B]">
-                    {copy.products.notInvestmentAdviceBadge}
+                  <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.04em] text-warn border-b border-warn/50 pb-0.5">
+                    <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{copy.products.notInvestmentAdviceBadge}</span>
                   </p>
                 )}
-                <p className="text-base sm:text-xl text-[#F5F7F4]/90 leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-xl text-ink/90 leading-relaxed max-w-2xl">
                   {product.positioning}
                 </p>
-                <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-2xl">
                   {product.description}
                 </p>
               </div>
@@ -125,7 +119,7 @@ export function ProductDetailPage({
                     href={product.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-sm font-semibold hover:bg-[#d5f763] transition-colors whitespace-nowrap shrink-0"
+                    className="btn-primary inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-md text-sm font-semibold whitespace-nowrap shrink-0"
                   >
                     <span>{product.visitLabel || copy.common.visitProduct}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -134,18 +128,19 @@ export function ProductDetailPage({
 
                 <Link
                   href="/contact"
-                  className={`inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-sm text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    product.url
-                      ? 'border border-[#F5F7F4]/20 bg-[#151C17] text-[#F5F7F4] hover:border-[#C5F03C]/60 hover:text-[#C5F03C]'
-                      : 'bg-[#C5F03C] text-[#0D120F] hover:bg-[#d5f763]'
+                  className={`group inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-md text-sm font-semibold whitespace-nowrap shrink-0 ${
+                    product.url ? 'btn-secondary' : 'btn-primary'
                   }`}
                 >
-                  {copy.common.inquireAbout} {product.name} →
+                  <span>
+                    {copy.common.inquireAbout} {product.name}
+                  </span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
 
                 <Link
                   href="/products"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#A7B3A9] text-sm font-medium hover:text-[#F5F7F4] hover:border-[#F5F7F4]/30 transition-colors whitespace-nowrap shrink-0"
+                  className="btn-secondary inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md text-sm font-medium whitespace-nowrap shrink-0"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>{copy.common.backToProducts}</span>
@@ -155,7 +150,7 @@ export function ProductDetailPage({
 
             {showOfficeVisual ? (
               <div className="lg:col-span-5">
-                <div className="rounded-md border border-[#F5F7F4]/12 bg-[#151C17] overflow-hidden">
+                <div className="surface-card rounded-lg overflow-hidden">
                   <div className="aspect-[16/10] w-full">
                     <MediaFrame
                       src={FIVERS_IMAGES.digitalOffice}
@@ -166,42 +161,42 @@ export function ProductDetailPage({
                       className="w-full h-full"
                     />
                   </div>
-                  <div className="px-4 py-3 border-t border-[#F5F7F4]/10 flex items-center justify-between text-xs font-mono text-[#A7B3A9]">
+                  <div className="px-5 py-3 border-t border-line flex items-center justify-between text-xs font-mono text-ink-subtle">
                     <span>{product.focusArea}</span>
-                    <span className="text-[#C5F03C]">{product.status}</span>
+                    <span className="text-accent">{product.status}</span>
                   </div>
                 </div>
               </div>
             ) : (
               <div className="lg:col-span-4">
-                <div className="rounded-md border border-[#F5F7F4]/12 bg-[#151C17] p-6 space-y-5">
+                <div className="surface-card rounded-lg p-6 sm:p-7 space-y-5">
                   <div className="space-y-1">
-                    <p className="font-mono text-xs tracking-[0.08em] text-[#A7B3A9]">
+                    <p className="font-mono text-[11px] tracking-[0.1em] text-ink-subtle uppercase">
                       {copy.common.focusAreas}
                     </p>
-                    <p className="text-sm font-medium text-[#F5F7F4]">
+                    <p className="text-sm font-medium text-ink">
                       {product.focusArea}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#F5F7F4]/10 space-y-2.5">
-                    <p className="font-mono text-xs tracking-[0.08em] text-[#A7B3A9]">
+                  <div className="pt-4 border-t border-line space-y-1.5">
+                    <p className="font-mono text-[11px] tracking-[0.1em] text-ink-subtle uppercase">
                       {copy.productDetail.availabilityLabel}
                     </p>
-                    <p className="text-sm text-[#A7B3A9] leading-relaxed">
+                    <p className="text-sm text-ink-muted leading-relaxed">
                       {product.statusDetail.availability}
                     </p>
                   </div>
 
-                  <ul className="pt-4 border-t border-[#F5F7F4]/10 space-y-2">
+                  <ul className="pt-4 border-t border-line space-y-2.5">
                     {product.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F7F4]/90"
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-ink/90"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-1.5 w-1.5 h-1.5 bg-[#C5F03C] shrink-0"
+                          className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0"
                         />
                         <span>{highlight}</span>
                       </li>
@@ -214,7 +209,7 @@ export function ProductDetailPage({
         </div>
       </section>
 
-      {/* Product Snapshot Gallery */}
+      {/* Product Snapshot Gallery (bg-band) */}
       <ProductSnapshot
         productName={product.name}
         slug={product.slug}
@@ -224,51 +219,51 @@ export function ProductDetailPage({
         availableSrcs={availableSnapshotSrcs}
       />
 
-      {/* 2. Product Overview */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="space-y-2 max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
+      {/* 2. Product Overview — Open Hairline Grid (bg-canvas) */}
+      <section className="border-b border-line bg-canvas py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+          <div className="space-y-2.5 max-w-2xl">
+            <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
               {copy.productDetail.overviewEyebrow}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
               {copy.productDetail.overviewTitle}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            <div className="p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-2.5">
-              <h3 className="font-mono text-xs tracking-[0.08em] text-[#C5F03C]">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-line">
+            <div className="py-7 md:pr-10 md:border-r border-b border-line space-y-2.5">
+              <h3 className="font-mono text-xs tracking-[0.1em] text-accent uppercase">
                 {copy.productDetail.whatItIs}
               </h3>
-              <p className="text-sm sm:text-base text-[#F5F7F4]/90 leading-relaxed">
+              <p className="text-sm sm:text-base text-ink/90 leading-relaxed">
                 {product.overview.whatItIs}
               </p>
             </div>
 
-            <div className="p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-2.5">
-              <h3 className="font-mono text-xs tracking-[0.08em] text-[#C5F03C]">
+            <div className="py-7 md:pl-10 border-b border-line space-y-2.5">
+              <h3 className="font-mono text-xs tracking-[0.1em] text-accent uppercase">
                 {copy.productDetail.problemAddressed}
               </h3>
-              <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 {product.overview.problemAddressed}
               </p>
             </div>
 
-            <div className="p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-2.5">
-              <h3 className="font-mono text-xs tracking-[0.08em] text-[#C5F03C]">
+            <div className="py-7 md:pr-10 md:border-r border-b md:border-b-0 border-line space-y-2.5">
+              <h3 className="font-mono text-xs tracking-[0.1em] text-accent uppercase">
                 {copy.productDetail.intendedFor}
               </h3>
-              <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 {product.overview.intendedFor}
               </p>
             </div>
 
-            <div className="p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-2.5">
-              <h3 className="font-mono text-xs tracking-[0.08em] text-[#C5F03C]">
+            <div className="py-7 md:pl-10 space-y-2.5">
+              <h3 className="font-mono text-xs tracking-[0.1em] text-accent uppercase">
                 {copy.productDetail.whyItExists}
               </h3>
-              <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 {product.overview.whyItExists}
               </p>
             </div>
@@ -276,14 +271,14 @@ export function ProductDetailPage({
         </div>
       </section>
 
-      {/* 3. Core Capabilities & Features */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="space-y-2 max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
+      {/* 3. Core Capabilities & Features (bg-band) */}
+      <section className="border-b border-line bg-band py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+          <div className="space-y-2.5 max-w-2xl">
+            <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
               {copy.productDetail.capabilitiesEyebrow}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
               {copy.productDetail.capabilitiesTitle}
             </h2>
           </div>
@@ -295,20 +290,20 @@ export function ProductDetailPage({
               return (
                 <article
                   key={cap.title}
-                  className="animate-enter p-6 sm:p-7 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-3"
+                  className="animate-enter surface-card surface-card-accent rounded-lg p-7 sm:p-8 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-8 h-8 rounded-sm border border-[#C5F03C]/30 bg-[#C5F03C]/10 text-[#C5F03C] flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-md bg-accent-soft text-accent flex items-center justify-center shrink-0">
                       <CapIcon className="w-4 h-4" />
                     </span>
-                    <span className="font-mono text-xs text-[#C5F03C] tabular-nums">
+                    <span className="font-mono text-xs text-ink-subtle tabular-nums">
                       0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-[#F5F7F4] leading-snug">
+                  <h3 className="text-lg font-semibold text-ink tracking-tight leading-snug">
                     {cap.title}
                   </h3>
-                  <p className="text-sm text-[#A7B3A9] leading-relaxed">
+                  <p className="text-sm text-ink-muted leading-relaxed">
                     {cap.description}
                   </p>
                 </article>
@@ -318,39 +313,39 @@ export function ProductDetailPage({
         </div>
       </section>
 
-      {/* 4. Product Status, Availability & Technology Approach */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
+      {/* 4. Product Status, Availability & Technology Approach (bg-canvas) */}
+      <section className="border-b border-line bg-canvas py-16 sm:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           {/* Status & Availability */}
-          <div className="lg:col-span-6 p-6 sm:p-8 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-5">
+          <div className="lg:col-span-6 surface-card rounded-lg p-7 sm:p-9 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-xs tracking-[0.1em] text-[#C5F03C]">
+              <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 {copy.productDetail.statusEyebrow}
               </p>
               <StatusBadge status={product.status} />
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#F5F7F4] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold text-ink tracking-tight">
               {copy.productDetail.statusTitle}
             </h2>
 
-            <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {product.statusDetail.summary}
             </p>
 
-            <div className="pt-4 border-t border-[#F5F7F4]/10 space-y-1.5">
-              <p className="font-mono text-xs tracking-[0.06em] text-[#F5F7F4]">
+            <div className="pt-4 border-t border-line space-y-1.5">
+              <p className="font-mono text-[11px] tracking-[0.08em] text-ink uppercase">
                 {copy.productDetail.availabilityLabel}
               </p>
-              <p className="text-sm text-[#A7B3A9]">
+              <p className="text-sm text-ink-muted">
                 {product.statusDetail.availability}
               </p>
             </div>
 
             {product.disclaimer && (
-              <div className="p-4 rounded-sm border border-[#F2B84B]/35 bg-[#F2B84B]/8 flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-[#F2B84B] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-[#F5F7F4]/90 leading-relaxed">
+              <div className="pt-4 border-t border-warn/30 flex items-start gap-3">
+                <AlertTriangle className="w-5 h-5 text-warn shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm text-ink/90 leading-relaxed">
                   {product.disclaimer}
                 </p>
               </div>
@@ -358,64 +353,71 @@ export function ProductDetailPage({
           </div>
 
           {/* Technology / Product Approach */}
-          <div className="lg:col-span-6 p-6 sm:p-8 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-6 surface-card rounded-lg p-7 sm:p-9 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-3">
-                <p className="font-mono text-xs tracking-[0.1em] text-[#C5F03C]">
+                <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                   {copy.productDetail.techEyebrow}
                 </p>
-                <Cpu className="w-4 h-4 text-[#C5F03C]" />
+                <span className="w-8 h-8 rounded-md bg-accent-soft text-accent flex items-center justify-center">
+                  <Cpu className="w-4 h-4" />
+                </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#F5F7F4] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold text-ink tracking-tight">
                 {copy.productDetail.techTitle}
               </h2>
 
-              <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 {product.technologyApproach.summary}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[#F5F7F4]/10 flex flex-wrap items-center justify-between gap-3">
-              <span className="font-mono text-xs text-[#A7B3A9]">
+            <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+              <span className="font-mono text-xs text-ink-subtle">
                 {product.technologyApproach.relatedCapabilityLabel}
               </span>
               <Link
                 href="/technology"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#C5F03C] hover:underline underline-offset-4"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
               >
-                {copy.productDetail.exploreTechCta}
+                <span>{copy.productDetail.exploreTechCta.replace(/\s*→$/, '')}</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Product Context within Fivers Corp */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* 5. Product Context within Fivers Corp (bg-band) */}
+      <section className="border-b border-line bg-band py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
-            <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
+            <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
               {copy.productDetail.contextEyebrow}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
               {copy.productDetail.contextTitle}
             </h2>
-            <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {product.productContext}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-line">
             {copy.productDetail.contextFlow.map((step, idx) => (
               <div
                 key={step}
-                className="p-4 sm:p-5 rounded-md border border-[#F5F7F4]/10 bg-[#151C17] flex items-center justify-between gap-2"
+                className={`py-6 border-b border-line flex items-center justify-between gap-3 ${
+                  idx % 2 === 1 ? 'pl-5 border-l lg:border-l' : 'pr-5'
+                } ${idx >= 2 ? 'lg:pl-5 lg:border-l' : ''} ${
+                  idx === 1 ? 'lg:pr-5' : ''
+                }`}
               >
-                <span className="text-xs sm:text-sm font-medium text-[#F5F7F4]">
+                <span className="text-xs sm:text-sm font-medium text-ink">
                   {step}
                 </span>
-                <span className="font-mono text-xs text-[#C5F03C]">
+                <span className="font-mono text-xs text-accent shrink-0">
                   {idx < copy.productDetail.contextFlow.length - 1 ? '→' : '·'}
                 </span>
               </div>
@@ -424,24 +426,25 @@ export function ProductDetailPage({
         </div>
       </section>
 
-      {/* 6. Related Products */}
-      <section className="bg-[#0D120F] py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* 6. Related Products (bg-canvas) */}
+      <section className="border-b border-line bg-canvas py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="font-mono text-xs tracking-[0.12em] text-[#C5F03C]">
+              <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
                 {copy.productDetail.relatedEyebrow}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F7F4] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                 {copy.productDetail.relatedTitle}
               </h2>
             </div>
 
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#C5F03C] hover:underline underline-offset-4"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline underline-offset-4"
             >
-              {copy.home.productsViewAll}
+              <span>{copy.home.productsViewAll.replace(/\s*→$/, '')}</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
 

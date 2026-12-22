@@ -16,6 +16,7 @@ export function Navbar() {
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language];
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const openButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -27,12 +28,17 @@ export function Navbar() {
     { label: copy.nav.businesses, to: '/businesses' },
   ];
 
-  // Close drawer on route change
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Handle Escape key and body scroll locking while drawer is open
   useEffect(() => {
     if (!mobileOpen) {
       document.body.style.overflow = '';
@@ -65,21 +71,25 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#F5F7F4]/10 bg-[#0D120F]/92 backdrop-blur-md">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4 md:gap-6 lg:gap-8">
+      <header
+        className={`sticky top-0 z-40 nav-glass border-b transition-colors duration-200 ${
+          scrolled ? 'border-line-strong' : 'border-line'
+        }`}
+      >
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4 md:gap-8">
           {/* Zone 1: Clean single-element wordmark */}
           <Link
             href="/"
             aria-label="Fivers Corp Home"
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5F03C] rounded-sm shrink-0"
+            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm shrink-0"
           >
-            <FiversLogo variant="dark" />
+            <FiversLogo />
           </Link>
 
-          {/* Zone 2: Concise single-line desktop/tablet navigation links */}
+          {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-9"
+            className="hidden md:flex items-center gap-6 lg:gap-8"
           >
             {primaryNavLinks.map((item) => {
               const isActive =
@@ -91,19 +101,17 @@ export function Navbar() {
                   key={item.to}
                   href={item.to}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-2 text-[13px] lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5F03C] rounded-sm ${
-                    isActive
-                      ? 'text-[#F5F7F4]'
-                      : 'text-[#A7B3A9] hover:text-[#F5F7F4]'
+                  className={`group relative py-2 text-[13px] lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm ${
+                    isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 bottom-0 h-[1.5px] transition-transform duration-200 origin-left ${
                       isActive
-                        ? 'bg-[#C5F03C] scale-x-100'
-                        : 'bg-[#F5F7F4]/40 scale-x-0'
+                        ? 'bg-accent scale-x-100'
+                        : 'bg-ink/35 scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
                 </Link>
@@ -111,8 +119,8 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Zone 3: Language Switcher + Theme Toggle + Contact CTA (Desktop) / Hamburger (Mobile) */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Language + Theme + Primary Contact Action */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <div className="hidden md:flex items-center gap-2">
               <LanguageSwitcher />
               <ThemeToggle />
@@ -121,10 +129,10 @@ export function Navbar() {
             <Link
               href="/contact"
               aria-current={pathname === '/contact' ? 'page' : undefined}
-              className={`hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-2 lg:py-2.5 text-[13px] lg:text-sm font-semibold rounded-sm whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5F03C] ${
+              className={`hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-2 text-[13px] lg:text-sm font-semibold rounded-md whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                 pathname === '/contact'
-                  ? 'bg-[#C5F03C] text-[#0D120F]'
-                  : 'bg-[#F5F7F4] text-[#0D120F] hover:bg-[#C5F03C]'
+                  ? 'bg-accent text-accent-ink'
+                  : 'bg-ink text-canvas hover:bg-accent hover:text-accent-ink'
               }`}
             >
               {copy.nav.contact}
@@ -137,7 +145,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-slide-drawer"
               onClick={() => setMobileOpen(true)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#F5F7F4] hover:border-[#C5F03C]/50 transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-line bg-surface text-ink hover:border-line-strong transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -156,7 +164,7 @@ export function Navbar() {
       >
         <div
           onClick={handleCloseDrawer}
-          className="absolute inset-0 bg-[#0D120F]/75 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         />
 
         <aside
@@ -164,18 +172,18 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className={`absolute top-0 right-0 h-dvh w-[min(86vw,340px)] bg-[#0D120F] border-l border-[#F5F7F4]/12 shadow-2xl flex flex-col justify-between transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`absolute top-0 right-0 h-dvh w-[min(86vw,340px)] bg-canvas border-l border-line shadow-2xl flex flex-col justify-between transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="px-5 h-16 border-b border-[#F5F7F4]/10 flex items-center justify-between gap-4 shrink-0">
+          <div className="px-5 h-16 border-b border-line flex items-center justify-between gap-4 shrink-0">
             <Link
               href="/"
               onClick={handleCloseDrawer}
               aria-label="Fivers Corp Home"
-              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5F03C] rounded-sm"
+              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm"
             >
-              <FiversLogo variant="dark" />
+              <FiversLogo />
             </Link>
 
             <button
@@ -183,14 +191,14 @@ export function Navbar() {
               type="button"
               onClick={handleCloseDrawer}
               aria-label={copy.nav.closeMenu}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-sm border border-[#F5F7F4]/15 bg-[#151C17] text-[#F5F7F4] hover:border-[#C5F03C]/50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-line bg-surface text-ink hover:border-line-strong transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto px-5 py-6 space-y-6">
-            <nav aria-label="Mobile links" className="space-y-1.5">
+            <nav aria-label="Mobile links" className="divide-y divide-line">
               {primaryNavLinks.map((item) => {
                 const isActive =
                   item.to === '/'
@@ -202,23 +210,21 @@ export function Navbar() {
                     href={item.to}
                     onClick={handleCloseDrawer}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center justify-between min-h-[48px] px-4 py-3 rounded-sm text-base font-medium transition-colors ${
-                      isActive
-                        ? 'bg-[#151C17] text-[#C5F03C] border border-[#C5F03C]/25'
-                        : 'text-[#F5F7F4] hover:bg-[#151C17]'
+                    className={`flex items-center justify-between min-h-[52px] px-1 text-base font-medium transition-colors ${
+                      isActive ? 'text-accent' : 'text-ink hover:text-accent'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 bg-[#C5F03C]" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 rounded-[1px] bg-accent" aria-hidden="true" />
                     )}
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="pt-5 border-t border-[#F5F7F4]/10 flex items-center justify-between gap-4">
-              <span className="text-xs font-mono tracking-[0.08em] text-[#A7B3A9]">
+            <div className="pt-5 border-t border-line flex items-center justify-between gap-4">
+              <span className="text-xs font-mono tracking-[0.06em] text-ink-muted">
                 {copy.nav.languageLabel}
               </span>
               <div className="flex items-center gap-2">
@@ -228,11 +234,11 @@ export function Navbar() {
             </div>
           </div>
 
-          <div className="p-5 border-t border-[#F5F7F4]/10 shrink-0">
+          <div className="p-5 border-t border-line shrink-0">
             <Link
               href="/contact"
               onClick={handleCloseDrawer}
-              className="flex items-center justify-center min-h-[48px] w-full px-5 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-base font-semibold hover:bg-[#d5f861] transition-colors"
+              className="btn-primary flex items-center justify-center min-h-[48px] w-full px-5 py-3 rounded-md text-base font-semibold"
             >
               {copy.nav.contact}
             </Link>

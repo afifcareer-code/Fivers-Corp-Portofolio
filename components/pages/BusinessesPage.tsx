@@ -20,11 +20,11 @@ export function BusinessesPage() {
         compact
       />
 
-      {/* Context Statement */}
-      <section className="border-b border-[#F5F7F4]/10 bg-[#0D120F] py-10 sm:py-14">
+      {/* Context Statement — Clean Accent Hairline */}
+      <section className="border-b border-line bg-canvas py-12 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="p-5 sm:p-8 rounded-md border border-[#F2B84B]/25 bg-[#151C17]">
-            <p className="text-sm sm:text-lg text-[#F5F7F4] leading-relaxed max-w-4xl">
+          <div className="border-l-2 border-warn pl-5 sm:pl-7 py-1 max-w-4xl">
+            <p className="text-base sm:text-xl text-ink font-medium leading-relaxed">
               {copy.businesses.contextCallout}
             </p>
           </div>
@@ -32,7 +32,7 @@ export function BusinessesPage() {
       </section>
 
       {/* Agriculture & Layer Poultry Index */}
-      <section className="bg-[#0D120F] py-14 sm:py-22 lg:py-24">
+      <section className="border-b border-line bg-band py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {copy.businesses.items.map((business) => (

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { AppRoute } from '@/types';
 
 interface HeroAction {
@@ -29,60 +30,64 @@ export function Hero({
 }: HeroProps) {
   return (
     <section
-      className={`relative border-b border-[#F5F7F4]/10 bg-[#0D120F] overflow-hidden ${
-        compact ? 'py-12 sm:py-18 lg:py-22' : 'py-14 sm:py-22 lg:py-28'
+      className={`relative border-b border-line bg-canvas hero-radial overflow-hidden ${
+        compact ? 'py-14 sm:py-20 lg:py-24' : 'py-16 sm:py-24 lg:py-28'
       }`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-[#C5F03C]/[0.035] blur-3xl"
+        className="pointer-events-none absolute inset-0 editorial-grid-bg opacity-55 [mask-image:radial-gradient(ellipse_70%_70%_at_75%_25%,black_10%,transparent_75%)]"
       />
 
       <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div
           className={
             aside
-              ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center'
+              ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center'
               : 'max-w-3xl'
           }
         >
-          <div className={aside ? 'lg:col-span-7 space-y-5 sm:space-y-6' : 'space-y-5 sm:space-y-6'}>
+          <div
+            className={`${aside ? 'lg:col-span-7' : ''} space-y-5 sm:space-y-6 animate-enter`}
+          >
             {eyebrow && (
-              <p className="font-mono text-xs tracking-[0.14em] text-[#C5F03C]">
+              <p className="font-mono text-xs tracking-[0.12em] text-accent">
                 {eyebrow}
               </p>
             )}
 
             <div className="space-y-2">
-              <h1 className="text-[clamp(1.95rem,4.4vw,3.75rem)] font-semibold text-[#F5F7F4] leading-[1.08] tracking-[-0.025em] text-balance">
+              <h1 className="text-[clamp(2.15rem,4.6vw,3.9rem)] font-semibold text-ink leading-[1.06] tracking-[-0.03em] text-balance">
                 {title}
               </h1>
               {secondaryTitle && (
-                <p className="text-[clamp(1.5rem,3.4vw,2.75rem)] font-semibold text-[#A7B3A9] leading-[1.12] tracking-[-0.02em] text-balance">
+                <p className="text-[clamp(1.5rem,3.4vw,2.75rem)] font-semibold text-ink-muted leading-[1.12] tracking-[-0.025em] text-balance">
                   {secondaryTitle}
                 </p>
               )}
             </div>
 
-            <p className="text-base sm:text-lg text-[#A7B3A9] leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
               {subtitle}
             </p>
 
             {actions && actions.length > 0 && (
-              <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 {actions.map((action) => {
                   const isPrimary = action.variant !== 'secondary';
+                  const cleanLabel = action.label.replace(/\s*→$/, '');
                   return (
                     <Link
                       key={action.label}
                       href={action.to}
-                      className={`inline-flex items-center justify-center min-h-[44px] px-6 py-3 text-sm font-semibold rounded-sm whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C] ${
-                        isPrimary
-                          ? 'bg-[#C5F03C] text-[#0D120F] hover:bg-[#d4f760]'
-                          : 'border border-[#F5F7F4]/20 bg-[#151C17] text-[#F5F7F4] hover:border-[#C5F03C]/60 hover:text-[#C5F03C]'
+                      className={`group inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 text-sm font-semibold rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                        isPrimary ? 'btn-primary' : 'btn-secondary'
                       }`}
                     >
-                      {action.label}
+                      <span>{cleanLabel}</span>
+                      {action.label.includes('→') && (
+                        <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                      )}
                     </Link>
                   );
                 })}
@@ -90,7 +95,7 @@ export function Hero({
             )}
           </div>
 
-          {aside && <div className="lg:col-span-5">{aside}</div>}
+          {aside && <div className="lg:col-span-5 animate-enter animate-enter-delay-1">{aside}</div>}
         </div>
       </div>
     </section>

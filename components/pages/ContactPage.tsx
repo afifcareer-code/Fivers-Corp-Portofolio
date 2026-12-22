@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 import { useLanguage } from '@/context/LanguageContext';
 import { TRANSLATIONS } from '@/data/i18n';
@@ -84,9 +84,7 @@ export function ContactPage() {
         | null;
 
       if (!response.ok || !payload?.ok) {
-        setSubmitError(
-          payload?.error || copy.contact.submitErrorFallback
-        );
+        setSubmitError(payload?.error || copy.contact.submitErrorFallback);
         return;
       }
 
@@ -109,6 +107,9 @@ export function ContactPage() {
     }
   };
 
+  const inputBase =
+    'w-full min-h-[46px] px-4 py-2.5 rounded-md border border-line-strong bg-canvas text-sm text-ink placeholder:text-ink-subtle/75 transition-colors focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15';
+
   return (
     <div>
       <Hero
@@ -118,80 +119,82 @@ export function ContactPage() {
         compact
       />
 
-      <section className="bg-[#0D120F] py-14 sm:py-22 lg:py-24">
+      <section className="border-b border-line bg-canvas py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <div className="lg:col-span-5 space-y-6 sm:space-y-8">
-              <div className="space-y-3 sm:space-y-4">
-                <h2 className="text-2xl font-semibold text-[#F5F7F4] tracking-tight">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left Info Ledger (open hairline separation, zero extra boxes) */}
+            <div className="lg:col-span-5 space-y-8">
+              <div className="space-y-3">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                   {copy.contact.leftHeading}
                 </h2>
-                <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                   {copy.contact.leftDesc}
                 </p>
               </div>
 
-              <div className="p-5 sm:p-6 rounded-md border border-[#F5F7F4]/10 bg-[#151C17] space-y-5">
-                <div className="space-y-1">
-                  <p className="text-xs font-mono text-[#A7B3A9] tracking-[0.06em]">
+              <dl className="border-t border-line divide-y divide-line">
+                <div className="py-5 space-y-1">
+                  <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">
                     {copy.contact.companyLabel}
-                  </p>
-                  <p className="text-base font-medium text-[#F5F7F4]">
+                  </dt>
+                  <dd className="text-base font-medium text-ink">
                     Fivers Corp
-                  </p>
+                  </dd>
                 </div>
 
-                <div className="space-y-1 pt-4 border-t border-[#F5F7F4]/10">
-                  <p className="text-xs font-mono text-[#A7B3A9] tracking-[0.06em]">
+                <div className="py-5 space-y-1">
+                  <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">
                     {copy.contact.locationLabel}
-                  </p>
-                  <p className="text-base text-[#F5F7F4]">
+                  </dt>
+                  <dd className="text-base text-ink">
                     {copy.contact.locationValue}
-                  </p>
+                  </dd>
                 </div>
 
                 {/* PLACEHOLDER: isi email resmi atau nomor WhatsApp perusahaan */}
-                <div className="space-y-1 pt-4 border-t border-[#F5F7F4]/10">
-                  <p className="text-xs font-mono text-[#A7B3A9] tracking-[0.06em]">
+                <div className="py-5 space-y-1">
+                  <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">
                     {copy.contact.directContactLabel}
-                  </p>
-                  <p className="text-sm text-[#F2B84B] font-mono">
+                  </dt>
+                  <dd className="text-sm text-warn font-mono">
                     {copy.contact.directContactValue}
-                  </p>
+                  </dd>
                 </div>
 
-                <div className="space-y-1 pt-4 border-t border-[#F5F7F4]/10">
-                  <p className="text-xs font-mono text-[#A7B3A9] tracking-[0.06em]">
+                <div className="py-5 space-y-1">
+                  <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">
                     {copy.contact.focusLabel}
-                  </p>
-                  <p className="text-sm text-[#A7B3A9]">
+                  </dt>
+                  <dd className="text-sm text-ink-muted leading-relaxed">
                     {copy.contact.focusValue}
-                  </p>
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
+            {/* Right Form Card */}
             <div className="lg:col-span-7">
               {submittedData ? (
                 <div
                   role="status"
-                  className="p-6 sm:p-10 rounded-md border border-[#C5F03C]/35 bg-[#151C17] space-y-6"
+                  className="surface-card rounded-lg p-7 sm:p-11 space-y-6 border-accent/35"
                 >
-                  <div className="w-11 h-11 rounded-sm bg-[#C5F03C]/12 border border-[#C5F03C]/35 text-[#C5F03C] flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5" />
+                  <div className="w-12 h-12 rounded-md bg-accent-soft text-accent flex items-center justify-center">
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-semibold text-[#F5F7F4]">
+                  <div className="space-y-2.5">
+                    <h3 className="text-2xl font-semibold text-ink tracking-tight">
                       {copy.contact.successTitle}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#A7B3A9] leading-relaxed">
+                    <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                       {copy.contact.successBodyPrefix}{' '}
-                      <span className="text-[#F5F7F4] font-medium">
+                      <span className="text-ink font-medium">
                         {submittedData.name}
                       </span>
                       . {copy.contact.successBodyMiddle}{' '}
-                      <span className="text-[#F5F7F4] font-medium">
+                      <span className="text-ink font-medium">
                         &ldquo;{submittedData.subject}&rdquo;
                       </span>{' '}
                       {copy.contact.successBodySuffix}
@@ -202,7 +205,7 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={() => setSubmittedData(null)}
-                      className="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-sm border border-[#F5F7F4]/20 bg-[#0D120F] text-sm font-medium text-[#F5F7F4] hover:border-[#C5F03C]/50 hover:text-[#C5F03C] transition-colors cursor-pointer"
+                      className="btn-secondary inline-flex items-center justify-center min-h-[46px] w-full sm:w-auto px-6 py-2.5 rounded-md text-sm font-medium cursor-pointer"
                     >
                       {copy.contact.sendAnother}
                     </button>
@@ -212,19 +215,19 @@ export function ContactPage() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="p-5 sm:p-8 lg:p-10 rounded-md border border-[#F5F7F4]/12 bg-[#151C17] space-y-6"
+                  className="surface-card rounded-lg p-6 sm:p-9 lg:p-11 space-y-6"
                 >
                   {submitError && (
                     <div
                       role="alert"
-                      className="p-4 rounded-sm border border-[#F2B84B]/40 bg-[#F2B84B]/10 flex items-start gap-3"
+                      className="p-4 rounded-md border border-warn/35 bg-warn-soft flex items-start gap-3"
                     >
-                      <AlertCircle className="w-5 h-5 text-[#F2B84B] shrink-0 mt-0.5" />
+                      <AlertCircle className="w-5 h-5 text-warn shrink-0 mt-0.5" />
                       <div className="space-y-0.5">
-                        <p className="text-sm font-semibold text-[#F5F7F4]">
+                        <p className="text-sm font-semibold text-ink">
                           {copy.contact.submitErrorTitle}
                         </p>
-                        <p className="text-xs sm:text-sm text-[#A7B3A9]">
+                        <p className="text-xs sm:text-sm text-ink-muted">
                           {submitError}
                         </p>
                       </div>
@@ -235,10 +238,10 @@ export function ContactPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-name"
-                        className="block text-sm font-medium text-[#F5F7F4]"
+                        className="block text-sm font-medium text-ink"
                       >
                         {copy.contact.nameLabel}{' '}
-                        <span className="text-[#C5F03C]">*</span>
+                        <span className="text-accent">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -247,20 +250,20 @@ export function ContactPage() {
                         onChange={(e) => handleChange('name', e.target.value)}
                         placeholder={copy.contact.namePlaceholder}
                         aria-invalid={Boolean(errors.name)}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-sm border border-[#F5F7F4]/15 bg-[#0D120F] text-sm text-[#F5F7F4] placeholder:text-[#A7B3A9]/55 focus:outline-none focus:border-[#C5F03C]"
+                        className={inputBase}
                       />
                       {errors.name && (
-                        <p className="text-xs text-[#F2B84B]">{errors.name}</p>
+                        <p className="text-xs text-warn">{errors.name}</p>
                       )}
                     </div>
 
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-email"
-                        className="block text-sm font-medium text-[#F5F7F4]"
+                        className="block text-sm font-medium text-ink"
                       >
                         {copy.contact.emailLabel}{' '}
-                        <span className="text-[#C5F03C]">*</span>
+                        <span className="text-accent">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -269,10 +272,10 @@ export function ContactPage() {
                         onChange={(e) => handleChange('email', e.target.value)}
                         placeholder={copy.contact.emailPlaceholder}
                         aria-invalid={Boolean(errors.email)}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-sm border border-[#F5F7F4]/15 bg-[#0D120F] text-sm text-[#F5F7F4] placeholder:text-[#A7B3A9]/55 focus:outline-none focus:border-[#C5F03C]"
+                        className={inputBase}
                       />
                       {errors.email && (
-                        <p className="text-xs text-[#F2B84B]">{errors.email}</p>
+                        <p className="text-xs text-warn">{errors.email}</p>
                       )}
                     </div>
                   </div>
@@ -281,7 +284,7 @@ export function ContactPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-organization"
-                        className="block text-sm font-medium text-[#F5F7F4]"
+                        className="block text-sm font-medium text-ink"
                       >
                         {copy.contact.orgLabel}
                       </label>
@@ -293,17 +296,17 @@ export function ContactPage() {
                           handleChange('organization', e.target.value)
                         }
                         placeholder={copy.contact.orgPlaceholder}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-sm border border-[#F5F7F4]/15 bg-[#0D120F] text-sm text-[#F5F7F4] placeholder:text-[#A7B3A9]/55 focus:outline-none focus:border-[#C5F03C]"
+                        className={inputBase}
                       />
                     </div>
 
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-subject"
-                        className="block text-sm font-medium text-[#F5F7F4]"
+                        className="block text-sm font-medium text-ink"
                       >
                         {copy.contact.subjectLabel}{' '}
-                        <span className="text-[#C5F03C]">*</span>
+                        <span className="text-accent">*</span>
                       </label>
                       <input
                         id="contact-subject"
@@ -312,22 +315,33 @@ export function ContactPage() {
                         onChange={(e) => handleChange('subject', e.target.value)}
                         placeholder={copy.contact.subjectPlaceholder}
                         aria-invalid={Boolean(errors.subject)}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-sm border border-[#F5F7F4]/15 bg-[#0D120F] text-sm text-[#F5F7F4] placeholder:text-[#A7B3A9]/55 focus:outline-none focus:border-[#C5F03C]"
+                        className={inputBase}
                       />
                       {errors.subject && (
-                        <p className="text-xs text-[#F2B84B]">{errors.subject}</p>
+                        <p className="text-xs text-warn">{errors.subject}</p>
                       )}
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label
-                      htmlFor="contact-message"
-                      className="block text-sm font-medium text-[#F5F7F4]"
-                    >
-                      {copy.contact.messageLabel}{' '}
-                      <span className="text-[#C5F03C]">*</span>
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-sm font-medium text-ink"
+                      >
+                        {copy.contact.messageLabel}{' '}
+                        <span className="text-accent">*</span>
+                      </label>
+                      <span
+                        className={`font-mono text-[11px] tabular-nums ${
+                          form.message.trim().length >= 10
+                            ? 'text-accent'
+                            : 'text-ink-subtle'
+                        }`}
+                      >
+                        {form.message.trim().length}/10+
+                      </span>
+                    </div>
                     <textarea
                       id="contact-message"
                       rows={5}
@@ -335,27 +349,35 @@ export function ContactPage() {
                       onChange={(e) => handleChange('message', e.target.value)}
                       placeholder={copy.contact.messagePlaceholder}
                       aria-invalid={Boolean(errors.message)}
-                      className="w-full px-4 py-3 rounded-sm border border-[#F5F7F4]/15 bg-[#0D120F] text-sm text-[#F5F7F4] placeholder:text-[#A7B3A9]/55 focus:outline-none focus:border-[#C5F03C] resize-y"
+                      className={`${inputBase} py-3 resize-y`}
                     />
                     {errors.message && (
-                      <p className="text-xs text-[#F2B84B]">{errors.message}</p>
+                      <p className="text-xs text-warn">{errors.message}</p>
                     )}
                   </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <p className="text-xs text-[#A7B3A9]">
+                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-line">
+                    <p className="text-xs text-ink-subtle pt-2">
                       {copy.contact.requiredHintPrefix}{' '}
-                      <span className="text-[#C5F03C]">*</span>{' '}
+                      <span className="text-accent">*</span>{' '}
                       {copy.contact.requiredHintSuffix}
                     </p>
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center min-h-[46px] w-full sm:w-auto px-7 py-3 rounded-sm bg-[#C5F03C] text-[#0D120F] text-sm font-semibold hover:bg-[#d5f863] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C]"
+                      className="group btn-primary inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto mt-2 px-7 py-3 rounded-md text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      {isSubmitting
-                        ? copy.contact.sendingLabel
-                        : copy.contact.submitLabel}
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>{copy.contact.sendingLabel}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{copy.contact.submitLabel}</span>
+                          <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>

@@ -46,7 +46,7 @@ export function BackToTop() {
       title={copy.common.backToTop}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#F5F7F4]/20 bg-[#151C17] text-[#F5F7F4] shadow-lg hover:border-[#C5F03C]/60 hover:text-[#C5F03C] transition-all duration-200 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F03C] ${
+      className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex items-center justify-center w-11 h-11 rounded-md border border-line-strong bg-surface text-ink shadow-lg hover:border-accent hover:text-accent hover:-translate-y-0.5 transition-all duration-200 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-2 pointer-events-none'

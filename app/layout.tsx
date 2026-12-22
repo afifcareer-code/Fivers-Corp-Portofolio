@@ -92,7 +92,7 @@ export default async function RootLayout({
       className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#0D120F] text-[#F5F7F4] antialiased selection:bg-[#C5F03C] selection:text-[#0D120F]">
+      <body className="min-h-screen flex flex-col bg-canvas text-ink antialiased selection:bg-accent selection:text-accent-ink">
         <Providers initialLanguage={initialLanguage}>
           <ClientMetaSync />
           <Navbar />

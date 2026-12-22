@@ -4,7 +4,12 @@ export type ProductSlug =
   | 'fivers-digital-office'
   | 'linguaflow'
   | 'fiveclip'
-  | 'forex-agent';
+  | 'forex-agent'
+  | 'fivers-labs'
+  | 'fitmatch'
+  | 'fivers-social-intelligence'
+  | 'fivers-corp-portfolio'
+  | 'afif-firmansyah-portfolio';
 
 export type BusinessSlug = 'agriculture' | 'layer-poultry';
 
@@ -29,7 +34,12 @@ export type ProductIconKey =
   | 'office'
   | 'lingua'
   | 'clip'
-  | 'forex';
+  | 'forex'
+  | 'labs'
+  | 'fitmatch'
+  | 'social'
+  | 'corp'
+  | 'portfolio';
 
 export type CapabilityIconKey =
   | 'engineering'
@@ -92,6 +102,7 @@ export interface ProductItem {
   disclaimer?: string;
   url?: string;
   visitLabel?: string;
+  hosting?: string;
 }
 
 export interface Capability {
