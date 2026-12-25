@@ -665,7 +665,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary: 'Fivers Labs is live on Vercel with Boomyard ready to play.',
-        availability: 'Live at fivers-labs.vercel.app (Vercel).',
+        availability: 'Live at labs.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -680,7 +680,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Play Boomyard on Fivers Labs, a live interactive web game deployment hosted on Vercel.',
       },
-      url: 'https://fivers-labs.vercel.app',
+      url: 'https://labs.fiverscorp.site',
       visitLabel: 'Open Fivers Game Lab',
       snapshots: PRODUCT_SNAPSHOTS['fivers-labs'],
     },
@@ -733,7 +733,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary: 'Fivers FitMatch is live on Vercel as a men’s color-matching studio.',
-        availability: 'Live at fitmatch-mu.vercel.app (Vercel).',
+        availability: 'Live at fitmatch.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -748,7 +748,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers FitMatch is a live men’s clothing color-matching studio hosted on Vercel.',
       },
-      url: 'https://fitmatch-mu.vercel.app',
+      url: 'https://fitmatch.fiverscorp.site',
       visitLabel: 'Open FitMatch',
       snapshots: PRODUCT_SNAPSHOTS.fitmatch,
     },
@@ -802,7 +802,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       statusDetail: {
         summary:
           'LinguaFlow is live on Vercel with login, sign-up, and guest mode ready to access.',
-        availability: 'Live at language-learning-platform-pied.vercel.app (Vercel).',
+        availability: 'Live at learn.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -817,7 +817,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'LinguaFlow is a live language learning web app on Vercel featuring login, registration, and guest mode.',
       },
-      url: 'https://language-learning-platform-pied.vercel.app',
+      url: 'https://learn.fiverscorp.site',
       visitLabel: 'Open LinguaFlow',
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
@@ -938,7 +938,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary: 'Fivers Corp Portfolio is live on Vercel.',
-        availability: 'Live at fivers-corp-portofolio.vercel.app (Vercel).',
+        availability: 'Live at www.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -953,7 +953,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers Corp Portfolio is a live company profile site on Vercel displaying the Fivers product catalog.',
       },
-      url: 'https://fivers-corp-portofolio.vercel.app',
+      url: 'https://www.fiverscorp.site',
       visitLabel: 'Open Fivers Corp Portfolio',
       snapshots: PRODUCT_SNAPSHOTS['fivers-corp-portfolio'],
     },
@@ -1075,7 +1075,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       statusDetail: {
         summary:
           'Accessible online on Vercel as an experimental dashboard running on demo data.',
-        availability: 'Live demo at fiverssocialintelligence.vercel.app (Vercel · demo data).',
+        availability: 'Live demo at social.fiverscorp.site (Vercel · demo data).',
       },
       technologyApproach: {
         summary:
@@ -1090,7 +1090,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers Social Intelligence is an experimental analytics dashboard on Vercel currently labeled with demo data.',
       },
-      url: 'https://fiverssocialintelligence.vercel.app',
+      url: 'https://social.fiverscorp.site',
       visitLabel: 'Open Dashboard Demo',
       snapshots: PRODUCT_SNAPSHOTS['fivers-social-intelligence'],
     },
@@ -1425,7 +1425,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary: 'Fivers Labs aktif di Vercel dengan game Boomyard siap dimainkan.',
-        availability: 'Aktif di fivers-labs.vercel.app (Vercel).',
+        availability: 'Aktif di labs.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -1440,7 +1440,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Mainkan game Boomyard di Fivers Labs, proyek game web interaktif Fivers Corp yang aktif di Vercel.',
       },
-      url: 'https://fivers-labs.vercel.app',
+      url: 'https://labs.fiverscorp.site',
       visitLabel: 'Open Fivers Game Lab',
       snapshots: PRODUCT_SNAPSHOTS['fivers-labs'],
     },
@@ -1493,7 +1493,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary: 'Fivers FitMatch aktif di Vercel sebagai studio padu padan warna pakaian pria.',
-        availability: 'Aktif di fitmatch-mu.vercel.app (Vercel).',
+        availability: 'Aktif di fitmatch.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -1508,7 +1508,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers FitMatch adalah studio web padu padan warna pakaian pria yang aktif di Vercel.',
       },
-      url: 'https://fitmatch-mu.vercel.app',
+      url: 'https://fitmatch.fiverscorp.site',
       visitLabel: 'Buka FitMatch',
       snapshots: PRODUCT_SNAPSHOTS.fitmatch,
     },
@@ -1562,7 +1562,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       statusDetail: {
         summary:
           'LinguaFlow sudah aktif di Vercel lengkap dengan halaman login, daftar, dan mode tamu.',
-        availability: 'Aktif di language-learning-platform-pied.vercel.app (Vercel).',
+        availability: 'Aktif di learn.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -1577,7 +1577,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'LinguaFlow adalah aplikasi pembelajaran bahasa aktif di Vercel dengan login, daftar, dan mode tamu.',
       },
-      url: 'https://language-learning-platform-pied.vercel.app',
+      url: 'https://learn.fiverscorp.site',
       visitLabel: 'Buka LinguaFlow',
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
@@ -1698,7 +1698,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary: 'Fivers Corp Portfolio aktif di Vercel.',
-        availability: 'Aktif di fivers-corp-portofolio.vercel.app (Vercel).',
+        availability: 'Aktif di www.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
         summary:
@@ -1713,7 +1713,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers Corp Portfolio adalah situs profil perusahaan aktif di Vercel dengan daftar produk Fivers Corp.',
       },
-      url: 'https://fivers-corp-portofolio.vercel.app',
+      url: 'https://www.fiverscorp.site',
       visitLabel: 'Buka Fivers Corp Portfolio',
       snapshots: PRODUCT_SNAPSHOTS['fivers-corp-portfolio'],
     },
@@ -1835,7 +1835,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       statusDetail: {
         summary:
           'Sudah dapat dibuka di Vercel sebagai dasbor eksperimen yang masih berlabel data demo.',
-        availability: 'Aktif di fiverssocialintelligence.vercel.app (Vercel · data demo).',
+        availability: 'Aktif di social.fiverscorp.site (Vercel · data demo).',
       },
       technologyApproach: {
         summary:
@@ -1850,7 +1850,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         description:
           'Fivers Social Intelligence adalah dasbor analitik eksperimen di Vercel yang masih berlabel data demo.',
       },
-      url: 'https://fiverssocialintelligence.vercel.app',
+      url: 'https://social.fiverscorp.site',
       visitLabel: 'Buka Dasbor Demo',
       snapshots: PRODUCT_SNAPSHOTS['fivers-social-intelligence'],
     },
