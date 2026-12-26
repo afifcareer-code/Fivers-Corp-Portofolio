@@ -594,8 +594,8 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       id: 'linguaflow',
       slug: 'linguaflow',
       route: '/products/linguaflow',
-      name: 'LinguaFlow',
-      subtitle: 'Language Learning Platform',
+      name: 'Language Learning Platform',
+      subtitle: 'Web app for language learning',
       positioning:
         'A language learning web platform featuring login, registration, and instant guest mode.',
       description:
@@ -612,7 +612,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       overview: {
         whatItIs:
-          'LinguaFlow is a live language learning web platform hosted on Vercel with login, registration, and guest mode access.',
+          'Language Learning Platform is a live web platform hosted on Vercel with login, registration, and guest mode access.',
         problemAddressed:
           'Many learning apps force account creation immediately and rely on noisy gamification instead of focused practice.',
         intendedFor:
@@ -639,7 +639,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'LinguaFlow is live on Vercel with login, sign-up, and guest mode ready to access.',
+          'Language Learning Platform is live on Vercel with login, sign-up, and guest mode ready to access.',
         availability: 'Live at learn.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
@@ -648,15 +648,15 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         relatedCapabilityLabel: 'Software & Applied AI',
       },
       productContext:
-        'LinguaFlow extends Fivers Corp’s product work into language education and everyday study habits.',
+        'Language Learning Platform extends Fivers Corp’s product work into language education and everyday study habits.',
       relatedIds: ['veluna', 'fivers-labs', 'fitmatch'],
       seo: {
-        title: 'LinguaFlow — Language Learning Web App | Fivers Corp',
+        title: 'Language Learning Platform — Web App | Fivers Corp',
         description:
-          'LinguaFlow is a live language learning web app on Vercel featuring login, registration, and guest mode.',
+          'Language Learning Platform is a live web app on Vercel featuring login, registration, and guest mode.',
       },
       url: 'https://learn.fiverscorp.site',
-      visitLabel: 'Open LinguaFlow',
+      visitLabel: 'Open Language Learning Platform',
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
     {
@@ -1354,7 +1354,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       id: 'linguaflow',
       slug: 'linguaflow',
       route: '/products/linguaflow',
-      name: 'LinguaFlow',
+      name: 'Language Learning Platform',
       subtitle: 'Aplikasi Pembelajaran Bahasa',
       positioning:
         'Platform pembelajaran bahasa berbasis web yang menyediakan login, daftar akun, dan mode tamu.',
@@ -1372,7 +1372,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       overview: {
         whatItIs:
-          'LinguaFlow adalah aplikasi web pembelajaran bahasa aktif di Vercel yang dilengkapi halaman login, daftar, dan mode tamu.',
+          'Language Learning Platform adalah aplikasi web pembelajaran bahasa aktif di Vercel yang dilengkapi halaman login, daftar, dan mode tamu.',
         problemAddressed:
           'Banyak aplikasi bahasa memaksa pengguna membuat akun sejak awal dan dipenuhi gamifikasi yang ramai.',
         intendedFor:
@@ -1399,7 +1399,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       ],
       statusDetail: {
         summary:
-          'LinguaFlow sudah aktif di Vercel lengkap dengan halaman login, daftar, dan mode tamu.',
+          'Language Learning Platform sudah aktif di Vercel lengkap dengan halaman login, daftar, dan mode tamu.',
         availability: 'Aktif di learn.fiverscorp.site (Vercel).',
       },
       technologyApproach: {
@@ -1408,15 +1408,15 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         relatedCapabilityLabel: 'Perangkat Lunak & AI Terapan',
       },
       productContext:
-        'LinguaFlow memperluas karya produk Fivers Corp ke ranah pendidikan digital.',
+        'Language Learning Platform memperluas karya produk Fivers Corp ke ranah pendidikan digital.',
       relatedIds: ['veluna', 'fivers-labs', 'fitmatch'],
       seo: {
-        title: 'LinguaFlow — Aplikasi Pembelajaran Bahasa | Fivers Corp',
+        title: 'Language Learning Platform — Aplikasi Belajar Bahasa | Fivers Corp',
         description:
-          'LinguaFlow adalah aplikasi pembelajaran bahasa aktif di Vercel dengan login, daftar, dan mode tamu.',
+          'Language Learning Platform adalah aplikasi pembelajaran bahasa aktif di Vercel dengan login, daftar, dan mode tamu.',
       },
       url: 'https://learn.fiverscorp.site',
-      visitLabel: 'Buka LinguaFlow',
+      visitLabel: 'Buka Language Learning Platform',
       snapshots: PRODUCT_SNAPSHOTS.linguaflow,
     },
     {

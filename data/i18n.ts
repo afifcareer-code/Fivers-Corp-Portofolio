@@ -424,7 +424,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       '/products': {
         title: 'Digital Products & Experiments — Fivers Corp',
         description:
-          'Browse live web products and experiments built at Fivers Corp, including Veluna, Financial Tracker, Fivers Office, Fivers Labs, FitMatch, and LinguaFlow.',
+          'Browse live web products and experiments built at Fivers Corp, including Veluna, Financial Tracker, Fivers Office, Fivers Labs, FitMatch, and Language Learning Platform.',
       },
       '/businesses': {
         title: 'Businesses in Brebes — Fivers Corp',
@@ -985,7 +985,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       '/products': {
         title: 'Produk Digital & Eksperimen — Fivers Corp',
         description:
-          'Jelajahi produk web aktif dan eksperimen Fivers Corp seperti Veluna, Financial Tracker, Fivers Office, Fivers Labs, FitMatch, dan LinguaFlow.',
+          'Jelajahi produk web aktif dan eksperimen Fivers Corp seperti Veluna, Financial Tracker, Fivers Office, Fivers Labs, FitMatch, dan Language Learning Platform.',
       },
       '/businesses': {
         title: 'Bisnis di Brebes — Fivers Corp',
