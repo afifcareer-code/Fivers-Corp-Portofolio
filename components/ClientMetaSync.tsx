@@ -5,9 +5,10 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { TRANSLATIONS } from '@/data/i18n';
 import { AppRoute } from '@/types';
+import { stripLocale } from '@/utils/locale';
 
 export function ClientMetaSync() {
-  const pathname = usePathname() || '/';
+  const pathname = stripLocale(usePathname() || '/');
   const { language } = useLanguage();
 
   useEffect(() => {

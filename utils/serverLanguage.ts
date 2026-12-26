@@ -1,23 +1,9 @@
-import { cookies, headers } from 'next/headers';
+import { headers } from 'next/headers';
 import { Language } from '@/context/LanguageContext';
+import { LANGUAGE_HEADER_NAME } from './languageKeys';
 
-export const LANGUAGE_COOKIE_NAME = 'fivers_corp_language';
-
+/** Language of the current URL, as resolved by proxy.ts. */
 export async function getServerLanguage(): Promise<Language> {
-  try {
-    const cookieStore = await cookies();
-    const cookieValue = cookieStore.get(LANGUAGE_COOKIE_NAME)?.value;
-    if (cookieValue === 'id' || cookieValue === 'en') {
-      return cookieValue;
-    }
-
-    const headerStore = await headers();
-    const acceptLang = headerStore.get('accept-language')?.toLowerCase() ?? '';
-    if (acceptLang.startsWith('id')) {
-      return 'id';
-    }
-  } catch {
-    // Fallback cleanly during static build contexts without request cookies/headers
-  }
-  return 'en';
+  const headerStore = await headers();
+  return headerStore.get(LANGUAGE_HEADER_NAME) === 'id' ? 'id' : 'en';
 }

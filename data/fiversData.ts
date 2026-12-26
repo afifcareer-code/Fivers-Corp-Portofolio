@@ -964,17 +964,17 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Afif Firmansyah Portfolio',
       subtitle: 'Founder Personal Website',
       positioning:
-        'Founder portfolio site linked to afiffirmansyah.com, currently awaiting server recovery.',
+        'The founder’s portfolio at afiffirmansyah.com: work experience, projects, and skills.',
       description:
-        'Personal portfolio website for Afif Firmansyah pointing to afiffirmansyah.com. The domain is currently returning a 502 error and will resume normally once fixed.',
+        'Personal portfolio website of Afif Firmansyah at afiffirmansyah.com, with work experience, projects, and skills in English and Indonesian.',
       focusArea: 'Personal Brand & Engineering Portfolio',
-      status: 'IN DEVELOPMENT',
+      status: 'LIVE',
       category: 'Personal Portfolio',
       icon: 'portfolio',
       highlights: [
         'Linked directly to afiffirmansyah.com',
-        'Currently under maintenance (HTTP 502)',
-        'Will serve normally once server recovery finishes',
+        'Work experience, projects, and skills in one place',
+        'Available in English and Indonesian',
       ],
       overview: {
         whatItIs:
@@ -995,18 +995,18 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         {
           title: 'Direct Domain Link',
           description:
-            'Already wired to afiffirmansyah.com so visitors reach the live site automatically once hosting is restored.',
+            'Served from its own domain, separate from the Fivers Corp product sites.',
         },
         {
-          title: 'Ongoing Maintenance',
+          title: 'Two Languages',
           description:
-            'Currently listed while server recovery (502 error) is being resolved.',
+            'Every page can be read in English or Indonesian.',
         },
       ],
       statusDetail: {
         summary:
-          'Not live right now — afiffirmansyah.com returned HTTP 502 during the latest check. The link is intentionally listed so it opens normally once fixed.',
-        availability: 'Awaiting server fix at afiffirmansyah.com (currently HTTP 502).',
+          'Live at afiffirmansyah.com.',
+        availability: 'Open to everyone at afiffirmansyah.com.',
       },
       technologyApproach: {
         summary:
@@ -1019,7 +1019,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       seo: {
         title: 'Afif Firmansyah Portfolio | Fivers Corp',
         description:
-          'Founder personal portfolio website linked to afiffirmansyah.com (currently undergoing server recovery).',
+          'Personal portfolio of Afif Firmansyah, founder of Fivers Corp: work experience, projects, and skills at afiffirmansyah.com.',
       },
       url: 'https://afiffirmansyah.com',
       visitLabel: 'Open Portfolio',
@@ -1724,17 +1724,17 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       name: 'Afif Firmansyah Portfolio',
       subtitle: 'Situs Pribadi Pendiri',
       positioning:
-        'Portofolio pribadi pendiri yang mengarah ke afiffirmansyah.com dan saat ini sedang menunggu pemulihan server.',
+        'Portofolio pendiri di afiffirmansyah.com: pengalaman kerja, proyek, dan keahlian.',
       description:
-        'Situs portofolio pribadi Afif Firmansyah dengan tautan langsung ke afiffirmansyah.com. Saat ini masih mengalami error 502 dan akan berjalan normal begitu perbaikan selesai.',
+        'Situs portofolio pribadi Afif Firmansyah di afiffirmansyah.com, berisi pengalaman kerja, proyek, dan keahlian dalam bahasa Indonesia dan Inggris.',
       focusArea: 'Portofolio Pribadi & Rekayasa Web',
-      status: 'IN DEVELOPMENT',
+      status: 'LIVE',
       category: 'Portofolio Pribadi',
       icon: 'portfolio',
       highlights: [
         'Tautan langsung mengarah ke afiffirmansyah.com',
-        'Saat ini masih error 502 (menunggu perbaikan)',
-        'Langsung aktif normal begitu server pulih',
+        'Pengalaman kerja, proyek, dan keahlian di satu tempat',
+        'Tersedia dalam bahasa Indonesia dan Inggris',
       ],
       overview: {
         whatItIs:
@@ -1755,18 +1755,18 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
         {
           title: 'Tautan Domain Langsung',
           description:
-            'Sudah diarahkan ke afiffirmansyah.com sehingga langsung berfungsi normal saat server kembali aktif.',
+            'Berjalan di domainnya sendiri, terpisah dari situs produk Fivers Corp.',
         },
         {
-          title: 'Pemulihan Layanan',
+          title: 'Dua Bahasa',
           description:
-            'Saat ini masih dalam tahap perbaikan kendala error 502.',
+            'Setiap halaman bisa dibaca dalam bahasa Indonesia atau Inggris.',
         },
       ],
       statusDetail: {
         summary:
-          'Belum live saat dicek terakhir (error 502). Tetap dicantumkan beserta tautan ke afiffirmansyah.com agar langsung berjalan normal begitu selesai diperbaiki.',
-        availability: 'Menunggu perbaikan server di afiffirmansyah.com (error 502).',
+          'Sudah live di afiffirmansyah.com.',
+        availability: 'Terbuka untuk umum di afiffirmansyah.com.',
       },
       technologyApproach: {
         summary:
@@ -1779,7 +1779,7 @@ export const PRODUCTS_DATA: Record<Language, ProductItem[]> = {
       seo: {
         title: 'Afif Firmansyah Portfolio | Fivers Corp',
         description:
-          'Situs portofolio pribadi Afif Firmansyah dengan tautan ke afiffirmansyah.com (saat ini menunggu perbaikan server 502).',
+          'Portofolio pribadi Afif Firmansyah, pendiri Fivers Corp: pengalaman kerja, proyek, dan keahlian di afiffirmansyah.com.',
       },
       url: 'https://afiffirmansyah.com',
       visitLabel: 'Buka Portofolio',

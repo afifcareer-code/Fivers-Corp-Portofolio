@@ -47,13 +47,13 @@ export function CompanyPage() {
             </div>
           </div>
 
-          {/* PLACEHOLDER: isi angka/hasil klien atau pengguna bila sudah tersedia */}
+          {/* Item bertanda isPlaceholder di i18n.ts tidak ditampilkan sampai angkanya diisi */}
           <div className="space-y-6 pt-10 border-t border-line">
             <p className="font-mono text-xs tracking-[0.14em] text-ink-subtle uppercase">
               {copy.company.metricsEyebrow}
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
-              {copy.company.metricsItems.map((metric, idx) => (
+            <div className="grid grid-cols-1 md:grid-flow-col md:auto-cols-fr divide-y md:divide-y-0 md:divide-x divide-line">
+              {copy.company.metricsItems.filter((metric) => !metric.isPlaceholder).map((metric, idx) => (
                 <div
                   key={metric.label}
                   className={`py-6 md:py-2 space-y-2 ${

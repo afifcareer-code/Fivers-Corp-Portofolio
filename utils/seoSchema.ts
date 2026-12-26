@@ -1,4 +1,5 @@
 import { AppRoute } from '@/types';
+import { localizePath } from './locale';
 
 export type SeoSchemaKind =
   | 'page'
@@ -50,8 +51,7 @@ export function buildSeoGraph({
   entityName,
   entityCategory,
 }: BuildSeoGraphOptions): Record<string, unknown> {
-  const normalizedPath = route === '/' ? '/' : route;
-  const canonicalUrl = origin ? `${origin}${normalizedPath}` : normalizedPath;
+  const canonicalUrl = `${origin}${localizePath(route, language)}`;
   const logoUrl = origin ? `${origin}${ORG_LOGO_PATH}` : ORG_LOGO_PATH;
   const rootUrl = origin ? `${origin}/` : '/';
 
@@ -59,7 +59,7 @@ export function buildSeoGraph({
     '@type': 'ListItem',
     position: idx + 1,
     name: crumb.label,
-    item: origin ? `${origin}${crumb.route}` : crumb.route,
+    item: `${origin}${localizePath(crumb.route, language)}`,
   }));
 
   const orgDescription =
@@ -80,7 +80,9 @@ export function buildSeoGraph({
       description: orgDescription,
       founder: {
         '@type': 'Person',
+        '@id': 'https://afiffirmansyah.com/#person',
         name: 'Afif Firmansyah',
+        url: 'https://afiffirmansyah.com/',
         jobTitle: 'Founder',
       },
     },

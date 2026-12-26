@@ -84,16 +84,16 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialLanguage = await getServerLanguage();
+  const language = await getServerLanguage();
 
   return (
     <html
-      lang={initialLanguage}
+      lang={language}
       className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col bg-canvas text-ink antialiased selection:bg-accent selection:text-accent-ink">
-        <Providers initialLanguage={initialLanguage}>
+        <Providers>
           <ClientMetaSync />
           <Navbar />
           <main id="main-content" className="flex-1">

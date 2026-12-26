@@ -1,14 +1,18 @@
 'use client';
 
 import React from 'react';
-import { Language, useLanguage } from '@/context/LanguageContext';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Language, rememberLanguage, useLanguage } from '@/context/LanguageContext';
+import { localizePath } from '@/utils/locale';
 
 interface LanguageSwitcherProps {
   compact?: boolean;
 }
 
 export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
+  const pathname = usePathname() || '/';
 
   const options: { code: Language; label: string; fullLabel: string }[] = [
     { code: 'en', label: 'EN', fullLabel: 'English' },
@@ -24,11 +28,15 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
       {options.map((opt) => {
         const active = language === opt.code;
         return (
-          <button
+          <Link
             key={opt.code}
-            type="button"
-            onClick={() => setLanguage(opt.code)}
-            aria-pressed={active}
+            href={localizePath(pathname, opt.code)}
+            hrefLang={opt.code}
+            // Not prefetched: the remembered choice has to be saved before the page is requested.
+            prefetch={false}
+            scroll={false}
+            onClick={() => rememberLanguage(opt.code)}
+            aria-current={active ? 'true' : undefined}
             aria-label={`Switch language to ${opt.fullLabel}`}
             className={`inline-flex items-center justify-center rounded-[4px] font-mono text-[11px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               compact ? 'min-h-[30px] px-2 py-0.5' : 'min-h-[30px] px-2.5 py-0.5'
@@ -39,7 +47,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
             }`}
           >
             {opt.label}
-          </button>
+          </Link>
         );
       })}
     </div>

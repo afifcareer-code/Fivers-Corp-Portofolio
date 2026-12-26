@@ -152,15 +152,17 @@ export function ContactPage() {
                   </dd>
                 </div>
 
-                {/* PLACEHOLDER: isi email resmi atau nomor WhatsApp perusahaan */}
-                <div className="py-5 space-y-1">
-                  <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">
-                    {copy.contact.directContactLabel}
-                  </dt>
-                  <dd className="text-sm text-warn font-mono">
-                    {copy.contact.directContactValue}
-                  </dd>
-                </div>
+                {/* Tampil setelah email atau nomor WhatsApp resmi diisi di i18n.ts */}
+                {!copy.contact.directContactValue.startsWith('[') && (
+                  <div className="py-5 space-y-1">
+                    <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">
+                      {copy.contact.directContactLabel}
+                    </dt>
+                    <dd className="text-sm text-ink font-mono">
+                      {copy.contact.directContactValue}
+                    </dd>
+                  </div>
+                )}
 
                 <div className="py-5 space-y-1">
                   <dt className="font-mono text-[11px] text-ink-subtle tracking-[0.1em] uppercase">

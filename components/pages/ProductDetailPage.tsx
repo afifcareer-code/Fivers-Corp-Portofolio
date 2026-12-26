@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -209,15 +209,17 @@ export function ProductDetailPage({
         </div>
       </section>
 
-      {/* Product Snapshot Gallery (bg-band) */}
-      <ProductSnapshot
-        productName={product.name}
-        slug={product.slug}
-        status={product.status}
-        productUrl={product.url}
-        snapshots={product.snapshots}
-        availableSrcs={availableSnapshotSrcs}
-      />
+      {/* Product Snapshot Gallery (bg-band), shown once screenshots exist in public/images/products */}
+      {availableSnapshotSrcs?.length !== 0 && (
+        <ProductSnapshot
+          productName={product.name}
+          slug={product.slug}
+          status={product.status}
+          productUrl={product.url}
+          snapshots={product.snapshots}
+          availableSrcs={availableSnapshotSrcs}
+        />
+      )}
 
       {/* 2. Product Overview — Open Hairline Grid (bg-canvas) */}
       <section className="border-b border-line bg-canvas py-16 sm:py-24">

@@ -1,18 +1,19 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { TRANSLATIONS } from '@/data/i18n';
 import { AppRoute } from '@/types';
+import { stripLocale } from '@/utils/locale';
 import { FiversLogo } from './FiversLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
-  const pathname = usePathname() || '/';
+  const pathname = stripLocale(usePathname() || '/');
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language];
   const [mobileOpen, setMobileOpen] = useState(false);

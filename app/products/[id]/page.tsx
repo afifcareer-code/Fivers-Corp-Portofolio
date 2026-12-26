@@ -11,6 +11,13 @@ import { ProductSlug } from '@/types';
 import { buildRouteMetadata, SeoSchemaKind } from '@/utils/seo';
 import { getServerLanguage } from '@/utils/serverLanguage';
 
+/** True when the image has been added to public/. */
+function hasPublicFile(src: string): boolean {
+  return fs.existsSync(
+    path.join(process.cwd(), 'public', src.replace(/^\/+/, ''))
+  );
+}
+
 interface ProductRouteParams {
   params: Promise<{ id: string }>;
 }
@@ -36,7 +43,9 @@ export async function generateMetadata({
 
   const isOffice = product.id === 'fivers-digital-office';
   const defaultProductSnapshot =
-    product.snapshots.find((item) => item.type === 'desktop')?.src ??
+    product.snapshots.find(
+      (item) => item.type === 'desktop' && hasPublicFile(item.src)
+    )?.src ??
     FIVERS_IMAGES.heroShowcase;
 
   return buildRouteMetadata({
@@ -68,10 +77,7 @@ export default async function Page({ params }: ProductRouteParams) {
 
   const availableSnapshotSrcs = product.snapshots
     .map((item) => item.src)
-    .filter((src) => {
-      const relative = src.replace(/^\/+/, '');
-      return fs.existsSync(path.join(process.cwd(), 'public', relative));
-    });
+    .filter(hasPublicFile);
 
   return (
     <>

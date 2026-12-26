@@ -541,7 +541,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
         'We prioritize clear interfaces and working prototypes over unnecessary complexity—launching consumer apps like Veluna and Financial Tracker while testing internal workflow tools.',
         'Alongside software development, we stay connected to family-run agriculture and layer poultry farms in Brebes, keeping our engineering work grounded in everyday operational realities.',
       ],
-      metricsEyebrow: 'Studio Snapshot & Placeholders',
+      metricsEyebrow: 'Studio Snapshot',
       metricsItems: [
         {
           label: 'Base Location',
@@ -550,7 +550,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
         },
         {
           label: 'Released Products',
-          value: '8 Live Products',
+          value: '9 Live Products',
           note: 'Web apps deployed on SkyCloud and Vercel',
         },
         {
@@ -679,7 +679,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       founderIndex: '04',
       founderEyebrow: 'Leadership',
       founderTitle: 'Founder',
-      founderRole: 'Founder — [additional team names & roles]',
+      founderRole: 'Founder',
       founderP1:
         'Afif started Fivers Corp to build long-term skills in web software, applied AI, and digital products while staying connected to family operations in Brebes.',
       founderP2:
@@ -1102,7 +1102,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
         'Kami mengutamakan antarmuka yang bersih dan produk yang benar-benar bisa langsung dipakai—seperti Veluna untuk undangan digital dan Financial Tracker untuk pencatatan keuangan pribadi.',
         'Di luar pekerjaan perangkat lunak, kami tetap terhubung dengan usaha pertanian dan peternakan ayam petelur keluarga di Brebes sebagai pijakan agar teknologi yang dibuat selalu relevan dengan kebutuhan lapangan.',
       ],
-      metricsEyebrow: 'Ringkasan Studio & Placeholder Data',
+      metricsEyebrow: 'Ringkasan Studio',
       metricsItems: [
         {
           label: 'Lokasi Operasional',
@@ -1111,7 +1111,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
         },
         {
           label: 'Produk Dirilis',
-          value: '8 Aplikasi Aktif',
+          value: '9 Aplikasi Aktif',
           note: 'Aplikasi web aktif di SkyCloud dan Vercel',
         },
         {
@@ -1240,7 +1240,7 @@ export const TRANSLATIONS: Record<Language, SiteCopy> = {
       founderIndex: '04',
       founderEyebrow: 'Tim & Kepemimpinan',
       founderTitle: 'Pendiri',
-      founderRole: 'Pendiri — [nama tim & jabatan lain bila ada]',
+      founderRole: 'Pendiri',
       founderP1:
         'Afif mendirikan Fivers Corp di Brebes untuk membangun kemampuan jangka panjang di perangkat lunak web, AI terapan, dan produk digital.',
       founderP2:

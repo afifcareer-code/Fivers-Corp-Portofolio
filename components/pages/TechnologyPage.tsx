@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { CTASection } from '@/components/CTASection';
 import { Hero } from '@/components/Hero';

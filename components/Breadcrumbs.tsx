@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { LocaleLink as Link } from '@/components/LocaleLink';
 import { ChevronRight } from 'lucide-react';
 import { AppRoute } from '@/types';
 

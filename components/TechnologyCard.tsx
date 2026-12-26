@@ -57,14 +57,16 @@ export function TechnologyCard({ area, exampleLabel }: TechnologyCardProps) {
           ))}
         </ul>
 
-        <div className="pt-4 border-t border-line space-y-1">
-          <p className="font-mono text-[11px] tracking-[0.06em] text-accent">
-            {exampleLabel}
-          </p>
-          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-            {area.example}
-          </p>
-        </div>
+        {!area.example.startsWith('[') && (
+          <div className="pt-4 border-t border-line space-y-1">
+            <p className="font-mono text-[11px] tracking-[0.06em] text-accent">
+              {exampleLabel}
+            </p>
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              {area.example}
+            </p>
+          </div>
+        )}
       </div>
     </article>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Language } from '@/context/LanguageContext';
 import { AppRoute } from '@/types';
+import { localizePath } from './locale';
 import { SeoBreadcrumb, SeoSchemaKind } from './seoSchema';
 
 export type { SeoBreadcrumb, SeoSchemaKind };
@@ -41,6 +42,20 @@ export function resolveSitemapOrigin(): string {
   return resolveSiteOrigin();
 }
 
+/** Absolute URL of a page in one language. */
+export function pageUrl(origin: string, route: AppRoute, language: Language): string {
+  return `${origin}${localizePath(route, language)}`;
+}
+
+/** hreflang links: each page names its twin in the other language. */
+export function alternateLanguages(origin: string, route: AppRoute) {
+  return {
+    en: pageUrl(origin, route, 'en'),
+    id: pageUrl(origin, route, 'id'),
+    'x-default': pageUrl(origin, route, 'en'),
+  };
+}
+
 export interface BuildRouteMetadataOptions {
   route: AppRoute;
   title: string;
@@ -59,8 +74,7 @@ export function buildRouteMetadata({
   ogImageAlt,
 }: BuildRouteMetadataOptions): Metadata {
   const origin = resolveSiteOrigin();
-  const normalizedPath = route === '/' ? '/' : route;
-  const canonicalUrl = origin ? `${origin}${normalizedPath}` : normalizedPath;
+  const canonicalUrl = pageUrl(origin, route, language);
   const ogImageUrl = origin ? `${origin}${ogImagePath}` : ogImagePath;
   const resolvedAlt =
     ogImageAlt ??
@@ -75,11 +89,10 @@ export function buildRouteMetadata({
       index: true,
       follow: true,
     },
-    alternates: origin
-      ? {
-          canonical: canonicalUrl,
-        }
-      : undefined,
+    alternates: {
+      canonical: canonicalUrl,
+      languages: alternateLanguages(origin, route),
+    },
     openGraph: {
       siteName: 'Fivers Corp',
       type: 'website',
@@ -87,6 +100,7 @@ export function buildRouteMetadata({
       description,
       url: canonicalUrl,
       locale: language === 'id' ? 'id_ID' : 'en_US',
+      alternateLocale: [language === 'id' ? 'en_US' : 'id_ID'],
       images: [
         {
           url: ogImageUrl,
