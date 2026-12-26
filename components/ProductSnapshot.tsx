@@ -219,7 +219,7 @@ export function ProductSnapshot({
             <div
               role="tablist"
               aria-label="Preview device mode"
-              className="inline-flex items-center gap-1 p-1 rounded-md border border-line bg-surface"
+              className={`${activeMobile ? 'inline-flex' : 'hidden'} items-center gap-1 p-1 rounded-md border border-line bg-surface`}
             >
               <button
                 type="button"
@@ -265,7 +265,7 @@ export function ProductSnapshot({
         >
           {/* Desktop Browser Frame */}
           <div
-            className={`lg:col-span-8 ${
+            className={`${activeMobile ? 'lg:col-span-8' : 'lg:col-span-12'} ${
               activeDeviceTab === 'desktop' ? 'block' : 'hidden lg:block'
             }`}
           >
@@ -344,6 +344,7 @@ export function ProductSnapshot({
           </div>
 
           {/* Mobile Phone Frame (9:19.5) */}
+          {activeMobile && (
           <div
             className={`lg:col-span-4 ${
               activeDeviceTab === 'mobile' ? 'block' : 'hidden lg:block'
@@ -400,6 +401,7 @@ export function ProductSnapshot({
               </div>
             </div>
           </div>
+          )}
         </div>
 
         {/* Active Caption + Carousel Controls */}

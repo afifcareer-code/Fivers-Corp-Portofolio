@@ -15,6 +15,14 @@ const CARD_PREVIEWS: Partial<Record<ProductSlug, string>> = {
   veluna: '/images/products/veluna/desktop-1.webp',
   'financial-tracker': '/images/products/financial-tracker/desktop-1.webp',
   'fivers-digital-office': FIVERS_IMAGES.digitalOffice,
+  linguaflow: '/images/products/linguaflow/desktop-1.webp',
+  fiveclip: '/images/products/fiveclip/desktop-1.webp',
+  'forex-agent': '/images/products/forex-agent/desktop-1.webp',
+  'fivers-labs': '/images/products/fivers-labs/desktop-1.webp',
+  fitmatch: '/images/products/fitmatch/desktop-1.webp',
+  'fivers-social-intelligence': '/images/products/fivers-social-intelligence/desktop-1.webp',
+  'fivers-corp-portfolio': '/images/products/fivers-corp-portfolio/desktop-1.webp',
+  'afif-firmansyah-portfolio': '/images/products/afif-firmansyah-portfolio/desktop-1.webp',
 };
 
 export function ProductsPage() {
@@ -121,7 +129,11 @@ export function ProductsPage() {
               {liveProducts.length > 3 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {liveProducts.slice(3).map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      previewImage={CARD_PREVIEWS[product.slug]}
+                    />
                   ))}
                 </div>
               )}
@@ -162,7 +174,12 @@ export function ProductsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {experimentProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} featured />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    featured
+                    previewImage={CARD_PREVIEWS[product.slug]}
+                  />
                 ))}
               </div>
             </div>
