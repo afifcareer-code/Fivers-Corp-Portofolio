@@ -159,7 +159,12 @@ export function ContactPage() {
                       {copy.contact.directContactLabel}
                     </dt>
                     <dd className="text-sm text-ink font-mono">
-                      {copy.contact.directContactValue}
+                      <a
+                        href={`mailto:${copy.contact.directContactValue}`}
+                        className="underline underline-offset-4 hover:text-accent"
+                      >
+                        {copy.contact.directContactValue}
+                      </a>
                     </dd>
                   </div>
                 )}
